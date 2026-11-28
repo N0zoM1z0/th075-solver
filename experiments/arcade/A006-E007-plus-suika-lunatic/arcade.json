@@ -1,0 +1,3572 @@
+{
+  "runs": 50,
+  "cleared": 50,
+  "clear_rate": 1.0,
+  "matches_won_mean": 10.0,
+  "by_opponent": {
+    "Reimu": {
+      "win": 50
+    },
+    "Marisa": {
+      "win": 50
+    },
+    "Sakuya": {
+      "win": 50
+    },
+    "Alice": {
+      "win": 50
+    },
+    "Patchouli": {
+      "win": 50
+    },
+    "Youmu": {
+      "win": 50
+    },
+    "Remilia": {
+      "win": 50
+    },
+    "Yuyuko": {
+      "win": 50
+    },
+    "Yukari": {
+      "win": 50
+    },
+    "Suika": {
+      "win": 50
+    }
+  },
+  "runs_reaching_match": {
+    "1": 50,
+    "2": 50,
+    "3": 50,
+    "4": 50,
+    "5": 50,
+    "6": 50,
+    "7": 50,
+    "8": 50,
+    "9": 50,
+    "10": 50
+  },
+  "run_list": [
+    {
+      "process": 0,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 4602,
+          "frames": 3509
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 7981,
+          "frames": 2327
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9225,
+          "frames": 2308
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9203,
+          "frames": 1675
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9300,
+          "frames": 2008
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9450,
+          "frames": 1238
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2497
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7346,
+          "frames": 2369
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 7047,
+          "frames": 3089
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1325
+        }
+      ],
+      "replay": "arcade-p0r0-cleared.rep"
+    },
+    {
+      "process": 0,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1622
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8233,
+          "frames": 2050
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 1517
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1719
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1811
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1905
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 2521,
+          "frames": 3775
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8116,
+          "frames": 2009
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 7530,
+          "frames": 2834
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1312
+        }
+      ],
+      "replay": "arcade-p0r1-cleared.rep"
+    },
+    {
+      "process": 0,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7756,
+          "frames": 3093
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 6173,
+          "frames": 3044
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9231,
+          "frames": 1817
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8844,
+          "frames": 2156
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1339
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1746
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8207,
+          "frames": 3101
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8587,
+          "frames": 2312
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2359
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 1910
+        }
+      ],
+      "replay": "arcade-p0r2-cleared.rep"
+    },
+    {
+      "process": 0,
+      "run": 3,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 6745,
+          "frames": 2376
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9225,
+          "frames": 2442
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 5782,
+          "frames": 2599
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1546
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1792
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1142
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 7819,
+          "frames": 2646
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 9187,
+          "frames": 1722
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9253,
+          "frames": 2182
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1918
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 1,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1195
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2645
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7737,
+          "frames": 6499
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 4290,
+          "frames": 3624
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1827
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 5635,
+          "frames": 2805
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 4808,
+          "frames": 3940
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 2259
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9053,
+          "frames": 2211
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1404
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 1,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7801,
+          "frames": 2446
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1469
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8513,
+          "frames": 2457
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8518,
+          "frames": 2154
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1306
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8153,
+          "frames": 2154
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 7085,
+          "frames": 3788
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1789
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 8468,
+          "frames": 2230
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1578
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 1,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 6448,
+          "frames": 2382
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8515,
+          "frames": 2884
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1684
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8308,
+          "frames": 2845
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8220,
+          "frames": 2586
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1212
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8415,
+          "frames": 3077
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 1713
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2090
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 8500,
+          "frames": 1461
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 1,
+      "run": 3,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 8858,
+          "frames": 1930
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7345,
+          "frames": 3004
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 4104
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9234,
+          "frames": 1629
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 1274,
+          "frames": 3940
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2108
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 7965,
+          "frames": 2578
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7276,
+          "frames": 4899
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 6168,
+          "frames": 2957
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 7455,
+          "frames": 1758
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 2,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9053,
+          "frames": 3418
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7278,
+          "frames": 2547
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9183,
+          "frames": 1807
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 5044,
+          "frames": 2243
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9234,
+          "frames": 1306
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 3213,
+          "frames": 3388
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8185,
+          "frames": 2866
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 9562,
+          "frames": 2258
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9053,
+          "frames": 2445
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1537
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 2,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 8600,
+          "frames": 1167
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2394
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 3732,
+          "frames": 3248
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 6840,
+          "frames": 2200
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 8465,
+          "frames": 1926
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9225,
+          "frames": 2521
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 6175,
+          "frames": 4896
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8164,
+          "frames": 2328
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 8450,
+          "frames": 2817
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 5353,
+          "frames": 1746
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 2,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 1155,
+          "frames": 2830
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9218,
+          "frames": 3475
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8813,
+          "frames": 2114
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1573
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1179
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2602
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 7099,
+          "frames": 2995
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 1860
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1928
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1336
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 2,
+      "run": 3,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 9215,
+          "frames": 1953
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 7713,
+          "frames": 1965
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9601,
+          "frames": 1940
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 8855,
+          "frames": 1921
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9336,
+          "frames": 1506
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 6722,
+          "frames": 2696
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 6452,
+          "frames": 2364
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8587,
+          "frames": 1868
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 8846,
+          "frames": 2455
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2065
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 3,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1707
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1250
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 4624,
+          "frames": 3411
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2082
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 6812,
+          "frames": 4759
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 5656,
+          "frames": 2865
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8416,
+          "frames": 2836
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7176,
+          "frames": 1813
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1802
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1342
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 3,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9100,
+          "frames": 1596
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1663
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 6956,
+          "frames": 3073
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7538,
+          "frames": 2299
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9184,
+          "frames": 2152
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 6994,
+          "frames": 2905
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8158,
+          "frames": 3217
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 4446,
+          "frames": 2546
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1937
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1631
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 3,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 5403,
+          "frames": 2519
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8903,
+          "frames": 2247
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1362
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8571,
+          "frames": 3013
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 3303,
+          "frames": 4797
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 1503
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 3591
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 9187,
+          "frames": 1993
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2187
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1502
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 3,
+      "run": 3,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1705
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 9154,
+          "frames": 1871
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1454
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1994
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 217,
+          "frames": 3976
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2841
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 2793
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7803,
+          "frames": 2073
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 7158,
+          "frames": 2670
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 4667,
+          "frames": 2158
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 4,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9450,
+          "frames": 1246
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 4323,
+          "frames": 4049
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 5562,
+          "frames": 2196
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8101,
+          "frames": 3689
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9225,
+          "frames": 1499
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8145,
+          "frames": 2505
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 5107,
+          "frames": 4482
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8800,
+          "frames": 2052
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1852
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1398
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 4,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1872
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7376,
+          "frames": 2208
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9450,
+          "frames": 1319
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 5423,
+          "frames": 2464
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 2404,
+          "frames": 3565
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7283,
+          "frames": 2592
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 6980,
+          "frames": 4589
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 6520,
+          "frames": 2192
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9437,
+          "frames": 2214
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1462
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 4,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8711,
+          "frames": 3123
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 7452,
+          "frames": 2350
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7548,
+          "frames": 2706
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9651,
+          "frames": 2297
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1289
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1965
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 7148,
+          "frames": 2575
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8587,
+          "frames": 1888
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2497
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 9350,
+          "frames": 1468
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 4,
+      "run": 3,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 6742,
+          "frames": 2633
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9450,
+          "frames": 1245
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1884
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 3382,
+          "frames": 4230
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2004
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1619
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 5808,
+          "frames": 2646
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7331,
+          "frames": 2428
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9550,
+          "frames": 2688
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1229
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 5,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 8070,
+          "frames": 1493
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 7426,
+          "frames": 2518
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1582
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 5986,
+          "frames": 4790
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2245
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8607,
+          "frames": 2336
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 9850,
+          "frames": 2197
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8024,
+          "frames": 2358
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 8469,
+          "frames": 2543
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 1488
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 5,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1363
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8711,
+          "frames": 4483
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8434,
+          "frames": 2923
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 7460,
+          "frames": 1879
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2139
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1511
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 3291
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8115,
+          "frames": 1767
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2219
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1900
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 5,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9054,
+          "frames": 2799
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 104,
+          "frames": 3885
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 5925,
+          "frames": 2827
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9450,
+          "frames": 1568
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7881,
+          "frames": 2228
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 8908,
+          "frames": 2296
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 5697,
+          "frames": 4206
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7062,
+          "frames": 2407
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 8861,
+          "frames": 2254
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1371
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 6,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1176
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 6789,
+          "frames": 2851
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1757
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8840,
+          "frames": 1873
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7651,
+          "frames": 2443
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 4492,
+          "frames": 3582
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 7858,
+          "frames": 2750
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8177,
+          "frames": 2191
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 8082,
+          "frames": 2626
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 9062,
+          "frames": 1333
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 6,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7748,
+          "frames": 3105
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1146
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7855,
+          "frames": 2582
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9601,
+          "frames": 1513
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9407,
+          "frames": 2626
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 3476,
+          "frames": 3631
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8937,
+          "frames": 3644
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 6781,
+          "frames": 2136
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2572
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1307
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 6,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7123,
+          "frames": 2479
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 5264,
+          "frames": 4435
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9601,
+          "frames": 1621
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1342
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9116,
+          "frames": 2453
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7067,
+          "frames": 4967
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 9820,
+          "frames": 3443
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 4415,
+          "frames": 2431
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 6691,
+          "frames": 2592
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1473
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 7,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1968
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1606
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8128,
+          "frames": 2378
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7233,
+          "frames": 3072
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 5925,
+          "frames": 3154
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1148
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 4344
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 9562,
+          "frames": 1633
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9400,
+          "frames": 2020
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1608
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 7,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1785
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 6686,
+          "frames": 2994
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9380,
+          "frames": 2127
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 5295,
+          "frames": 2572
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 8935,
+          "frames": 1463
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 5253,
+          "frames": 3842
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2134
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1735
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2419
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1580
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 7,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1466
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1226
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9225,
+          "frames": 2114
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 1919
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 6950,
+          "frames": 2763
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 4589,
+          "frames": 3162
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8331,
+          "frames": 2199
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 2493
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9054,
+          "frames": 2016
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1452
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 8,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 7344,
+          "frames": 2688
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1318
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1706
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2274
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 6639,
+          "frames": 3107
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2166
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8147,
+          "frames": 3230
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 3385,
+          "frames": 2648
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2078
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1430
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 8,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1448
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8671,
+          "frames": 1920
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2225
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1233
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9223,
+          "frames": 2208
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 9402,
+          "frames": 3590
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2655
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7357,
+          "frames": 2005
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1843
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1504
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 8,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7855,
+          "frames": 2857
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8921,
+          "frames": 2849
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9156,
+          "frames": 1984
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1926
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1191
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9327,
+          "frames": 1905
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 5937,
+          "frames": 6943
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 6022,
+          "frames": 2076
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1954
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1217
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 9,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 7443,
+          "frames": 2943
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 4192,
+          "frames": 2114
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 7391,
+          "frames": 2432
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7835,
+          "frames": 2358
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 4658,
+          "frames": 3497
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1875
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 3781,
+          "frames": 3813
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 1802
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 2640
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 8721,
+          "frames": 1570
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 9,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 5201,
+          "frames": 2974
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 6296,
+          "frames": 2631
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1802
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7499,
+          "frames": 2666
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9450,
+          "frames": 1435
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8662,
+          "frames": 2066
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2782
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8388,
+          "frames": 2064
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9601,
+          "frames": 3202
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1482
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 9,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1427
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8207,
+          "frames": 3279
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2961
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 6431,
+          "frames": 2801
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 6880,
+          "frames": 3109
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9287,
+          "frames": 2327
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 6191,
+          "frames": 3306
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8886,
+          "frames": 2950
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1990
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1631
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 10,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9900,
+          "frames": 1921
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 6751
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8208,
+          "frames": 3445
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 1612
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1417
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8706,
+          "frames": 2457
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 6494,
+          "frames": 3071
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8800,
+          "frames": 1910
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 7376,
+          "frames": 2352
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1859
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 10,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1937
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 5746,
+          "frames": 3168
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9061,
+          "frames": 1323
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7606,
+          "frames": 3413
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1728
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8779,
+          "frames": 2220
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8937,
+          "frames": 3311
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 9187,
+          "frames": 1852
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2209
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1479
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 10,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7892,
+          "frames": 2636
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 1934
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 6731,
+          "frames": 2302
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9380,
+          "frames": 2194
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 7047,
+          "frames": 2138
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1214
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8367,
+          "frames": 2953
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7301,
+          "frames": 2414
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2300
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1407
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 11,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1628
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 9600,
+          "frames": 2551
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7774,
+          "frames": 3259
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1563
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1178
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2333
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 4302,
+          "frames": 3150
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 2524,
+          "frames": 2721
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2729
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 1514
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 11,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1517
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 6411,
+          "frames": 3553
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 1882
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8212,
+          "frames": 2567
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 7863,
+          "frames": 2133
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 2405,
+          "frames": 3486
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 7588,
+          "frames": 2431
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 6520,
+          "frames": 1990
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9550,
+          "frames": 2380
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 4576,
+          "frames": 2616
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 11,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1748
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8809,
+          "frames": 3639
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1136
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7676,
+          "frames": 2295
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9601,
+          "frames": 2514
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9350,
+          "frames": 2346
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 1170,
+          "frames": 4466
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8800,
+          "frames": 1752
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 6939,
+          "frames": 3267
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1496
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 12,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9651,
+          "frames": 1913
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 5570,
+          "frames": 2130
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9407,
+          "frames": 1781
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1488
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2535
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9450,
+          "frames": 1394
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8825,
+          "frames": 2711
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8388,
+          "frames": 2295
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 7161,
+          "frames": 3044
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1452
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 12,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 1728
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 2973
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 7661,
+          "frames": 1387
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7355,
+          "frames": 2674
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9225,
+          "frames": 2465
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7813,
+          "frames": 2073
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8453,
+          "frames": 3953
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 3467,
+          "frames": 2499
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9550,
+          "frames": 1837
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1778
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 12,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8955,
+          "frames": 2125
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 8212,
+          "frames": 4652
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 7754,
+          "frames": 1750
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 4565,
+          "frames": 4774
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 8523,
+          "frames": 1990
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9601,
+          "frames": 2570
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 3108
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8024,
+          "frames": 1988
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9053,
+          "frames": 1846
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1525
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 13,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7865,
+          "frames": 2474
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 7940,
+          "frames": 3517
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 7713,
+          "frames": 2439
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 7222,
+          "frames": 1909
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1234
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 5516,
+          "frames": 2779
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1957
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 7442,
+          "frames": 1602
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2350
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1438
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 13,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1348
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8044,
+          "frames": 2557
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2043
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 5507,
+          "frames": 2874
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 9601,
+          "frames": 2524
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 9204,
+          "frames": 3255
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 9062,
+          "frames": 2465
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 9129,
+          "frames": 2569
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 9437,
+          "frames": 3121
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1348
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 13,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 9225,
+          "frames": 1910
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 7782,
+          "frames": 1716
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 9780,
+          "frames": 1441
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1947
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 5996,
+          "frames": 2402
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7119,
+          "frames": 2308
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8207,
+          "frames": 3038
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8812,
+          "frames": 2606
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 8861,
+          "frames": 1845
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1405
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 14,
+      "run": 0,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1518
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7437,
+          "frames": 2541
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8733,
+          "frames": 3791
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 8279,
+          "frames": 1453
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1691
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 647,
+          "frames": 6895
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 2810
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 9187,
+          "frames": 2192
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 7750,
+          "frames": 2762
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 8515,
+          "frames": 1523
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 14,
+      "run": 1,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8460,
+          "frames": 2728
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1221
+        },
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8514,
+          "frames": 2714
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 8792,
+          "frames": 1831
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 8875,
+          "frames": 2113
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7288,
+          "frames": 2764
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 9250,
+          "frames": 4459
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 8599,
+          "frames": 2200
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2181
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 7976,
+          "frames": 1482
+        }
+      ],
+      "replay": null
+    },
+    {
+      "process": 14,
+      "run": 2,
+      "status": "cleared",
+      "matches_played": 10,
+      "stages": 10,
+      "matches": [
+        {
+          "opponent": 5,
+          "outcome": "win",
+          "p1_hp": 8670,
+          "frames": 2600
+        },
+        {
+          "opponent": 4,
+          "outcome": "win",
+          "p1_hp": 8221,
+          "frames": 1505
+        },
+        {
+          "opponent": 2,
+          "outcome": "win",
+          "p1_hp": 7846,
+          "frames": 2347
+        },
+        {
+          "opponent": 0,
+          "outcome": "win",
+          "p1_hp": 8954,
+          "frames": 2065
+        },
+        {
+          "opponent": 1,
+          "outcome": "win",
+          "p1_hp": 9800,
+          "frames": 2497
+        },
+        {
+          "opponent": 3,
+          "outcome": "win",
+          "p1_hp": 9054,
+          "frames": 1428
+        },
+        {
+          "opponent": 6,
+          "outcome": "win",
+          "p1_hp": 8304,
+          "frames": 2528
+        },
+        {
+          "opponent": 7,
+          "outcome": "win",
+          "p1_hp": 5121,
+          "frames": 2210
+        },
+        {
+          "opponent": 8,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 2103
+        },
+        {
+          "opponent": 9,
+          "outcome": "win",
+          "p1_hp": 10000,
+          "frames": 1342
+        }
+      ],
+      "replay": null
+    }
+  ],
+  "policies": {
+    "default": "runs/E007-hard-all-from-e002/checkpoints/final.pt",
+    "9": "runs/E008-lunatic-ft-suika/checkpoints/final.pt"
+  },
+  "difficulty": 3,
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/arcade.py",
+    "--default",
+    "runs/E007-hard-all-from-e002/checkpoints/final.pt",
+    "--policy",
+    "9=runs/E008-lunatic-ft-suika/checkpoints/final.pt",
+    "--runs",
+    "50",
+    "--processes",
+    "15",
+    "--difficulty",
+    "3",
+    "--out",
+    "experiments/arcade/A006-E007-plus-suika-lunatic"
+  ]
+}
