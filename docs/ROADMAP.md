@@ -1,7 +1,7 @@
 # Roadmap
 
 Agreed with the owner on November 28, 2026. The goal is Lunatic; Normal is
-where the method is validated first.
+where the method is validated first, then Hard, then Lunatic.
 
 | Step | Status | Decides |
 | --- | --- | --- |
@@ -9,7 +9,8 @@ where the method is validated first.
 | 2. One policy for all ten Arcade opponents (E002) | running | whether a single generalist learns |
 | 3. Generalist vs specialists at the same per-opponent budget (C001) | queued | separate policies per opponent, or a shared trunk with per-opponent heads |
 | 4. Validate the chosen scheme at Normal | next | gate: at least 90% greedy wins against each of the ten opponents on evaluation seeds |
-| 5. Lunatic | the focus | |
+| 5. Hard | after the gate | Hard already uses Lunatic's always-guard logic |
+| 6. Lunatic | the focus | |
 
 ## Why Lunatic is different
 
