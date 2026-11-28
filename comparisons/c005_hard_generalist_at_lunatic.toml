@@ -1,0 +1,68 @@
+# Re-check at Lunatic: the Hard generalist evaluated at Hard and at Lunatic on
+# the same seeds (C003 found the two levels identical in VS COM).
+name = "C005-hard-generalist-at-lunatic"
+purpose = "Hard generalist final against each Arcade opponent at Lunatic, 60 greedy episodes each; compare with C004 (same seeds at Hard)"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["greedy"]
+difficulty = 3
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 0
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 1
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 2
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 3
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 4
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 5
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 6
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 7
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 8
+
+[[entry]]
+label = "Hard generalist final at Lunatic"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 9
