@@ -6,7 +6,7 @@ The goal is a policy that clears 1P modes at Lunatic.
 > [!NOTE]
 > **Sakuya clears Lunatic Arcade in 50 of 50 runs** (500 of 500 matches, random
 > opponent order) with one shared policy plus a Suika fine-tune, trained with
-> PPO in about 2.5 hours on 16 CPU cores. See [Results](#results).
+> PPO in about 2.2 hours on 16 CPU cores (E002 → E007 → E008). See [Results](#results).
 
 The agent is a reactive policy trained with reinforcement learning. It acts
 from the current game state only; it does not search or look ahead.
