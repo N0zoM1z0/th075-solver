@@ -1,0 +1,126 @@
+"""Arcade-mode evaluation with one policy per opponent.
+
+Each run starts from the title screen with its own CRT rand state, so the
+opponent order (six base characters in random order, then the four unlocked
+ones) and the CPU's behaviour differ per run. The policy for each match is
+chosen by opponent id from a bundle; a run ends at its first loss, as in the
+game. Every run is kept as a game replay.
+
+    python -m th075rl.arcade --default experiments/E001-normal-youmu-ppo/policy_final.pt \
+        --policy 4=runs/E003-.../checkpoints/final.pt --runs 20 --difficulty 1 --out arcade/
+"""
+import argparse
+import collections
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from .export import load_checkpoint
+from .runlog import ROOT
+from .stage import stage_worker
+
+NAMES = ["Reimu", "Marisa", "Sakuya", "Alice", "Patchouli", "Youmu", "Remilia", "Yuyuko", "Yukari", "Suika", "Meiling"]
+LINE = re.compile(r"^arcade (\d+): (\w+) after (\d+)/(\d+) matches; (.*?) -> (\S+|\(no replay\))$")
+
+
+def build_bundle(default: Path, per_opponent: dict, dest: Path) -> dict:
+    """Export checkpoints into <dest>/policy-default.bin and policy-oppNN.bin."""
+    dest.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+    if default:
+        model, _ = load_checkpoint(default)
+        model.export(dest / "policy-default.bin", 0)
+        manifest["default"] = str(default)
+    for opp, ck in per_opponent.items():
+        model, _ = load_checkpoint(ck)
+        model.export(dest / f"policy-opp{opp:02d}.bin", 0)
+        manifest[str(opp)] = str(ck)
+    return manifest
+
+
+def run_arcade(bundle: Path, *, runs: int, difficulty: int, processes: int, out_dir: Path, seed: int = 4_000_037,
+               max_match_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None):
+    binary = Path(binary or ROOT / "build/host/th075env").resolve()
+    game_dir = game_dir or ROOT / "_reference/game/th075"
+    score_dat = score_dat or game_dir / "全开档/score.dat"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    results = []
+    with tempfile.TemporaryDirectory(prefix="th075arcade-") as tmp:
+        per = [runs // processes + (1 if i < runs % processes else 0) for i in range(processes)]
+        procs = []
+        for i, n in enumerate(per):
+            if not n:
+                continue
+            stage = stage_worker(game_dir, score_dat, Path(tmp) / f"arcade-{i}", difficulty)
+            args = [str(binary), "--arcade", str(n), "--bundle", str(Path(bundle).resolve()), "--game", str(stage),
+                    "--difficulty", str(difficulty), "--max-episode-frames", str(max_match_frames),
+                    "--seed", str(seed), "--worker", str(i)]
+            procs.append((i, subprocess.Popen(args, cwd=stage, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                                              text=True)))
+        for i, p in procs:
+            _, err = p.communicate()
+            for line in err.splitlines():
+                m = LINE.match(line.strip())
+                if not m:
+                    continue
+                matches = []
+                for tok in m.group(5).split():
+                    opp, outcome, hp, frames = tok.split(":")
+                    matches.append({"opponent": int(opp), "outcome": outcome, "p1_hp": int(hp), "frames": int(frames)})
+                entry = {"process": i, "run": int(m.group(1)), "status": m.group(2), "matches_played": int(m.group(3)),
+                         "stages": int(m.group(4)), "matches": matches, "replay": None}
+                path = m.group(6)
+                if path != "(no replay)" and Path(path).exists():
+                    name = f"arcade-p{i}r{entry['run']}-{entry['status']}.rep"
+                    shutil.copyfile(path, out_dir / name)
+                    entry["replay"] = name
+                results.append(entry)
+    return summarize(results)
+
+
+def summarize(results):
+    n = len(results)
+    cleared = sum(r["status"] == "cleared" for r in results)
+    by_opp = collections.defaultdict(lambda: collections.Counter())
+    reached = collections.Counter()
+    for r in results:
+        for k, mt in enumerate(r["matches"]):
+            by_opp[mt["opponent"]][mt["outcome"]] += 1
+            reached[k + 1] += 1
+    return {
+        "runs": n, "cleared": cleared, "clear_rate": round(cleared / n, 4) if n else 0.0,
+        "matches_won_mean": round(sum(sum(m["outcome"] == "win" for m in r["matches"]) for r in results) / n, 3) if n else 0,
+        "by_opponent": {NAMES[o]: dict(c) for o, c in sorted(by_opp.items())},
+        "runs_reaching_match": dict(sorted(reached.items())),
+        "run_list": results,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--default", type=Path, help="checkpoint used for opponents without their own policy")
+    ap.add_argument("--policy", action="append", default=[], metavar="OPP=CHECKPOINT")
+    ap.add_argument("--runs", type=int, default=20)
+    ap.add_argument("--processes", type=int, default=4)
+    ap.add_argument("--difficulty", type=int, required=True)
+    ap.add_argument("--max-match-frames", type=int, default=36000)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    per = {int(k): Path(v) for k, v in (p.split("=", 1) for p in args.policy)}
+    if not args.default and not per:
+        ap.error("give --default and/or --policy")
+    with tempfile.TemporaryDirectory(prefix="th075bundle-") as tmp:
+        manifest = build_bundle(args.default, per, Path(tmp))
+        res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
+                         out_dir=args.out / "replays", max_match_frames=args.max_match_frames)
+    res["policies"] = manifest
+    res["difficulty"] = args.difficulty
+    (args.out / "arcade.json").write_text(json.dumps(res, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in res.items() if k != "run_list"}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

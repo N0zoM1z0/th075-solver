@@ -24,6 +24,7 @@
 #define G_SPELL_SECOND 0x006714CCu     // signed char [2], second spell-card set choice
 #define G_STAGE 0x0067161Eu            // Arcade/Story stage counter
 #define G_STAGE_SELECTION 0x0067161Du  // background/arena id
+#define G_ARCADE_STAGES 0x0067161Fu    // number of Arcade matches in this run
 
 enum { MODE_DUEL_CPU = 1, MODE_DUEL_HUMAN = 2, MODE_STORY = 3, MODE_ARCADE = 4, MODE_PRACTICE = 5 };
 

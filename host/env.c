@@ -41,7 +41,7 @@
 #include <sys/stat.h>
 
 // ---------------------------------------------------------------- options
-enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST, MODE_DEMO, MODE_PLAYBACK };
+enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST, MODE_DEMO, MODE_PLAYBACK, MODE_ARCADE_RUN };
 static struct {
     int mode;
     const char *game_dir;
@@ -58,7 +58,9 @@ static struct {
     int demo;                 // --demo N: play N episodes with --weights and save each as a replay
     const char *demo_weights;
     int demo_greedy;
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0};
+    int arcade;               // --arcade N: play N Arcade runs with the policies in --bundle
+    const char *bundle;
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -543,7 +545,8 @@ static int read_action(void) {
 static void tap(int dik) { if (g_frame % 8 < 2) g_keys[dik] = 0x80; }
 static void navigate(int scene, uint32_t owner) {
     if (scene == SCENE_TITLE && owner) {
-        if (RD8(owner + TITLE_MENU_INDEX) != 3) tap(DIK_DOWN); else tap(DIK_A);
+        int item = opt.mode == MODE_ARCADE_RUN ? 1 : 3;  // 1 Arcade, 3 VS COM
+        if (RD8(owner + TITLE_MENU_INDEX) != item) tap(DIK_DOWN); else tap(DIK_A);
     } else if (scene == SCENE_CHARACTER_SELECT && owner) {
         int s0 = RD8(owner + SELECT_PLAYER_STATE), s1 = RD8(owner + SELECT_PLAYER_STATE + 1);
         int c0 = RD8(owner + SELECT_CHOSEN), c1 = RD8(owner + SELECT_CHOSEN + 1);
@@ -724,6 +727,89 @@ static void playback_frame(int scene, uint32_t owner, int phase, uint32_t f0, ui
     if (scene != SCENE_BATTLE) tap(DIK_A);
 }
 
+// ---------------------------------------------------------------- arcade
+// One Arcade run per fork of a zygote taken at the title screen; each run gets
+// its own CRT rand state, so the opponent order and the CPU differ per run.
+// At the start of every match the policy for that opponent is loaded from
+// <bundle>/policy-opp<id>.bin (or policy-default.bin). An Arcade loss ends the
+// run (the game offers no continue); either way the run is saved as a replay.
+static struct {
+    int active, stage, match_over, done_matches, lost, saw_name_entry, post_frames;
+    uint32_t match_frames;
+    char log[2048];
+} arc;
+static void arcade_load_policy(int opponent) {
+    char path[1024];
+    snprintf(path, sizeof path, "%s/policy-opp%02d.bin", opt.bundle, opponent);
+    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-default.bin", opt.bundle);
+    const char *err = "";
+    if (g_policy_version != 0xffffffffu) policy_free(&g_policy);
+    if (policy_load(&g_policy, path, &err)) FAIL("%s: %s", path, err);
+    g_policy_version = 0;
+}
+static void arcade_finish(const char *status) {
+    char path[600];
+    newest_replay(path, sizeof path);
+    fprintf(stderr, "arcade %u: %s after %d/%d matches; %s -> %s\n", ep.episode, status, arc.done_matches,
+            RD8(G_ARCADE_STAGES), arc.log, path[0] ? path : "(no replay)");
+    _exit(0);
+}
+static void arcade_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint32_t f1) {
+    if (scene == SCENE_REPLAY_NAME_ENTRY) { arc.saw_name_entry = 1; tap(DIK_A); return; }
+    if (arc.saw_name_entry) arcade_finish(arc.lost ? "failed" : "cleared");
+    int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
+    if (!in_battle) {
+        if (scene == SCENE_TITLE && arc.done_matches) arcade_finish(arc.lost ? "failed" : "returned");
+        navigate(scene, owner);
+        return;
+    }
+    int stage = RD8(G_STAGE);
+    if (stage != arc.stage) {  // a new match was loaded
+        arc.stage = stage;
+        arc.match_over = 0;
+        arc.match_frames = 0;
+        ep.cur = 0;
+        ep.decisions = 0;
+        g_last_action = -1;
+        arcade_load_policy(RD8(G_PLAYER_ID + 1));
+    }
+    int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+    if (!arc.match_over && (r0 <= 0 || r1 <= 0)) {
+        arc.match_over = 1;
+        arc.done_matches++;
+        int win = r1 <= 0 && r0 > 0;
+        if (!win) arc.lost = 1;
+        snprintf(arc.log + strlen(arc.log), sizeof arc.log - strlen(arc.log), "%s%d:%s:%d:%u", arc.done_matches > 1 ? " " : "",
+                 RD8(G_PLAYER_ID + 1), win ? "win" : "loss", RD16(f0 + F_HEALTH), arc.match_frames);
+    }
+    if (arc.match_over) {
+        if (phase == PHASE_VICTORY_QUOTE && RDU8(owner + BATTLE_PAUSE_MENU_OPEN)) {
+            if (RD8(owner + BATTLE_PAUSE_MENU_ROW) != 2) tap(DIK_DOWN); else tap(DIK_A);  // save replay
+        } else if (phase == PHASE_VICTORY_QUOTE) {
+            tap(DIK_A);
+        }
+        if (++arc.post_frames > 20000) FAIL("arcade: post-match navigation stuck");
+        return;
+    }
+    arc.post_frames = 0;
+    if (phase != PHASE_FIGHTING) { ep.cur = 0; return; }
+    if (++arc.match_frames > (uint32_t)opt.max_episode_frames) {
+        snprintf(arc.log + strlen(arc.log), sizeof arc.log - strlen(arc.log), "%s%d:timeout:%d:%u", arc.done_matches ? " " : "",
+                 RD8(G_PLAYER_ID + 1), RD16(f0 + F_HEALTH), arc.match_frames);
+        arc.done_matches++;
+        arcade_finish("timeout");
+    }
+    int facing = RD8(f0 + A_FACING);
+    if (!ep.cur || ep.pos >= ep.cur->len) {
+        int a = demo_decide();
+        ep.cur = &g_actions[a];
+        ep.pos = 0;
+        ep.decisions++;
+        g_last_action = a;
+    }
+    emit_frame(ep.cur->f[ep.pos++], facing);
+}
+
 // ---------------------------------------------------------------- frame hook
 static int g_in_episode;
 static void frame_hook(void) {
@@ -735,6 +821,32 @@ static void frame_hook(void) {
     int phase = in_battle ? RD8(owner + BATTLE_PHASE) : -1;
 
     if (opt.mode == MODE_PLAYBACK) { playback_frame(scene, owner, phase, f0, f1); return; }
+    if (opt.mode == MODE_ARCADE_RUN) {
+        if (!arc.active) {
+            if (scene != SCENE_TITLE || !owner) { if (g_frame > 20000) FAIL("no title screen"); tap(DIK_A); return; }
+            prctl(PR_SET_PDEATHSIG, SIGKILL);
+            for (int i = 0; i < opt.arcade; i++) {
+                pid_t pid = fork();
+                if (pid == 0) {
+                    memset(&ep, 0, sizeof ep);
+                    ep.episode = i;
+                    ep.seed = mix32(opt.seed, opt.worker, i);
+                    if (crt_holdrand_ptr()) *crt_holdrand_ptr() = ep.seed;
+                    g_rng[0] = ((uint64_t)mix32(opt.seed ^ 0x5a5a5a5au, opt.worker, i) << 32) | mix32(i, opt.seed, 77);
+                    g_rng[1] = ((uint64_t)mix32(opt.worker, i, opt.seed) << 32) | 0x9e3779b9u;
+                    arc.active = 1;
+                    arc.stage = -1;
+                    return;
+                }
+                int stt;
+                waitpid(pid, &stt, 0);
+                if (!(WIFEXITED(stt) && WEXITSTATUS(stt) == 0)) logf_("arcade run %d failed (status %#x)", i, stt);
+            }
+            _exit(0);
+        }
+        arcade_frame(scene, owner, phase, f0, f1);
+        return;
+    }
     if (!g_in_episode && !st.active) {
         if (in_battle && phase == PHASE_FIGHTING) {
             become_zygote();  // returns in the child only
@@ -872,6 +984,8 @@ int main(int argc, char **argv) {
         else if (ARG("--weights")) opt.demo_weights = v;
         else if (!strcmp(a, "--greedy")) opt.demo_greedy = 1;
         else if (!strcmp(a, "--playback")) opt.mode = MODE_PLAYBACK;
+        else if (ARG("--arcade")) { opt.mode = MODE_ARCADE_RUN; opt.arcade = atoi(v); }
+        else if (ARG("--bundle")) opt.bundle = v;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
@@ -887,6 +1001,7 @@ int main(int argc, char **argv) {
     g_time_base = opt.boot_ms;
     if (opt.mode == MODE_SELFTEST) st.index = 0;
     if (opt.mode == MODE_DEMO && !opt.demo_weights) { fprintf(stderr, "--demo needs --weights\n"); return 2; }
+    if (opt.mode == MODE_ARCADE_RUN && !opt.bundle) { fprintf(stderr, "--arcade needs --bundle\n"); return 2; }
     runtime_set_frame_hook(frame_hook);
     if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
     return runtime_run(opt.game_dir);
