@@ -1,0 +1,907 @@
+{
+  "name": "C002-normal-policies-vs-all-opponents",
+  "purpose": "E001 (Youmu only) and E002 (all ten) final policies against each Arcade opponent at Normal, 60 episodes each",
+  "rows": [
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 0,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 58,
+        "timeout": 2
+      },
+      "win_rate": 0.9667,
+      "win_rate_ci95": [
+        0.8864,
+        0.9908
+      ],
+      "rounds_lost_mean": 0.05,
+      "dmg_dealt_mean": 23417.4,
+      "dmg_taken_mean": 7251.4,
+      "frames_mean": 6029.2
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 0,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 8,
+        "win": 52
+      },
+      "win_rate": 0.8667,
+      "win_rate_ci95": [
+        0.7583,
+        0.9309
+      ],
+      "rounds_lost_mean": 0.15,
+      "dmg_dealt_mean": 24030.9,
+      "dmg_taken_mean": 9703.4,
+      "frames_mean": 7333.4
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 1,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 22636.2,
+      "dmg_taken_mean": 5855.7,
+      "frames_mean": 4970.5
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 1,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 58,
+        "timeout": 2
+      },
+      "win_rate": 0.9667,
+      "win_rate_ci95": [
+        0.8864,
+        0.9908
+      ],
+      "rounds_lost_mean": 0.033,
+      "dmg_dealt_mean": 22830.0,
+      "dmg_taken_mean": 7387.2,
+      "frames_mean": 5711.9
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 2,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 57,
+        "timeout": 3
+      },
+      "win_rate": 0.95,
+      "win_rate_ci95": [
+        0.863,
+        0.9829
+      ],
+      "rounds_lost_mean": 0.133,
+      "dmg_dealt_mean": 23864.0,
+      "dmg_taken_mean": 8206.7,
+      "frames_mean": 6018.7
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 2,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 54,
+        "timeout": 5,
+        "loss": 1
+      },
+      "win_rate": 0.9,
+      "win_rate_ci95": [
+        0.7985,
+        0.9534
+      ],
+      "rounds_lost_mean": 0.167,
+      "dmg_dealt_mean": 24255.6,
+      "dmg_taken_mean": 10630.1,
+      "frames_mean": 7054.6
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 3,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 22117.5,
+      "dmg_taken_mean": 2772.4,
+      "frames_mean": 4340.5
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 3,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.017,
+      "dmg_dealt_mean": 22581.6,
+      "dmg_taken_mean": 4774.0,
+      "frames_mean": 5243.9
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 4,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19868.5,
+      "dmg_taken_mean": 2818.7,
+      "frames_mean": 3681.5
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 4,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20143.5,
+      "dmg_taken_mean": 3590.4,
+      "frames_mean": 4278.8
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 5,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 21107.8,
+      "dmg_taken_mean": 1828.8,
+      "frames_mean": 3364.6
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 5,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 22083.5,
+      "dmg_taken_mean": 3012.8,
+      "frames_mean": 3837.8
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 6,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 53,
+        "timeout": 6,
+        "loss": 1
+      },
+      "win_rate": 0.8833,
+      "win_rate_ci95": [
+        0.7782,
+        0.9423
+      ],
+      "rounds_lost_mean": 0.3,
+      "dmg_dealt_mean": 24995.9,
+      "dmg_taken_mean": 11218.0,
+      "frames_mean": 6889.6
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 6,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 55,
+        "timeout": 5
+      },
+      "win_rate": 0.9167,
+      "win_rate_ci95": [
+        0.8193,
+        0.9639
+      ],
+      "rounds_lost_mean": 0.283,
+      "dmg_dealt_mean": 25176.3,
+      "dmg_taken_mean": 11273.0,
+      "frames_mean": 7592.0
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 7,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.05,
+      "dmg_dealt_mean": 23199.4,
+      "dmg_taken_mean": 8588.6,
+      "frames_mean": 4994.4
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 7,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 59,
+        "loss": 1
+      },
+      "win_rate": 0.9833,
+      "win_rate_ci95": [
+        0.9114,
+        0.9971
+      ],
+      "rounds_lost_mean": 0.183,
+      "dmg_dealt_mean": 24623.9,
+      "dmg_taken_mean": 9893.5,
+      "frames_mean": 5897.8
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 8,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.017,
+      "dmg_dealt_mean": 23588.7,
+      "dmg_taken_mean": 7122.1,
+      "frames_mean": 6337.0
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 8,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 58,
+        "timeout": 2
+      },
+      "win_rate": 0.9667,
+      "win_rate_ci95": [
+        0.8864,
+        0.9908
+      ],
+      "rounds_lost_mean": 0.083,
+      "dmg_dealt_mean": 23997.1,
+      "dmg_taken_mean": 9212.6,
+      "frames_mean": 7130.3
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 9,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 45,
+        "loss": 11,
+        "timeout": 4
+      },
+      "win_rate": 0.75,
+      "win_rate_ci95": [
+        0.6277,
+        0.8422
+      ],
+      "rounds_lost_mean": 0.433,
+      "dmg_dealt_mean": 21312.2,
+      "dmg_taken_mean": 9357.4,
+      "frames_mean": 5590.1
+    },
+    {
+      "label": "E001 final (trained vs Youmu)",
+      "run": "E001-normal-youmu-ppo",
+      "checkpoint": "E001-normal-youmu-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 9,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 16,
+        "win": 39,
+        "timeout": 5
+      },
+      "win_rate": 0.65,
+      "win_rate_ci95": [
+        0.5236,
+        0.7583
+      ],
+      "rounds_lost_mean": 0.617,
+      "dmg_dealt_mean": 20996.3,
+      "dmg_taken_mean": 12126.6,
+      "frames_mean": 6448.1
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 0,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.017,
+      "dmg_dealt_mean": 20220.2,
+      "dmg_taken_mean": 3991.1,
+      "frames_mean": 3247.4
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 0,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.017,
+      "dmg_dealt_mean": 20591.9,
+      "dmg_taken_mean": 4404.1,
+      "frames_mean": 3441.8
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 1,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20951.5,
+      "dmg_taken_mean": 4475.1,
+      "frames_mean": 3656.7
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 1,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.033,
+      "dmg_dealt_mean": 20583.8,
+      "dmg_taken_mean": 4893.4,
+      "frames_mean": 3748.0
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 2,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20483.6,
+      "dmg_taken_mean": 5036.6,
+      "frames_mean": 3460.5
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 2,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.033,
+      "dmg_dealt_mean": 21133.2,
+      "dmg_taken_mean": 6369.0,
+      "frames_mean": 3782.6
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 3,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19800.2,
+      "dmg_taken_mean": 1344.2,
+      "frames_mean": 2686.6
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 3,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19799.3,
+      "dmg_taken_mean": 1442.7,
+      "frames_mean": 2735.5
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 4,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19715.0,
+      "dmg_taken_mean": 1896.5,
+      "frames_mean": 2452.2
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 4,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19719.3,
+      "dmg_taken_mean": 2125.2,
+      "frames_mean": 2533.5
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 5,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20984.7,
+      "dmg_taken_mean": 5191.2,
+      "frames_mean": 3383.4
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 5,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.067,
+      "dmg_dealt_mean": 21321.8,
+      "dmg_taken_mean": 7440.6,
+      "frames_mean": 3790.9
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 6,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 52,
+        "loss": 6,
+        "timeout": 2
+      },
+      "win_rate": 0.8667,
+      "win_rate_ci95": [
+        0.7583,
+        0.9309
+      ],
+      "rounds_lost_mean": 0.45,
+      "dmg_dealt_mean": 24579.4,
+      "dmg_taken_mean": 11993.5,
+      "frames_mean": 6224.9
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 6,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 54,
+        "loss": 3,
+        "timeout": 3
+      },
+      "win_rate": 0.9,
+      "win_rate_ci95": [
+        0.7985,
+        0.9534
+      ],
+      "rounds_lost_mean": 0.383,
+      "dmg_dealt_mean": 24556.4,
+      "dmg_taken_mean": 12981.4,
+      "frames_mean": 6595.9
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 7,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20122.6,
+      "dmg_taken_mean": 3482.4,
+      "frames_mean": 2820.6
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 7,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20355.6,
+      "dmg_taken_mean": 4110.8,
+      "frames_mean": 3126.6
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 8,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20138.3,
+      "dmg_taken_mean": 2915.9,
+      "frames_mean": 3226.8
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 8,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.017,
+      "dmg_dealt_mean": 20547.5,
+      "dmg_taken_mean": 4151.9,
+      "frames_mean": 3637.7
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 9,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 57,
+        "loss": 3
+      },
+      "win_rate": 0.95,
+      "win_rate_ci95": [
+        0.863,
+        0.9829
+      ],
+      "rounds_lost_mean": 0.117,
+      "dmg_dealt_mean": 20178.8,
+      "dmg_taken_mean": 4951.5,
+      "frames_mean": 3162.4
+    },
+    {
+      "label": "E002 final (trained vs all)",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 9,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 58,
+        "loss": 2
+      },
+      "win_rate": 0.9667,
+      "win_rate_ci95": [
+        0.8864,
+        0.9908
+      ],
+      "rounds_lost_mean": 0.067,
+      "dmg_dealt_mean": 20076.8,
+      "dmg_taken_mean": 5358.1,
+      "frames_mean": 3223.4
+    }
+  ]
+}
