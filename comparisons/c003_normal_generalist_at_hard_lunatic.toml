@@ -1,0 +1,147 @@
+# Transfer of the Normal generalist to Hard and Lunatic, where the CPU always
+# guards when its frame allows it.
+name = "C003-normal-generalist-at-hard-lunatic"
+purpose = "E002 (Normal, all opponents) final policy against each Arcade opponent at Hard and Lunatic, 60 greedy episodes each"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["greedy"]
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 0
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 1
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 2
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 3
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 4
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 5
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 6
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 7
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 8
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 2"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 9
+difficulty = 2
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 0
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 1
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 2
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 3
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 4
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 5
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 6
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 7
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 8
+difficulty = 3
+
+[[entry]]
+label = "E002 final at difficulty 3"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 9
+difficulty = 3
