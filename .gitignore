@@ -1,0 +1,11 @@
+# Local reference clones and game data (copyrighted, ~1.6 GB). Never commit.
+_reference/
+
+# Build and run outputs
+build/
+run/
+*.o
+
+# Game-written files
+log.txt
+replay.tmp
