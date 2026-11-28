@@ -6,9 +6,9 @@ where the method is validated first, then Hard, then Lunatic.
 | Step | Status | Decides |
 | --- | --- | --- |
 | 1. Pipeline at Normal against one opponent (E001) | done: 0/60 → 60/60 | the pipeline works end to end |
-| 2. One policy for all ten Arcade opponents (E002) | running | whether a single generalist learns |
-| 3. Generalist vs specialists at the same per-opponent budget (C001) | queued | separate policies per opponent, or a shared trunk with per-opponent heads |
-| 4. Validate the chosen scheme at Normal | next | gate: at least 90% greedy wins against each of the ten opponents on evaluation seeds |
+| 2. One policy for all ten Arcade opponents (E002) | done: greedy 86/90, 9 of 10 opponents at or above 90% (C002); Arcade 18/20 (A002) | a single generalist learns at Normal |
+| 3. Generalist vs specialists at the same per-opponent budget (C001) | done: equal on Patchouli and Alice; the Reimu specialist stalled at 0% | scheme: shared pretraining on all opponents plus per-opponent fine-tunes where needed |
+| 4. Validate the chosen scheme at Normal | next: Remilia fine-tune (86.7% in C002) | gate: at least 90% greedy wins against each of the ten opponents on evaluation seeds |
 | 5. Hard | after the gate | Hard already uses Lunatic's always-guard logic |
 | 6. Lunatic | the focus | |
 

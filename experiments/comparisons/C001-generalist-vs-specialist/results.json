@@ -1,0 +1,402 @@
+{
+  "name": "C001-generalist-vs-specialist",
+  "purpose": "Per opponent and on the same 60 evaluation seeds: E002 generalist (final, ~5.33M decisions of that opponent) vs a specialist at the same budget and at 8M decisions",
+  "rows": [
+    {
+      "label": "generalist E002 final",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 4,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19719.3,
+      "dmg_taken_mean": 2125.2,
+      "frames_mean": 2533.5
+    },
+    {
+      "label": "generalist E002 final",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 4,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19715.0,
+      "dmg_taken_mean": 1896.5,
+      "frames_mean": 2452.2
+    },
+    {
+      "label": "specialist at 5.33M",
+      "run": "E003-spec-normal-patchouli",
+      "checkpoint": "E003-spec-normal-patchouli/checkpoints/update-000675.pt",
+      "checkpoint_decisions": 5184000,
+      "opponent": 4,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19901.8,
+      "dmg_taken_mean": 3933.1,
+      "frames_mean": 4001.0
+    },
+    {
+      "label": "specialist at 5.33M",
+      "run": "E003-spec-normal-patchouli",
+      "checkpoint": "E003-spec-normal-patchouli/checkpoints/update-000675.pt",
+      "checkpoint_decisions": 5184000,
+      "opponent": 4,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19873.4,
+      "dmg_taken_mean": 2693.8,
+      "frames_mean": 3776.0
+    },
+    {
+      "label": "specialist final (8M)",
+      "run": "E003-spec-normal-patchouli",
+      "checkpoint": "E003-spec-normal-patchouli/checkpoints/final.pt",
+      "checkpoint_decisions": 7994880,
+      "opponent": 4,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19864.4,
+      "dmg_taken_mean": 1922.1,
+      "frames_mean": 3228.0
+    },
+    {
+      "label": "specialist final (8M)",
+      "run": "E003-spec-normal-patchouli",
+      "checkpoint": "E003-spec-normal-patchouli/checkpoints/final.pt",
+      "checkpoint_decisions": 7994880,
+      "opponent": 4,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19704.5,
+      "dmg_taken_mean": 1554.6,
+      "frames_mean": 3014.4
+    },
+    {
+      "label": "generalist E002 final",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 3,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19799.3,
+      "dmg_taken_mean": 1442.7,
+      "frames_mean": 2735.5
+    },
+    {
+      "label": "generalist E002 final",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 3,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19800.2,
+      "dmg_taken_mean": 1344.2,
+      "frames_mean": 2686.6
+    },
+    {
+      "label": "specialist at 5.33M",
+      "run": "E004-spec-normal-alice",
+      "checkpoint": "E004-spec-normal-alice/checkpoints/update-000675.pt",
+      "checkpoint_decisions": 5184000,
+      "opponent": 3,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20005.9,
+      "dmg_taken_mean": 2003.5,
+      "frames_mean": 2716.9
+    },
+    {
+      "label": "specialist at 5.33M",
+      "run": "E004-spec-normal-alice",
+      "checkpoint": "E004-spec-normal-alice/checkpoints/update-000675.pt",
+      "checkpoint_decisions": 5184000,
+      "opponent": 3,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20357.8,
+      "dmg_taken_mean": 2179.0,
+      "frames_mean": 2758.4
+    },
+    {
+      "label": "specialist final (8M)",
+      "run": "E004-spec-normal-alice",
+      "checkpoint": "E004-spec-normal-alice/checkpoints/final.pt",
+      "checkpoint_decisions": 7994880,
+      "opponent": 3,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20030.0,
+      "dmg_taken_mean": 2065.6,
+      "frames_mean": 2718.8
+    },
+    {
+      "label": "specialist final (8M)",
+      "run": "E004-spec-normal-alice",
+      "checkpoint": "E004-spec-normal-alice/checkpoints/final.pt",
+      "checkpoint_decisions": 7994880,
+      "opponent": 3,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 20211.2,
+      "dmg_taken_mean": 2385.8,
+      "frames_mean": 2790.1
+    },
+    {
+      "label": "generalist E002 final",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 0,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.017,
+      "dmg_dealt_mean": 20591.9,
+      "dmg_taken_mean": 4404.1,
+      "frames_mean": 3441.8
+    },
+    {
+      "label": "generalist E002 final",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 0,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.017,
+      "dmg_dealt_mean": 20220.2,
+      "dmg_taken_mean": 3991.1,
+      "frames_mean": 3247.4
+    },
+    {
+      "label": "specialist at 5.33M",
+      "run": "E005-spec-normal-reimu",
+      "checkpoint": "E005-spec-normal-reimu/checkpoints/update-000675.pt",
+      "checkpoint_decisions": 5184000,
+      "opponent": 0,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 60
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_lost_mean": 0.917,
+      "dmg_dealt_mean": 11680.1,
+      "dmg_taken_mean": 13957.4,
+      "frames_mean": 10800.0
+    },
+    {
+      "label": "specialist at 5.33M",
+      "run": "E005-spec-normal-reimu",
+      "checkpoint": "E005-spec-normal-reimu/checkpoints/update-000675.pt",
+      "checkpoint_decisions": 5184000,
+      "opponent": 0,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 60
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_lost_mean": 0.883,
+      "dmg_dealt_mean": 11130.0,
+      "dmg_taken_mean": 12506.7,
+      "frames_mean": 10800.0
+    },
+    {
+      "label": "specialist final (8M)",
+      "run": "E005-spec-normal-reimu",
+      "checkpoint": "E005-spec-normal-reimu/checkpoints/final.pt",
+      "checkpoint_decisions": 7994880,
+      "opponent": 0,
+      "mode": "sampled",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 60
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_lost_mean": 0.817,
+      "dmg_dealt_mean": 11638.4,
+      "dmg_taken_mean": 12753.5,
+      "frames_mean": 10800.0
+    },
+    {
+      "label": "specialist final (8M)",
+      "run": "E005-spec-normal-reimu",
+      "checkpoint": "E005-spec-normal-reimu/checkpoints/final.pt",
+      "checkpoint_decisions": 7994880,
+      "opponent": 0,
+      "mode": "greedy",
+      "difficulty": 1,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 60
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_lost_mean": 0.133,
+      "dmg_dealt_mean": 10289.9,
+      "dmg_taken_mean": 8384.4,
+      "frames_mean": 10800.0
+    }
+  ]
+}

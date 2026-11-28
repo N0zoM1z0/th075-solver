@@ -1,0 +1,189 @@
+{
+  "id": "E005",
+  "name": "spec-normal-reimu",
+  "date": "2026-11-28",
+  "status": "completed",
+  "git_commit": "35819a5fc2",
+  "config_digest": "368bdd9d713c",
+  "purpose": "Specialist vs reimu (Normal), 8M decisions; compare with E002 at its per-opponent budget (~5.33M decisions)",
+  "character": 2,
+  "opponents": "0",
+  "difficulty": 1,
+  "decisions": 7994880,
+  "updates": 1041,
+  "wall_hours": 0.22,
+  "train_win_rate_last": 0.0,
+  "eval_win_rate": 0.0,
+  "eval_mode": "sampled",
+  "eval": {
+    "baseline": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 60
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_won_mean": 0.033,
+      "rounds_lost_mean": 0.95,
+      "dmg_dealt_mean": 10192.4,
+      "dmg_taken_mean": 15338.1,
+      "frames_mean": 10800.0,
+      "by_opponent": {
+        "0": {
+          "episodes": 60,
+          "outcomes": {
+            "timeout": 60
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.0602
+          ],
+          "rounds_won_mean": 0.033,
+          "rounds_lost_mean": 0.95,
+          "dmg_dealt_mean": 10192.4,
+          "dmg_taken_mean": 15338.1,
+          "frames_mean": 10800.0
+        }
+      }
+    },
+    "sampled": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 60
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_won_mean": 0.067,
+      "rounds_lost_mean": 0.817,
+      "dmg_dealt_mean": 11638.4,
+      "dmg_taken_mean": 12753.5,
+      "frames_mean": 10800.0,
+      "by_opponent": {
+        "0": {
+          "episodes": 60,
+          "outcomes": {
+            "timeout": 60
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.0602
+          ],
+          "rounds_won_mean": 0.067,
+          "rounds_lost_mean": 0.817,
+          "dmg_dealt_mean": 11638.4,
+          "dmg_taken_mean": 12753.5,
+          "frames_mean": 10800.0
+        }
+      }
+    },
+    "greedy": {
+      "greedy": true,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 60
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_won_mean": 0.067,
+      "rounds_lost_mean": 0.133,
+      "dmg_dealt_mean": 10289.9,
+      "dmg_taken_mean": 8384.4,
+      "frames_mean": 10800.0,
+      "by_opponent": {
+        "0": {
+          "episodes": 60,
+          "outcomes": {
+            "timeout": 60
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.0602
+          ],
+          "rounds_won_mean": 0.067,
+          "rounds_lost_mean": 0.133,
+          "dmg_dealt_mean": 10289.9,
+          "dmg_taken_mean": 8384.4,
+          "frames_mean": 10800.0
+        }
+      }
+    }
+  },
+  "demo": [
+    {
+      "process": 0,
+      "episode": 0,
+      "outcome": "loss",
+      "detail": "P1 hp 0 rounds 0, CPU hp 4966 rounds 1, 21429 frames, 7380 decisions",
+      "replay": "E005-p0e0-loss.rep"
+    },
+    {
+      "process": 1,
+      "episode": 0,
+      "outcome": "loss",
+      "detail": "P1 hp 0 rounds 0, CPU hp 922 rounds 2, 20616 frames, 7126 decisions",
+      "replay": "E005-p1e0-loss.rep"
+    },
+    {
+      "process": 2,
+      "episode": 0,
+      "outcome": "loss",
+      "detail": "P1 hp 0 rounds 0, CPU hp 5432 rounds 2, 15739 frames, 5507 decisions",
+      "replay": "E005-p2e0-loss.rep"
+    },
+    {
+      "process": 3,
+      "episode": 0,
+      "outcome": "loss",
+      "detail": "P1 hp 0 rounds 0, CPU hp 4906 rounds 2, 23228 frames, 8119 decisions",
+      "replay": "E005-p3e0-loss.rep"
+    }
+  ],
+  "final_metrics": {
+    "update": 1041,
+    "decisions": 7994880,
+    "episodes": 0,
+    "lr": 3.03e-05,
+    "win_rate_100": 0.0,
+    "loss_rate_100": 0.0,
+    "timeout_rate_100": 1.0,
+    "reward_100": 0.4305,
+    "dmg_dealt_100": 11534.7,
+    "dmg_taken_100": 12169.6,
+    "rounds_won_100": 0.14,
+    "policy_loss": -0.00117,
+    "value_loss": 0.00079,
+    "entropy": 3.81726,
+    "approx_kl": 7e-05,
+    "clip_frac": 0.0,
+    "epochs_run": 4,
+    "explained_variance": 0.69981,
+    "logp_drift": 1.1920928955078125e-06,
+    "collect_s": 0.29,
+    "update_s": 0.26,
+    "decisions_per_s": 26416.4,
+    "mem_available_gb": 210.3,
+    "trainer_rss_gb": 0.47,
+    "workers_rss_mb": 437.2,
+    "wall_s": 761.5
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "greedy": false,
+  "episodes": [
+    {
+      "process": 0,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 9800 rounds 2, CPU hp 0 rounds 0, 2663 frames, 316 decisions",
+      "replay": "E004-p0e0-win.rep"
+    },
+    {
+      "process": 1,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 8612 rounds 2, CPU hp 0 rounds 0, 2989 frames, 362 decisions",
+      "replay": "E004-p1e0-win.rep"
+    },
+    {
+      "process": 2,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 9601 rounds 2, CPU hp 0 rounds 0, 2309 frames, 267 decisions",
+      "replay": "E004-p2e0-win.rep"
+    },
+    {
+      "process": 3,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 9800 rounds 2, CPU hp 0 rounds 0, 2269 frames, 265 decisions",
+      "replay": "E004-p3e0-win.rep"
+    }
+  ]
+}

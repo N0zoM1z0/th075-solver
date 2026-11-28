@@ -1,0 +1,19 @@
+# Specialist: one policy for one opponent, to compare with the all-opponent
+# generalist (E002) at the same per-opponent decision budget.
+name = "spec-normal-patchouli"
+purpose = "Specialist vs patchouli (Normal), 8M decisions; compare with E002 at its per-opponent budget (~5.33M decisions)"
+
+[env]
+character = 2
+opponents = [4]
+difficulty = 1
+max_episode_frames = 10800
+n_envs = 15
+seed = 11
+
+[ppo]
+total_decisions = 8_000_000
+
+[resources]
+checkpoint_every_updates = 25
+keep_checkpoints = 60
