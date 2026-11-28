@@ -704,26 +704,40 @@ static void demo_post_match(int scene, uint32_t owner, int phase) {
 // ---------------------------------------------------------------- playback
 // Watch the first replay in replay/ through the game's replay browser and
 // report the match result, to check that a saved replay reproduces its episode.
-static uint64_t g_pb_battle_frames;
+static uint64_t g_pb_battle_frames, g_pb_idle_frames;
+static int g_pb_matches, g_pb_in_match = 1;
+// Follow every match of the replay (Arcade replays hold one record per
+// match); stop when the game returns to the replay browser after a match.
 static void playback_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint32_t f1) {
     if (scene == SCENE_TITLE && owner) {
         if (RD8(owner + TITLE_MENU_INDEX) != 5) tap(DIK_DOWN); else tap(DIK_A);
         return;
     }
-    if (scene == SCENE_REPLAY_BROWSER) { tap(DIK_A); return; }
+    if (scene == SCENE_REPLAY_BROWSER) {
+        if (g_pb_matches) { fprintf(stderr, "playback: replay ended after %d matches\n", g_pb_matches); _exit(0); }
+        tap(DIK_A);
+        return;
+    }
     if (scene == SCENE_BATTLE && owner && f0 && f1) {
         if (RD8(G_REPLAY_MODE) != 2 && RD8(G_REPLAY_MODE) != 4) FAIL("battle is not a replay playback (mode %d)", RD8(G_REPLAY_MODE));
         if (phase == PHASE_FIGHTING) g_pb_battle_frames++;
         int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
-        if (r0 <= 0 || r1 <= 0) {
-            fprintf(stderr, "playback: %s, P1 hp %d rounds %d, CPU hp %d rounds %d, %llu fighting frames, rand %#x\n",
-                    r1 <= 0 && r0 > 0 ? "win" : r0 <= 0 && r1 > 0 ? "loss" : "draw", RD16(f0 + F_HEALTH), r0,
-                    RD16(f1 + F_HEALTH), r1, (unsigned long long)g_pb_battle_frames, crt_holdrand_ptr() ? *crt_holdrand_ptr() : 0);
-            _exit(0);
+        if (g_pb_in_match && (r0 <= 0 || r1 <= 0)) {
+            g_pb_matches++;
+            g_pb_in_match = 0;
+            fprintf(stderr, "playback: match %d vs %d: %s, P1 hp %d rounds %d, CPU hp %d rounds %d, %llu fighting frames\n",
+                    g_pb_matches, RD8(G_PLAYER_ID + 1), r1 <= 0 && r0 > 0 ? "win" : r0 <= 0 && r1 > 0 ? "loss" : "draw",
+                    RD16(f0 + F_HEALTH), r0, RD16(f1 + F_HEALTH), r1, (unsigned long long)g_pb_battle_frames);
+            g_pb_battle_frames = 0;
+        } else if (!g_pb_in_match && r0 > 0 && r1 > 0) {
+            g_pb_in_match = 1;
         }
+        // A match whose record ran out of input stands still: report it instead of waiting forever.
+        if (phase == PHASE_FIGHTING && g_pb_in_match && ++g_pb_idle_frames > 60000) FAIL("playback: match %d never ended", g_pb_matches + 1);
         return;
     }
-    if (g_frame > 200000) FAIL("playback did not finish");
+    g_pb_idle_frames = 0;
+    if (g_frame > 2000000) FAIL("playback did not finish");
     if (scene != SCENE_BATTLE) tap(DIK_A);
 }
 
