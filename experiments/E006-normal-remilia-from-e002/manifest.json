@@ -1,0 +1,42 @@
+{
+  "id": "E006",
+  "name": "normal-remilia-from-e002",
+  "started": "2026-11-28 18:07:28 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/normal_remilia_from_e002.toml"
+  ],
+  "git_commit": "44b4dc378376f26ca8daa63ca016c1d7dbc311b4",
+  "git_dirty": false,
+  "config_digest": "6c6c6653bf47",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "44.15",
+    "53.03",
+    "54.13"
+  ],
+  "mem_available_gb_at_start": 217.3,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "48ed5d116c417d0b8d57e904740f62226fdbf670a9e1092740bda81bc59b5575"
+}

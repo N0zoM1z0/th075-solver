@@ -1,0 +1,23 @@
+# Compromise scheme: shared pretraining (E002) plus a per-opponent fine-tune
+# for the one matchup below the Normal gate.
+name = "normal-remilia-from-e002"
+purpose = "Fine-tune the E002 generalist on Remilia (Normal), its only matchup below 90% greedy (86.7% in C002)"
+
+[env]
+character = 2
+opponents = [6]
+difficulty = 1
+max_episode_frames = 10800
+n_envs = 15
+seed = 31
+
+[init]
+checkpoint = "runs/E002-normal-all-ppo/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 6_000_000
+lr = 1e-4
+
+[resources]
+checkpoint_every_updates = 50
+keep_checkpoints = 20
