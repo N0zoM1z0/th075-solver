@@ -1,0 +1,21 @@
+# Hard, Youmu only, warm-started from the Normal Youmu specialist (E001).
+name = "hard-youmu-from-e001"
+purpose = "Specialist at Hard: Youmu, warm start from E001 final"
+
+[env]
+character = 2
+opponents = [5]
+difficulty = 2
+max_episode_frames = 10800
+n_envs = 15
+seed = 22
+
+[init]
+checkpoint = "experiments/E001-normal-youmu-ppo/policy_final.pt"
+
+[ppo]
+total_decisions = 20_000_000
+
+[resources]
+checkpoint_every_updates = 50
+keep_checkpoints = 20
