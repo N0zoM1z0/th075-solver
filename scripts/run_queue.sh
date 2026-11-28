@@ -13,7 +13,9 @@ if [ "${1:-}" = "--after" ]; then
     log=$2; shift 2
     echo "[queue] waiting for $log to publish"
     until grep -qE "published|Traceback|stopped:" "$log" 2>/dev/null; do sleep 30; done
-    while pgrep -f "th075rl.train" >/dev/null; do sleep 10; done
+    # Match only python processes running the trainer (shell wrappers whose
+    # command text merely mentions the module must not count).
+    while pgrep -f "^[^ ]*python[^ ]* -m th075rl\.train" >/dev/null; do sleep 10; done
 fi
 n=0
 for job in "$@"; do
