@@ -41,7 +41,7 @@
 #include <sys/stat.h>
 
 // ---------------------------------------------------------------- options
-enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST, MODE_DEMO };
+enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST, MODE_DEMO, MODE_PLAYBACK };
 static struct {
     int mode;
     const char *game_dir;
@@ -698,6 +698,32 @@ static void demo_post_match(int scene, uint32_t owner, int phase) {
     if (++g_demo_post_frames > 6000) FAIL("demo: post-match navigation stuck (scene %d, phase %d)", scene, phase);
 }
 
+// ---------------------------------------------------------------- playback
+// Watch the first replay in replay/ through the game's replay browser and
+// report the match result, to check that a saved replay reproduces its episode.
+static uint64_t g_pb_battle_frames;
+static void playback_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint32_t f1) {
+    if (scene == SCENE_TITLE && owner) {
+        if (RD8(owner + TITLE_MENU_INDEX) != 5) tap(DIK_DOWN); else tap(DIK_A);
+        return;
+    }
+    if (scene == SCENE_REPLAY_BROWSER) { tap(DIK_A); return; }
+    if (scene == SCENE_BATTLE && owner && f0 && f1) {
+        if (RD8(G_REPLAY_MODE) != 2 && RD8(G_REPLAY_MODE) != 4) FAIL("battle is not a replay playback (mode %d)", RD8(G_REPLAY_MODE));
+        if (phase == PHASE_FIGHTING) g_pb_battle_frames++;
+        int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+        if (r0 <= 0 || r1 <= 0) {
+            fprintf(stderr, "playback: %s, P1 hp %d rounds %d, CPU hp %d rounds %d, %llu fighting frames, rand %#x\n",
+                    r1 <= 0 && r0 > 0 ? "win" : r0 <= 0 && r1 > 0 ? "loss" : "draw", RD16(f0 + F_HEALTH), r0,
+                    RD16(f1 + F_HEALTH), r1, (unsigned long long)g_pb_battle_frames, crt_holdrand_ptr() ? *crt_holdrand_ptr() : 0);
+            _exit(0);
+        }
+        return;
+    }
+    if (g_frame > 200000) FAIL("playback did not finish");
+    if (scene != SCENE_BATTLE) tap(DIK_A);
+}
+
 // ---------------------------------------------------------------- frame hook
 static int g_in_episode;
 static void frame_hook(void) {
@@ -708,6 +734,7 @@ static void frame_hook(void) {
     int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
     int phase = in_battle ? RD8(owner + BATTLE_PHASE) : -1;
 
+    if (opt.mode == MODE_PLAYBACK) { playback_frame(scene, owner, phase, f0, f1); return; }
     if (!g_in_episode && !st.active) {
         if (in_battle && phase == PHASE_FIGHTING) {
             become_zygote();  // returns in the child only
@@ -844,6 +871,7 @@ int main(int argc, char **argv) {
         else if (ARG("--demo")) { opt.mode = MODE_DEMO; opt.demo = atoi(v); }
         else if (ARG("--weights")) opt.demo_weights = v;
         else if (!strcmp(a, "--greedy")) opt.demo_greedy = 1;
+        else if (!strcmp(a, "--playback")) opt.mode = MODE_PLAYBACK;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
