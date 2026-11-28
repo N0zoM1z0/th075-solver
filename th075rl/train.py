@@ -118,6 +118,17 @@ def main():
     model = ActorCritic(P.OBS_DIM, P.OBS_INTS, pool.n_actions, **cfg["model"])
     shape = model.shape
     optimizer = torch.optim.Adam(model.parameters(), lr=pcfg["lr"], eps=1e-5)
+    init = cfg["init"]
+    if init["checkpoint"]:
+        src = torch.load(ROOT / init["checkpoint"], map_location="cpu", weights_only=False)
+        if src["model_shape"] != shape:
+            raise ValueError(f"init checkpoint shape {src['model_shape']} does not match {shape}")
+        model.load_state_dict(src["model"])
+        if init["load_optimizer"]:
+            optimizer.load_state_dict(src["optimizer"])
+            for g in optimizer.param_groups:
+                g["lr"] = pcfg["lr"]
+        run.log(f"initialized from {init['checkpoint']} ({src.get('run_id')}, {src.get('decisions')} decisions)")
     run.write_json("obs_names.json", obs_names)
     n_params = sum(p.numel() for p in model.parameters())
     run.log(f"{env['n_envs']} workers, {pool.n_actions} actions, obs {P.OBS_DIM}, {n_params} parameters")

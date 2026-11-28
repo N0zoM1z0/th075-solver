@@ -26,6 +26,9 @@ DEFAULTS = {
     },
     "reward": {"damage": 1.0, "round": 1.0, "match": 2.0, "spirit": 0.1, "spirit_lost": 0.0},
     "model": {"hidden": 256, "layers": 2, "emb_action": 16, "emb_last": 8, "emb_opp": 4},
+    # Warm start: copy network weights from a checkpoint (path relative to the
+    # repository); "" trains from scratch. The architecture must match.
+    "init": {"checkpoint": "", "load_optimizer": False},
     "ppo": {
         "total_decisions": 20_000_000,
         "rollout_steps": 512,
