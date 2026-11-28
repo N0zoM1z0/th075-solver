@@ -54,5 +54,13 @@ unmodified executable under Wine (private prefix, Xvfb, xdotool) and reads the
 final state from the game process. On November 28, 2026 three E001 replays
 ended with exactly the same health and rounds on retail as in the host
 (10000, 8551 and 8477 P1 HP; `experiments/E001-normal-youmu-ppo/retail-check.json`).
+Later the same day a complete Lunatic Arcade clear from A006 (ten matches,
+one record each) played back on retail with every match won and P1's
+remaining health identical to the host in all ten
+(`experiments/arcade/A006-E007-plus-suika-lunatic/retail-check.json`).
 This is evidence, not proof, of frame-exact equivalence; Windows playback has
 not been checked yet.
+
+The game's Arcade playback does not stop after the last record: it loads one
+more battle with no input, in which both fighters stand still. Both the host
+(`--playback`) and the retail check stop after the expected number of matches.

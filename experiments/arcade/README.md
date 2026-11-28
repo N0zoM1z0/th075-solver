@@ -16,3 +16,7 @@ caps the clear rate near 74%; high clear rates need about 99% per match.
 
 In A006 P1 kept on average 8,370 of 10,000 HP per match; 123 of the 500 matches
 were won without taking damage, and the closest ended with 104 HP left.
+
+Retail check: run p0r0 of A006 (a Lunatic clear) played back on the unmodified
+executable under Wine with the same result and P1 health in all ten matches
+(`A006-E007-plus-suika-lunatic/retail-check.json`).

@@ -1,0 +1,148 @@
+{
+  "method": "python -m th075rl.retail <replay> --matches 10: unmodified th075.exe v1.11 under Wine 8.0 on Xvfb, final state of each match read from /proc/<pid>/mem",
+  "date": "2026-11-28",
+  "replay": "replays/arcade-p0r0-cleared.rep",
+  "all_match": true,
+  "matches": [
+    {
+      "match": 1,
+      "opponent": "Youmu",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 4602
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 4602,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 2,
+      "opponent": "Reimu",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 7981
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 7981,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 3,
+      "opponent": "Sakuya",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 9225
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 9225,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 4,
+      "opponent": "Alice",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 9203
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 9203,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 5,
+      "opponent": "Marisa",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 9300
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 9300,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 6,
+      "opponent": "Patchouli",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 9450
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 9450,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 7,
+      "opponent": "Remilia",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 10000
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 10000,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 8,
+      "opponent": "Yuyuko",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 7346
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 7346,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 9,
+      "opponent": "Yukari",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 7047
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 7047,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    },
+    {
+      "match": 10,
+      "opponent": "Suika",
+      "host": {
+        "outcome": "win",
+        "p1_hp": 10000
+      },
+      "retail": {
+        "outcome": "win",
+        "p1_hp": 10000,
+        "p2_hp": 0
+      },
+      "match_ok": true
+    }
+  ]
+}

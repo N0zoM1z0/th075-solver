@@ -73,7 +73,8 @@ keyed by opponent id.
 | Lunatic | C005, E008, A005, A006 | Hard and Lunatic behave identically in VS COM; with a Suika fine-tune, **Lunatic Arcade 50/50** |
 
 Replays from the host replay identically on the unmodified executable under
-Wine (exact final health checked for E001 replays; see
+Wine: three E001 matches and a full ten-match Lunatic Arcade clear from A006
+ended with exactly the host's health in every match (see
 [docs/HOST.md](docs/HOST.md#retail-equivalence)). All training used VS COM;
 Story mode, whose bosses use separate card AI and difficulty-scaled spell
 patterns, is not covered yet.

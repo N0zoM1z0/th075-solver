@@ -26,4 +26,7 @@ curriculum (Hard already has Lunatic's guard logic).
 ## Also planned
 
 - Arcade-mode evaluation through the natural random opponent order.
-- Retail replay check on Windows (Wine checks pass; see docs/HOST.md).
+- Retail replay check on Windows (Wine checks pass, including a full Lunatic
+  Arcade clear; see docs/HOST.md).
+- Story mode at Lunatic: bosses use card AI and difficulty-scaled spell
+  patterns, unlike VS COM and Arcade.
