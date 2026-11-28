@@ -1,0 +1,458 @@
+{
+  "name": "C003-normal-generalist-at-hard-lunatic",
+  "purpose": "E002 (Normal, all opponents) final policy against each Arcade opponent at Hard and Lunatic, 60 greedy episodes each",
+  "rows": [
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 0,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 56,
+        "loss": 4
+      },
+      "win_rate": 0.9333,
+      "win_rate_ci95": [
+        0.8407,
+        0.9738
+      ],
+      "rounds_lost_mean": 0.3,
+      "dmg_dealt_mean": 22071.4,
+      "dmg_taken_mean": 11220.4,
+      "frames_mean": 4470.1
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 1,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 57,
+        "loss": 3
+      },
+      "win_rate": 0.95,
+      "win_rate_ci95": [
+        0.863,
+        0.9829
+      ],
+      "rounds_lost_mean": 0.283,
+      "dmg_dealt_mean": 22172.1,
+      "dmg_taken_mean": 11733.3,
+      "frames_mean": 4287.0
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 2,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 51,
+        "loss": 9
+      },
+      "win_rate": 0.85,
+      "win_rate_ci95": [
+        0.7389,
+        0.919
+      ],
+      "rounds_lost_mean": 0.517,
+      "dmg_dealt_mean": 22595.9,
+      "dmg_taken_mean": 15499.1,
+      "frames_mean": 5070.4
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 3,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.033,
+      "dmg_dealt_mean": 20638.8,
+      "dmg_taken_mean": 3575.1,
+      "frames_mean": 2788.6
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 4,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19746.9,
+      "dmg_taken_mean": 1813.5,
+      "frames_mean": 1975.0
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 5,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 52,
+        "loss": 8
+      },
+      "win_rate": 0.8667,
+      "win_rate_ci95": [
+        0.7583,
+        0.9309
+      ],
+      "rounds_lost_mean": 0.517,
+      "dmg_dealt_mean": 23329.9,
+      "dmg_taken_mean": 15798.8,
+      "frames_mean": 4962.5
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 6,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 11,
+        "win": 49
+      },
+      "win_rate": 0.8167,
+      "win_rate_ci95": [
+        0.7008,
+        0.8944
+      ],
+      "rounds_lost_mean": 0.717,
+      "dmg_dealt_mean": 25993.0,
+      "dmg_taken_mean": 16065.5,
+      "frames_mean": 5831.9
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 7,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.083,
+      "dmg_dealt_mean": 21107.6,
+      "dmg_taken_mean": 8121.7,
+      "frames_mean": 3129.7
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 8,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.05,
+      "dmg_dealt_mean": 21101.8,
+      "dmg_taken_mean": 6987.6,
+      "frames_mean": 3738.7
+    },
+    {
+      "label": "E002 final at difficulty 2",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 9,
+      "mode": "greedy",
+      "difficulty": 2,
+      "episodes": 60,
+      "outcomes": {
+        "win": 46,
+        "loss": 14
+      },
+      "win_rate": 0.7667,
+      "win_rate_ci95": [
+        0.6456,
+        0.8556
+      ],
+      "rounds_lost_mean": 0.6,
+      "dmg_dealt_mean": 21341.6,
+      "dmg_taken_mean": 13684.8,
+      "frames_mean": 4132.4
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 0,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 56,
+        "loss": 4
+      },
+      "win_rate": 0.9333,
+      "win_rate_ci95": [
+        0.8407,
+        0.9738
+      ],
+      "rounds_lost_mean": 0.3,
+      "dmg_dealt_mean": 22071.4,
+      "dmg_taken_mean": 11220.4,
+      "frames_mean": 4470.1
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 1,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 57,
+        "loss": 3
+      },
+      "win_rate": 0.95,
+      "win_rate_ci95": [
+        0.863,
+        0.9829
+      ],
+      "rounds_lost_mean": 0.283,
+      "dmg_dealt_mean": 22172.1,
+      "dmg_taken_mean": 11733.3,
+      "frames_mean": 4287.0
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 2,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 51,
+        "loss": 9
+      },
+      "win_rate": 0.85,
+      "win_rate_ci95": [
+        0.7389,
+        0.919
+      ],
+      "rounds_lost_mean": 0.517,
+      "dmg_dealt_mean": 22595.9,
+      "dmg_taken_mean": 15499.1,
+      "frames_mean": 5070.4
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 3,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.033,
+      "dmg_dealt_mean": 20638.8,
+      "dmg_taken_mean": 3575.1,
+      "frames_mean": 2788.6
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 4,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 19746.9,
+      "dmg_taken_mean": 1813.5,
+      "frames_mean": 1975.0
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 5,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 52,
+        "loss": 8
+      },
+      "win_rate": 0.8667,
+      "win_rate_ci95": [
+        0.7583,
+        0.9309
+      ],
+      "rounds_lost_mean": 0.517,
+      "dmg_dealt_mean": 23329.9,
+      "dmg_taken_mean": 15798.8,
+      "frames_mean": 4962.5
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 6,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 11,
+        "win": 49
+      },
+      "win_rate": 0.8167,
+      "win_rate_ci95": [
+        0.7008,
+        0.8944
+      ],
+      "rounds_lost_mean": 0.717,
+      "dmg_dealt_mean": 25993.0,
+      "dmg_taken_mean": 16065.5,
+      "frames_mean": 5831.9
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 7,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.083,
+      "dmg_dealt_mean": 21107.6,
+      "dmg_taken_mean": 8121.7,
+      "frames_mean": 3129.7
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 8,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.05,
+      "dmg_dealt_mean": 21101.8,
+      "dmg_taken_mean": 6987.6,
+      "frames_mean": 3738.7
+    },
+    {
+      "label": "E002 final at difficulty 3",
+      "run": "E002-normal-all-ppo",
+      "checkpoint": "E002-normal-all-ppo/checkpoints/final.pt",
+      "checkpoint_decisions": 39997440,
+      "opponent": 9,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 46,
+        "loss": 14
+      },
+      "win_rate": 0.7667,
+      "win_rate_ci95": [
+        0.6456,
+        0.8556
+      ],
+      "rounds_lost_mean": 0.6,
+      "dmg_dealt_mean": 21341.6,
+      "dmg_taken_mean": 13684.8,
+      "frames_mean": 4132.4
+    }
+  ]
+}
