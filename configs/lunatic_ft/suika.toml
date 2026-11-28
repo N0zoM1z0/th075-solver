@@ -1,0 +1,22 @@
+# Lunatic fine-tune of the shared Hard policy (E007) for one opponent.
+name = "lunatic-ft-suika"
+purpose = "Fine-tune the Hard generalist E007 on Suika at Lunatic"
+
+[env]
+character = 2
+opponents = [9]
+difficulty = 3
+max_episode_frames = 18000
+n_envs = 15
+seed = 49
+
+[init]
+checkpoint = "runs/E007-hard-all-from-e002/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 6_000_000
+lr = 1e-4
+
+[resources]
+checkpoint_every_updates = 50
+keep_checkpoints = 20
