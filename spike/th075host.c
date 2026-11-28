@@ -23,6 +23,8 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
+#include <signal.h>
+#include <ucontext.h>
 
 #define WINAPI __attribute__((stdcall))
 typedef uint32_t DWORD;
@@ -1056,6 +1058,37 @@ void *lookup_export(const char *name) {
     return 0;
 }
 
+
+// ---------------------------------------------------------------- sampling profiler (TH075_PROF=1)
+// SIGPROF records the interrupted EIP; samples inside the PE image are dumped
+// at exit as "address count" lines for offline symbolization.
+static uint32_t *g_prof_hist;  // one counter per 16-byte bucket of the image
+static uint32_t g_prof_host, g_prof_total;
+static void prof_handler(int sig, siginfo_t *si, void *uc_) {
+    (void)sig; (void)si;
+    ucontext_t *uc = uc_;
+    uint32_t eip = uc->uc_mcontext.gregs[REG_EIP];
+    g_prof_total++;
+    if (eip >= 0x400000 && eip < 0x693000) g_prof_hist[(eip - 0x400000) >> 4]++;
+    else g_prof_host++;
+}
+static void prof_dump(void) {
+    if (!g_prof_hist) return;
+    FILE *f = fopen("prof.txt", "w");
+    fprintf(f, "total %u host %u\n", g_prof_total, g_prof_host);
+    for (uint32_t i = 0; i < (0x293000 >> 4); i++)
+        if (g_prof_hist[i]) fprintf(f, "%#x %u\n", 0x400000 + (i << 4), g_prof_hist[i]);
+    fclose(f);
+}
+static void prof_start(void) {
+    g_prof_hist = calloc(0x293000 >> 4, 4);
+    struct sigaction sa = {0};
+    sa.sa_sigaction = prof_handler;
+    sa.sa_flags = SA_SIGINFO | SA_RESTART;
+    sigaction(SIGPROF, &sa, 0);
+    struct itimerval it = {{0, 500}, {0, 500}};
+    setitimer(ITIMER_PROF, &it, 0);
+}
 // ---------------------------------------------------------------- frame boundary / controller
 // WinMain (unoptimized, EBP frame) keeps activeSceneState at [ebp-0x3c] and
 // currentSceneOwner at [ebp-0x184]. A naked trampoline records WinMain's EBP
@@ -1229,6 +1262,7 @@ static void frame_boundary(void) {
     if (g_frame >= g_max_frames) {
         fprintf(stderr, "[host] reached %llu frames, stopping\n", (unsigned long long)g_frame);
         log_fighters("end");
+        prof_dump();
         _exit(0);
     }
 }
@@ -1310,6 +1344,7 @@ int main(int argc, char **argv) {
     g_mode_random = getenv("TH075_RANDOM") != 0;
     g_forktest = getenv("TH075_FORKTEST") != 0;
     g_arcade = getenv("TH075_ARCADE") != 0;
+    if (getenv("TH075_PROF")) prof_start();
     g_baseline_n = getenv("TH075_BASELINE") ? atoi(getenv("TH075_BASELINE")) : 0;
     snprintf(g_game_dir, sizeof g_game_dir, "%s", argv[1]);
     if (argc > 2) g_max_frames = strtoull(argv[2], 0, 10);
