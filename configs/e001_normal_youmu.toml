@@ -1,0 +1,27 @@
+# First end-to-end PPO run: Sakuya (P1) vs the CPU's Youmu at Normal in VS COM.
+name = "normal-youmu-ppo"
+purpose = "First end-to-end PPO pipeline run: Sakuya vs Youmu (Normal), 15 workers, MLP 2x256, reward = HP diff + rounds + match"
+
+[env]
+character = 2
+opponents = [5]
+difficulty = 1
+decision_frames = 2
+max_episode_frames = 10800
+n_envs = 15
+seed = 1
+
+[reward]
+damage = 1.0
+round = 1.0
+match = 2.0
+spirit = 0.1
+
+[ppo]
+total_decisions = 20_000_000
+rollout_steps = 512
+lr = 3e-4
+ent_coef = 0.01
+
+[eval]
+episodes_per_worker = 4

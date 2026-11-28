@@ -1,0 +1,17 @@
+# Pipeline smoke test: a few updates, tiny evaluation. Not an experiment.
+name = "smoke"
+purpose = "pipeline smoke test"
+
+[env]
+n_envs = 4
+
+[ppo]
+total_decisions = 8192
+rollout_steps = 512
+
+[eval]
+episodes_per_worker = 1
+baseline = true
+
+[resources]
+torch_threads = 4

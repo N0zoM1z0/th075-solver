@@ -1,0 +1,83 @@
+"""Experiment configuration: TOML files under configs/ over these defaults.
+
+Command-line overrides use dotted keys, e.g. ``--set ppo.lr=1e-4``. The fully
+resolved configuration is saved with every run.
+"""
+import copy
+import hashlib
+import json
+import tomllib
+from pathlib import Path
+
+DEFAULTS = {
+    "name": "unnamed",
+    "purpose": "",
+    "env": {
+        "game_dir": "_reference/game/th075",
+        "score_dat": "_reference/game/th075/全开档/score.dat",
+        "binary": "build/host/th075env",
+        "character": 2,            # Sakuya
+        "opponents": [5],          # Youmu; workers cycle through the list
+        "difficulty": 1,           # 0 Easy, 1 Normal, 2 Hard, 3 Lunatic
+        "decision_frames": 2,
+        "max_episode_frames": 10800,
+        "n_envs": 15,
+        "seed": 1,
+    },
+    "reward": {"damage": 1.0, "round": 1.0, "match": 2.0, "spirit": 0.1, "spirit_lost": 0.0},
+    "model": {"hidden": 256, "layers": 2, "emb_action": 16, "emb_last": 8, "emb_opp": 4},
+    "ppo": {
+        "total_decisions": 20_000_000,
+        "rollout_steps": 512,
+        "gamma": 0.995, "gae_lambda": 0.95, "clip": 0.2, "epochs": 4, "minibatch_size": 2048,
+        "lr": 3e-4, "lr_final_fraction": 0.1, "ent_coef": 0.01, "vf_coef": 0.5, "max_grad_norm": 0.5,
+        "target_kl": 0.05,
+    },
+    "eval": {"episodes_per_worker": 4, "baseline": True},
+    "resources": {
+        "torch_threads": 16,
+        "min_mem_available_gb": 16,  # stop cleanly below this host MemAvailable
+        "max_trainer_rss_gb": 8,
+        "checkpoint_every_updates": 50,
+        "keep_checkpoints": 3,
+    },
+}
+
+
+def _merge(base, over, path=""):
+    for k, v in over.items():
+        if k not in base:
+            raise KeyError(f"unknown config key {path}{k}")
+        if isinstance(base[k], dict):
+            if not isinstance(v, dict):
+                raise TypeError(f"{path}{k} must be a table")
+            _merge(base[k], v, f"{path}{k}.")
+        else:
+            base[k] = v
+
+
+def _parse_value(text: str):
+    try:
+        return tomllib.loads(f"v = {text}")["v"]
+    except tomllib.TOMLDecodeError:
+        return text
+
+
+def load(path: Path, overrides=()):
+    cfg = copy.deepcopy(DEFAULTS)
+    with open(path, "rb") as f:
+        _merge(cfg, tomllib.load(f))
+    for item in overrides:
+        key, _, value = item.partition("=")
+        node = cfg
+        parts = key.split(".")
+        for p in parts[:-1]:
+            node = node[p]
+        if parts[-1] not in node:
+            raise KeyError(f"unknown config key {key}")
+        node[parts[-1]] = _parse_value(value)
+    return cfg
+
+
+def digest(cfg) -> str:
+    return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]

@@ -8,8 +8,8 @@ BUILD ?= ../build/host
 
 all: $(BUILD)/th075env
 
-$(BUILD)/th075env: runtime.c env.c runtime.h game.h protocol.h | $(BUILD)
-	$(CC) $(CFLAGS) $(ARCHFLAGS) -o $@ runtime.c env.c -lm
+$(BUILD)/th075env: runtime.c env.c policy.c runtime.h game.h protocol.h policy.h | $(BUILD)
+	$(CC) $(CFLAGS) $(ARCHFLAGS) -msse2 -mfpmath=sse -o $@ runtime.c env.c policy.c -lm
 
 $(BUILD):
 	mkdir -p $@

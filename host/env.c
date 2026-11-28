@@ -34,8 +34,11 @@
 #include <unistd.h>
 
 #include "game.h"
+#include "policy.h"
 #include "protocol.h"
 #include "runtime.h"
+#include <sys/mman.h>
+#include <sys/stat.h>
 
 // ---------------------------------------------------------------- options
 enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST };
@@ -50,7 +53,9 @@ static struct {
     int worker;
     uint32_t boot_ms;
     int verbose;
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0};
+    const char *rollout_shm, *weights_dir;
+    int rollout_cap;
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -170,8 +175,10 @@ typedef struct { float *o; int n; char (*names)[32]; } ObsBuilder;
 static void put(ObsBuilder *b, const char *name, float v) {
     if (b->n >= OBS_DIM) FAIL("observation overflow at %s", name);
     if (!isfinite(v)) v = 0;
-    if (v > 50) v = 50;
-    if (v < -50) v = -50;
+    if (b->n >= OBS_INTS) {  // scaled features; the leading integer ids stay exact
+        if (v > 50) v = 50;
+        if (v < -50) v = -50;
+    }
     if (b->names) snprintf(b->names[b->n], 32, "%s", name);
     b->o[b->n++] = v;
 }
@@ -412,7 +419,8 @@ static void account(uint32_t f0, uint32_t f1) {
     }
     ep.primed = 1;
 }
-static void send_step(int done, int truncated, int outcome) {
+// Fill a STEP message for the current state and consume the reward accumulators.
+static void fill_msg(EnvMsg *mp, int done, int truncated, int outcome) {
     EnvMsg m;
     msg_init(&m, MSG_STEP);
     uint32_t f0 = fighter(0), f1 = fighter(1);
@@ -425,7 +433,97 @@ static void send_step(int done, int truncated, int outcome) {
     build_obs(m.obs, 0);
     ep.dealt = ep.taken = ep.sp_drained = ep.sp_lost = 0;
     ep.rw = ep.rl = 0;
+    *mp = m;
+}
+static void send_step(int done, int truncated, int outcome) {
+    EnvMsg m;
+    fill_msg(&m, done, truncated, outcome);
     write_full(opt.fd_out, &m, sizeof m);
+}
+
+// ---------------------------------------------------------------- rollout mode
+// State shared by the zygote and its episode children (MAP_SHARED), so a
+// rollout continues across episode boundaries.
+typedef struct {
+    uint32_t weights_version, steps_left, write_index, episodes_done, greedy, active;
+} RolloutCtl;
+static RolloutCtl *g_ctl;
+static RolloutRec *g_recs;
+static Policy g_policy;
+static uint32_t g_policy_version = 0xffffffffu;
+static uint64_t g_rng[2];
+
+static uint64_t rng_next(void) {  // xorshift128+
+    uint64_t s1 = g_rng[0];
+    const uint64_t s0 = g_rng[1];
+    g_rng[0] = s0;
+    s1 ^= s1 << 23;
+    g_rng[1] = s1 ^ s0 ^ (s1 >> 17) ^ (s0 >> 26);
+    return g_rng[1] + s0;
+}
+static void rollout_setup(void) {
+    int fd = open(opt.rollout_shm, O_RDWR);
+    if (fd < 0) FAIL("cannot open %s", opt.rollout_shm);
+    size_t bytes = (size_t)opt.rollout_cap * sizeof(RolloutRec);
+    struct stat stt;
+    if (fstat(fd, &stt) || (size_t)stt.st_size < bytes) FAIL("%s is smaller than %zu bytes", opt.rollout_shm, bytes);
+    g_recs = mmap(0, bytes, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    close(fd);
+    if (g_recs == MAP_FAILED) FAIL("mmap rollout file: %s", strerror(errno));
+    g_ctl = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+    if (g_ctl == MAP_FAILED) FAIL("mmap control page");
+    memset(g_ctl, 0, sizeof *g_ctl);
+}
+static void ensure_policy(uint32_t version) {
+    if (version == g_policy_version) return;
+    char path[1024];
+    snprintf(path, sizeof path, "%s/policy-%08u.bin", opt.weights_dir, version);
+    const char *err = "";
+    if (g_policy_version != 0xffffffffu) policy_free(&g_policy);
+    if (policy_load(&g_policy, path, &err)) FAIL("%s: %s", path, err);
+    if (g_policy.obs_dim != OBS_DIM || g_policy.obs_ints != OBS_INTS || g_policy.n_actions != g_nactions)
+        FAIL("%s does not match this worker (obs %d/%d, actions %d/%d)", path, g_policy.obs_dim, OBS_DIM,
+             g_policy.n_actions, g_nactions);
+    g_policy_version = version;
+}
+static RolloutRec *next_rec(void) {
+    if ((int)g_ctl->write_index >= opt.rollout_cap) FAIL("rollout buffer full (%d records)", opt.rollout_cap);
+    return &g_recs[g_ctl->write_index++];
+}
+// Episode end or abort: one record without an action.
+static void rollout_end_record(const EnvMsg *m) {
+    RolloutRec *r = next_rec();
+    r->msg = *m; r->action = -1; r->logp = 0; r->weights_version = g_ctl->weights_version;
+    g_ctl->episodes_done++;
+}
+// Decision point in rollout mode; returns the action to execute.
+static int rollout_decide(void) {
+    EnvMsg m;
+    fill_msg(&m, 0, 0, OUTCOME_NONE);
+    if (g_ctl->steps_left == 0) {
+        RolloutRec *r = next_rec();
+        r->msg = m; r->action = -1; r->logp = 0; r->weights_version = g_ctl->weights_version;
+        DoneMsg d = {PROTO_MAGIC, MSG_ROLLOUT_DONE, g_ctl->write_index, g_ctl->episodes_done};
+        write_full(opt.fd_out, &d, sizeof d);
+        CmdMsg c;
+        if (!read_full(opt.fd_in, &c, sizeof c)) _exit(72);
+        if (c.magic != PROTO_MAGIC || c.type != CMD_COLLECT || c.steps == 0) FAIL("bad command");
+        g_ctl->weights_version = c.weights_version;
+        g_ctl->steps_left = c.steps;
+        g_ctl->greedy = c.greedy;
+        g_ctl->write_index = 0;
+        g_ctl->episodes_done = 0;
+        fill_msg(&m, 0, 0, OUTCOME_NONE);  // the same decision, rewards already reported
+    }
+    ensure_policy(g_ctl->weights_version);
+    float logits[MAX_ACTIONS], logp;
+    policy_logits(&g_policy, m.obs, logits);
+    double u = (rng_next() >> 11) * (1.0 / 9007199254740992.0);
+    int a = policy_choose(logits, g_nactions, u, g_ctl->greedy, &logp);
+    RolloutRec *r = next_rec();
+    r->msg = m; r->action = a; r->logp = logp; r->weights_version = g_ctl->weights_version;
+    g_ctl->steps_left--;
+    return a;
 }
 static int read_action(void) {
     for (;;) {
@@ -511,6 +609,8 @@ static void become_zygote(void) {
             ep.episode = e;
             ep.seed = mix32(opt.seed, opt.worker, e);
             if (crt_holdrand_ptr()) *crt_holdrand_ptr() = ep.seed;
+            g_rng[0] = ((uint64_t)mix32(opt.seed ^ 0x5a5a5a5au, opt.worker, e) << 32) | mix32(e, opt.seed, 77);
+            g_rng[1] = ((uint64_t)mix32(opt.worker, e, opt.seed) << 32) | 0x9e3779b9u;
             g_seq += 1000000u * (e + 1);  // keep seq unique across episodes
             return;
         }
@@ -522,7 +622,8 @@ static void become_zygote(void) {
             msg_init(&m, MSG_STEP);
             m.seq = 0xffffffffu;
             m.episode = e; m.done = 1; m.truncated = 1; m.outcome = OUTCOME_ABORT;
-            write_full(opt.fd_out, &m, sizeof m);
+            if (g_ctl) rollout_end_record(&m);
+            else write_full(opt.fd_out, &m, sizeof m);
         }
     }
 }
@@ -588,17 +689,20 @@ static void frame_hook(void) {
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
     if (r0 <= 0 || r1 <= 0 || phase == PHASE_VS_MATCH_KO) {
         int outcome = (r0 <= 0 && r1 <= 0) ? OUTCOME_DRAW : r1 <= 0 ? OUTCOME_WIN : r0 <= 0 ? OUTCOME_LOSS : OUTCOME_DRAW;
-        send_step(1, 0, outcome);
+        if (g_ctl) { EnvMsg m; fill_msg(&m, 1, 0, outcome); rollout_end_record(&m); }
+        else send_step(1, 0, outcome);
         _exit(0);
     }
     if ((int)g_ep_frames >= opt.max_episode_frames) {
-        send_step(1, 1, OUTCOME_TIMEOUT);
+        if (g_ctl) { EnvMsg m; fill_msg(&m, 1, 1, OUTCOME_TIMEOUT); rollout_end_record(&m); }
+        else send_step(1, 1, OUTCOME_TIMEOUT);
         _exit(0);
     }
     if (phase != PHASE_FIGHTING) { ep.cur = 0; return; }  // round transitions: neutral input
     if (!ep.cur || ep.pos >= ep.cur->len) {
-        send_step(0, 0, OUTCOME_NONE);
-        int a = read_action();
+        int a;
+        if (g_ctl) a = rollout_decide();
+        else { send_step(0, 0, OUTCOME_NONE); a = read_action(); }
         ep.cur = &g_actions[a];
         ep.pos = 0;
         ep.decisions++;
@@ -656,6 +760,9 @@ int main(int argc, char **argv) {
         else if (ARG("--seed")) opt.seed = strtoul(v, 0, 0);
         else if (ARG("--worker")) opt.worker = atoi(v);
         else if (ARG("--boot-ms")) opt.boot_ms = strtoul(v, 0, 0);
+        else if (ARG("--rollout-shm")) opt.rollout_shm = v;
+        else if (ARG("--rollout-cap")) opt.rollout_cap = atoi(v);
+        else if (ARG("--weights-dir")) opt.weights_dir = v;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
@@ -664,6 +771,10 @@ int main(int argc, char **argv) {
     if (opt.mode == MODE_DESCRIBE) { describe(); return 0; }
     if (!opt.game_dir) { fprintf(stderr, "--game is required\n"); return 2; }
     signal(SIGPIPE, SIG_DFL);
+    if (opt.rollout_shm) {
+        if (!opt.weights_dir || opt.rollout_cap < 4) { fprintf(stderr, "rollout mode needs --weights-dir and --rollout-cap\n"); return 2; }
+        rollout_setup();
+    }
     g_time_base = opt.boot_ms;
     if (opt.mode == MODE_SELFTEST) st.index = 0;
     runtime_set_frame_hook(frame_hook);
