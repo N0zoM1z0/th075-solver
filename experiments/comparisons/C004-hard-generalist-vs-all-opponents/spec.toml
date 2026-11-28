@@ -1,0 +1,66 @@
+# Per-opponent results of the Hard generalist, to choose per-opponent fine-tunes.
+name = "C004-hard-generalist-vs-all-opponents"
+purpose = "Hard generalist (warm start from E002) final policy against each Arcade opponent at Hard, 60 greedy episodes each"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["greedy"]
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 0
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 1
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 2
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 3
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 4
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 5
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 6
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 7
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 8
+
+[[entry]]
+label = "Hard generalist final"
+run = "hard-all-from-e002"
+checkpoint = "final"
+opponent = 9

@@ -1,0 +1,25 @@
+# Hard, all opponents, warm-started from the Normal generalist (E002).
+# Hard already uses Lunatic's always-guard logic; matches run longer, so the
+# episode cap is 18,000 frames (5 minutes) instead of 10,800.
+name = "hard-all-from-e002"
+purpose = "Generalist at Hard: all ten opponents, warm start from E002 final"
+
+[env]
+character = 2
+opponents = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+difficulty = 2
+max_episode_frames = 18000
+n_envs = 15
+seed = 21
+
+[init]
+checkpoint = "runs/E002-normal-all-ppo/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 40_000_000
+
+[eval]
+episodes_per_worker = 6
+
+[demo]
+episodes = 6

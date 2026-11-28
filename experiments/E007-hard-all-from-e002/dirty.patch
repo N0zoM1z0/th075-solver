@@ -1,0 +1,9 @@
+diff --git a/experiments/index.tsv b/experiments/index.tsv
+index 072cb13..55d7d8b 100644
+--- a/experiments/index.tsv
++++ b/experiments/index.tsv
+@@ -4,3 +4,4 @@ E002	normal-all-ppo	2026-11-28	completed	b6978fd0cb	a0650acdc5f4	Generalize E001
+ E003	spec-normal-patchouli	2026-11-28	completed	4b6237f52c	64bc9314f76f	Specialist vs patchouli (Normal), 8M decisions; compare with E002 at its per-opponent budget (~5.33M decisions)	2	4	1	7994880	0.21	1.0	1.0	sampled	60/60 sampled and greedy; equal to E002 at matched budget (C001)
+ E004	spec-normal-alice	2026-11-28	completed	35819a5fc2	2b2cf001f4cd	Specialist vs alice (Normal), 8M decisions; compare with E002 at its per-opponent budget (~5.33M decisions)	2	3	1	7994880	0.2	1.0	1.0	sampled	60/60 sampled and greedy; equal to E002 at matched budget (C001)
+ E005	spec-normal-reimu	2026-11-28	completed	35819a5fc2	368bdd9d713c	Specialist vs reimu (Normal), 8M decisions; compare with E002 at its per-opponent budget (~5.33M decisions)	2	0	1	7994880	0.22	0.0	0.0	sampled	0/60: stuck passive (all timeouts) after 8M; E002 beats Reimu 60/60 (C001)
++E006	normal-remilia-from-e002	2026-11-28	completed	44b4dc3783	6c6c6653bf47	Fine-tune the E002 generalist on Remilia (Normal), its only matchup below 90% greedy (86.7% in C002)	2	6	1	5998080	0.16	1.0	0.9667	sampled
