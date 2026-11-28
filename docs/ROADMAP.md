@@ -1,0 +1,28 @@
+# Roadmap
+
+Agreed with the owner on November 28, 2026. The goal is Lunatic; Normal is
+where the method is validated first.
+
+| Step | Status | Decides |
+| --- | --- | --- |
+| 1. Pipeline at Normal against one opponent (E001) | done: 0/60 → 60/60 | the pipeline works end to end |
+| 2. One policy for all ten Arcade opponents (E002) | running | whether a single generalist learns |
+| 3. Generalist vs specialists at the same per-opponent budget (C001) | queued | separate policies per opponent, or a shared trunk with per-opponent heads |
+| 4. Validate the chosen scheme at Normal | next | gate: at least 90% greedy wins against each of the ten opponents on evaluation seeds |
+| 5. Lunatic | the focus | |
+
+## Why Lunatic is different
+
+`Fighter::SelectHitResponse` makes the Hard and Lunatic CPU guard every
+guardable hit whenever its current frame allows guarding, always with the
+correct high/low guard; Normal skips about one guard in ten. Damage at
+Lunatic therefore has to come from punishing the CPU's attack and recovery
+frames, unguardable attacks, guard crushes after its spirit reaches zero,
+and air-guard restrictions. Candidate adjustments once the Normal scheme is
+fixed: a larger spirit-drain reward, and a Normal → Hard → Lunatic
+curriculum (Hard already has Lunatic's guard logic).
+
+## Also planned
+
+- Arcade-mode evaluation through the natural random opponent order.
+- Retail replay check on Windows (Wine checks pass; see docs/HOST.md).
