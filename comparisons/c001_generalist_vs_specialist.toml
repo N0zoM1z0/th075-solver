@@ -1,0 +1,63 @@
+# Generalist vs specialists at Normal.
+# E002 trains one policy on ten opponents with 40M decisions; opponents 0-4 get
+# two of the 15 workers each, so each of them sees about 40M * 2/15 = 5.33M
+# decisions. A specialist trains on one opponent only.
+name = "C001-generalist-vs-specialist"
+purpose = "Per opponent and on the same 60 evaluation seeds: E002 generalist (final, ~5.33M decisions of that opponent) vs a specialist at the same budget and at 8M decisions"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["sampled", "greedy"]
+
+[[entry]]
+label = "generalist E002 final"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 4
+
+[[entry]]
+label = "specialist at 5.33M"
+run = "spec-normal-patchouli"
+checkpoint = "decisions<=5333333"
+opponent = 4
+
+[[entry]]
+label = "specialist final (8M)"
+run = "spec-normal-patchouli"
+checkpoint = "final"
+opponent = 4
+
+[[entry]]
+label = "generalist E002 final"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 3
+
+[[entry]]
+label = "specialist at 5.33M"
+run = "spec-normal-alice"
+checkpoint = "decisions<=5333333"
+opponent = 3
+
+[[entry]]
+label = "specialist final (8M)"
+run = "spec-normal-alice"
+checkpoint = "final"
+opponent = 3
+
+[[entry]]
+label = "generalist E002 final"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 0
+
+[[entry]]
+label = "specialist at 5.33M"
+run = "spec-normal-reimu"
+checkpoint = "decisions<=5333333"
+opponent = 0
+
+[[entry]]
+label = "specialist final (8M)"
+run = "spec-normal-reimu"
+checkpoint = "final"
+opponent = 0
