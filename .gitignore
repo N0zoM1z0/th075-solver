@@ -9,3 +9,11 @@ run/
 # Game-written files
 log.txt
 replay.tmp
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Full training outputs (checkpoints, raw logs); curated records live in experiments/
+runs/

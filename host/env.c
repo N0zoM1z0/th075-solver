@@ -1,0 +1,672 @@
+// Reinforcement-learning environment worker for TH075.
+//
+// One worker process runs one game instance (the PE image has a fixed base, so
+// one per process). It boots the retail game, navigates VS COM to the
+// configured P1 character and CPU opponent, and stops at the first Fighting
+// frame of the match. That process becomes a *zygote*: every episode is a
+// fork() of it, so all episodes start from the same match start. Each episode
+// installs its own CRT rand state, which is equivalent to a different boot
+// time and makes the CPU behave differently per episode. Forking is only an
+// environment reset; the policy never looks ahead.
+//
+// Inside an episode, the trainer is asked for an action at every decision
+// point during the Fighting phase. An action is a short sequence of frames of
+// facing-relative directions and button presses (see the action table); it is
+// converted to physical keyboard state each frame, so everything the game
+// records is ordinary 1P input. The episode ends when either side has lost
+// its last round, or after max_episode_frames (truncation).
+//
+// Modes: env (default), --describe (print actions and observation layout as
+// JSON), --selftest (run every action from the match start and report which
+// command the game parsed).
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <math.h>
+#include <signal.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/prctl.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+#include "game.h"
+#include "protocol.h"
+#include "runtime.h"
+
+// ---------------------------------------------------------------- options
+enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST };
+static struct {
+    int mode;
+    const char *game_dir;
+    int fd_in, fd_out;
+    int character, opponent, difficulty;
+    int decision_frames;
+    int max_episode_frames;
+    uint32_t seed;
+    int worker;
+    uint32_t boot_ms;
+    int verbose;
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0};
+
+static void logf_(const char *fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    fprintf(stderr, "[env %d] ", opt.worker);
+    vfprintf(stderr, fmt, ap);
+    fputc('\n', stderr);
+    va_end(ap);
+}
+#define FAIL(...) do { logf_("FATAL: " __VA_ARGS__); _exit(70); } while (0)
+
+// ---------------------------------------------------------------- keys (config.ini 1P defaults)
+enum { DIK_UP = 0x15, DIK_DOWN = 0x31, DIK_LEFT = 0x22, DIK_RIGHT = 0x24,
+       DIK_A = 0x10, DIK_B = 0x11, DIK_C = 0x12, DIK_D = 0x20 };
+enum { BTN_A = 1, BTN_B = 2, BTN_C = 4, BTN_D = 8 };
+
+// ---------------------------------------------------------------- action table
+// One frame of input: numpad direction relative to P1's facing (6 = toward
+// the facing side) and a button mask pressed on that frame. Buttons only
+// register on the frame they go down, so every action ends with a frame that
+// releases all buttons.
+typedef struct { uint8_t dir, btn; } Frame;
+typedef struct {
+    char name[16];
+    int expect_cmd;   // command id the game should parse (Fighter +0x511), -1 if none
+    int len;
+    Frame f[10];
+} Action;
+
+#define MAX_ACTIONS 96
+static Action g_actions[MAX_ACTIONS];
+static int g_nactions;
+
+static void add_action(const char *name, int expect, const char *dirs, const int *btns) {
+    if (g_nactions >= MAX_ACTIONS) FAIL("action table full");
+    Action *a = &g_actions[g_nactions++];
+    snprintf(a->name, sizeof a->name, "%s", name);
+    a->expect_cmd = expect;
+    a->len = strlen(dirs);
+    for (int i = 0; i < a->len; i++) { a->f[i].dir = dirs[i] - '0'; a->f[i].btn = btns ? btns[i] : 0; }
+}
+// Motion command ending in button `b`: directions `motion`, the button on an
+// extra frame that holds the last direction, then a neutral release frame.
+static void add_motion(const char *name, int expect, const char *motion, int b) {
+    char dirs[12];
+    int btns[12] = {0};
+    int n = strlen(motion);
+    memcpy(dirs, motion, n);
+    dirs[n] = motion[n - 1]; btns[n] = b;
+    dirs[n + 1] = '5';
+    dirs[n + 2] = 0;
+    add_action(name, expect, dirs, btns);
+}
+static void build_actions(int character) {
+    static const char dirs[] = "564231897";
+    static const char *bname[] = {"", "A", "B", "C", "D"};
+    static const int bmask[] = {0, BTN_A, BTN_B, BTN_C, BTN_D};
+    // Atomic actions: hold a direction for one decision period, optionally
+    // pressing one button on its first frame.
+    for (int d = 0; d < 9; d++)
+        for (int b = 0; b < 5; b++) {
+            char name[8], ds[12];
+            int bs[12] = {0};
+            snprintf(name, sizeof name, "%c%s", dirs[d], bname[b]);
+            for (int i = 0; i < opt.decision_frames; i++) ds[i] = dirs[d];
+            ds[opt.decision_frames] = 0;
+            bs[0] = bmask[b];
+            add_action(name, -1, ds, bs);
+        }
+    // Movement commands shared by every character (src/characters/CharacterInputPollingFamily.cpp).
+    add_action("66", 1, "565666", 0);
+    add_action("44", 2, "54544", 0);
+    add_action("hj8", 3, "5288", 0);
+    add_action("hj7", 4, "5277", 0);
+    add_action("hj9", 5, "5299", 0);
+    if (character == CH_SAKUYA) {
+        // SakuyaFighter::PollCommands: pattern -> command id.
+        add_motion("236A", 10, "236", BTN_A); add_motion("236B", 11, "236", BTN_B);
+        add_motion("236C", 12, "236", BTN_C); add_motion("236D", 13, "236", BTN_D);
+        add_motion("214A", 20, "214", BTN_A); add_motion("214B", 21, "214", BTN_B);
+        add_motion("214D", 23, "214", BTN_D);
+        add_motion("623A", 30, "623", BTN_A); add_motion("623B", 31, "623", BTN_B);
+        add_motion("421A", 40, "421", BTN_A); add_motion("421B", 41, "421", BTN_B);
+        add_motion("421C", 42, "421", BTN_C);
+        add_motion("22A", 100, "252", BTN_A); add_motion("22B", 101, "252", BTN_B);
+        add_motion("22C", 102, "252", BTN_C); add_motion("22D", 103, "252", BTN_D);
+        add_motion("236236D", 113, "236236", BTN_D);
+    } else {
+        FAIL("no command table for character %d yet", character);
+    }
+}
+
+// Physical keys for one action frame, given P1's current facing.
+static void emit_frame(Frame fr, int facing) {
+    int rx = (fr.dir == 1 || fr.dir == 4 || fr.dir == 7) ? -1 : (fr.dir == 3 || fr.dir == 6 || fr.dir == 9) ? 1 : 0;
+    int px = rx * (facing >= 0 ? 1 : -1);
+    if (px < 0) g_keys[DIK_LEFT] = 0x80;
+    if (px > 0) g_keys[DIK_RIGHT] = 0x80;
+    if (fr.dir >= 1 && fr.dir <= 3) g_keys[DIK_DOWN] = 0x80;
+    if (fr.dir >= 7 && fr.dir <= 9) g_keys[DIK_UP] = 0x80;
+    if (fr.btn & BTN_A) g_keys[DIK_A] = 0x80;
+    if (fr.btn & BTN_B) g_keys[DIK_B] = 0x80;
+    if (fr.btn & BTN_C) g_keys[DIK_C] = 0x80;
+    if (fr.btn & BTN_D) g_keys[DIK_D] = 0x80;
+}
+
+// ---------------------------------------------------------------- observation
+// Egocentric and mirrored: x grows toward the side P1 faces, positions are
+// relative to P1. obs[0..3] carry integer ids (P1 action, opponent action,
+// previous agent action, opponent character); everything else is a scaled float.
+// The CPU AI's private decision state is deliberately not observed.
+static const uint32_t k_frame_flags[] = {0x1, 0x2, 0x4, 0x10, 0x20, 0x40, 0x80, 0x100, 0x800, 0x1000, 0x2000, 0x4000, 0x100000};
+static const uint32_t k_attack_flags[] = {0x1, 0x2, 0x4, 0x8, 0x10, 0x20, 0x80, 0x100, 0x400, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000};
+#define NOBJ 10
+
+typedef struct { float *o; int n; char (*names)[32]; } ObsBuilder;
+static void put(ObsBuilder *b, const char *name, float v) {
+    if (b->n >= OBS_DIM) FAIL("observation overflow at %s", name);
+    if (!isfinite(v)) v = 0;
+    if (v > 50) v = 50;
+    if (v < -50) v = -50;
+    if (b->names) snprintf(b->names[b->n], 32, "%s", name);
+    b->o[b->n++] = v;
+}
+static float clampf(float v, float lo, float hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+typedef struct { float l, t, r, b; int n; } Box;
+// World rectangle of a frame-relative box (BattleCollision.cpp transform), then
+// expressed relative to P1 (sx, sy) and mirrored by P1's facing `dir`.
+static void box_rel(uint32_t actor, uint32_t rect, float sx, float sy, int dir, Box *acc) {
+    float x = ceilf(RDF(actor + A_X)), y = ceilf(RDF(actor + A_Y));
+    int facing = RD8(actor + A_FACING);
+    int32_t L = RD32(rect), T = RD32(rect + 4), R = RD32(rect + 8), B = RD32(rect + 12);
+    float wl = facing == 1 ? x + L : x - R, wr = facing == 1 ? x + R : x - L;
+    float wt = y - B, wb = y - T;  // height above ground
+    float rl = (wl - sx) * dir, rr = (wr - sx) * dir;
+    if (rl > rr) { float t = rl; rl = rr; rr = t; }
+    float rt = wt - sy, rb = wb - sy;
+    if (!acc->n) { acc->l = rl; acc->r = rr; acc->t = rt; acc->b = rb; }
+    else {
+        if (rl < acc->l) acc->l = rl;
+        if (rr > acc->r) acc->r = rr;
+        if (rt < acc->t) acc->t = rt;
+        if (rb > acc->b) acc->b = rb;
+    }
+    acc->n++;
+}
+static int vec_count(uint32_t v, uint32_t elem) {
+    uint32_t first = RDU32(v + VEC_FIRST), last = RDU32(v + VEC_LAST);
+    if (!first || last < first) return 0;
+    uint32_t n = (last - first) / elem;
+    return n > 32 ? 32 : (int)n;
+}
+static void boxes(uint32_t actor, uint32_t fi, int which, float sx, float sy, int dir, Box *out) {
+    memset(out, 0, sizeof *out);
+    if (!fi) return;
+    uint32_t v = fi + which;
+    int n = vec_count(v, 16);
+    uint32_t first = RDU32(v + VEC_FIRST);
+    for (int i = 0; i < n; i++) box_rel(actor, first + 16 * i, sx, sy, dir, out);
+}
+static void put_box(ObsBuilder *b, const char *prefix, const Box *bx) {
+    char n[32];
+    snprintf(n, sizeof n, "%s_l", prefix); put(b, n, bx->n ? bx->l / 320 : 0);
+    snprintf(n, sizeof n, "%s_t", prefix); put(b, n, bx->n ? bx->t / 240 : 0);
+    snprintf(n, sizeof n, "%s_r", prefix); put(b, n, bx->n ? bx->r / 320 : 0);
+    snprintf(n, sizeof n, "%s_b", prefix); put(b, n, bx->n ? bx->b / 240 : 0);
+}
+static void put_fighter(ObsBuilder *b, const char *p, uint32_t f, float sx, float sy, int dir) {
+    char n[32];
+#define PUT(field, value) do { snprintf(n, sizeof n, "%s_%s", p, field); put(b, n, value); } while (0)
+    float x = RDF(f + A_X), y = RDF(f + A_Y);
+    int facing = RD8(f + A_FACING);
+    PUT("x_abs", (x - 640) / 640 * dir);
+    PUT("y", y / 240);
+    PUT("dx", (x - sx) * dir / 640);
+    PUT("dy", (y - sy) / 240);
+    PUT("vx", facing * RDF(f + A_VX) * dir / 10);
+    PUT("vy", RDF(f + A_VY) / 10);
+    PUT("facing", facing * dir);
+    PUT("anim_stage", clampf(RD16(f + A_ANIM_STAGE) / 16.0f, 0, 4));
+    PUT("anim_frame", clampf(RD16(f + A_ANIM_FRAME) / 64.0f, 0, 4));
+    PUT("hitstop", RD16(f + A_HITSTOP) / 30.0f);
+    PUT("hit_invuln", RD16(f + A_HIT_INVULN) / 60.0f);
+    PUT("throw_invuln", RD16(f + A_THROW_INVULN) / 60.0f);
+    PUT("graze", RD16(f + A_GRAZE) / 60.0f);
+    PUT("health", RD16(f + F_HEALTH) / 10000.0f);
+    PUT("recoverable", RD16(f + F_RECOVERABLE) / 10000.0f);
+    PUT("spirit", RD16(f + F_SPIRIT) / 1000.0f);
+    PUT("spirit_cooldown", RD16(f + F_SPIRIT_COOLDOWN) / 200.0f);
+    PUT("spell_power", RDF(f + F_SPELL_POWER) / 1000.0f);
+    PUT("bombs", RD8(f + F_BOMBS) / 2.0f);
+    PUT("combo_count", RD16(f + F_COMBO_COUNT) / 20.0f);
+    PUT("combo_damage", RD16(f + F_COMBO_DAMAGE) / 5000.0f);
+    PUT("combo_rate", RDF(f + F_COMBO_RATE));
+    PUT("flash", RD16(f + F_FLASH) / 60.0f);
+    PUT("freeze_timer", RD16(f + F_FREEZE_TIMER) / 60.0f);
+    PUT("spell_timer", RD16(f + F_SPELL_TIMER) / 2000.0f);
+    PUT("spell_expired", RDU8(f + F_SPELL_EXPIRED) != 0);
+    PUT("rounds", RD8(f + F_ROUNDS) / 2.0f);
+    PUT("guard_cooldown", RD16(f + F_GUARD_COOLDOWN) / 60.0f);
+    uint32_t fi = RDU32(f + A_FRAME_INFO);
+    uint32_t flags = fi ? RDU32(fi + FI_FLAGS) : 0, aflags = fi ? RDU32(fi + FI_ATTACK_FLAGS) : 0;
+    for (size_t i = 0; i < sizeof k_frame_flags / sizeof k_frame_flags[0]; i++) {
+        char fn[16]; snprintf(fn, sizeof fn, "ff%x", k_frame_flags[i]); PUT(fn, (flags & k_frame_flags[i]) != 0);
+    }
+    for (size_t i = 0; i < sizeof k_attack_flags / sizeof k_attack_flags[0]; i++) {
+        char fn[16]; snprintf(fn, sizeof fn, "af%x", k_attack_flags[i]); PUT(fn, (aflags & k_attack_flags[i]) != 0);
+    }
+    PUT("damage", fi ? RD16(fi + FI_DAMAGE) / 1000.0f : 0);
+    PUT("guard_damage", fi ? RD16(fi + FI_GUARD_DAMAGE) / 1000.0f : 0);
+    Box hit, hurt, body;
+    boxes(f, fi, FI_HIT_BOXES, sx, sy, dir, &hit);
+    boxes(f, fi, FI_HURT_BOXES, sx, sy, dir, &hurt);
+    memset(&body, 0, sizeof body);
+    if (fi) box_rel(f, fi + FI_BODY_BOX, sx, sy, dir, &body);
+    PUT("n_hit", hit.n / 4.0f);
+    PUT("n_hurt", hurt.n / 4.0f);
+    snprintf(n, sizeof n, "%s_hit", p); put_box(b, n, &hit);
+    snprintf(n, sizeof n, "%s_hurt", p); put_box(b, n, &hurt);
+    snprintf(n, sizeof n, "%s_body", p); put_box(b, n, &body);
+#undef PUT
+}
+
+typedef struct { uint32_t obj; int self, hit; float dist; } ObjRef;
+// Objects owned by fighter f: four VC7.1 deques of CharacterObject* in its
+// EffectManagerLifetimeF161 (src/battle/EffectManagerLifetimeF161.hpp).
+static int collect_objects(uint32_t f, int self, float sx, float sy, ObjRef *out, int n, int max) {
+    uint32_t mgr = RDU32(f + F_OWNED_OBJECTS);
+    if (!mgr) return n;
+    for (int l = 0; l < 4; l++) {
+        uint32_t dq = mgr + OBJECT_LISTS + 20 * l;
+        uint32_t map = RDU32(dq + DEQ_MAP), mapsize = RDU32(dq + DEQ_MAPSIZE);
+        uint32_t off = RDU32(dq + DEQ_OFF), size = RDU32(dq + DEQ_SIZE);
+        if (!map || !mapsize || size > 1024) continue;
+        for (uint32_t i = 0; i < size && n < max; i++) {
+            uint32_t k = off + i;
+            uint32_t blk = RDU32(map + 4 * ((k / 4) % mapsize));
+            if (!blk) continue;
+            uint32_t o = RDU32(blk + 4 * (k % 4));
+            if (!o) continue;
+            float dx = RDF(o + A_X) - sx, dy = RDF(o + A_Y) - sy;
+            uint32_t fi = RDU32(o + A_FRAME_INFO);
+            out[n].obj = o; out[n].self = self; out[n].dist = dx * dx + dy * dy;
+            out[n].hit = fi && vec_count(fi + FI_HIT_BOXES, 16) > 0;
+            n++;
+        }
+    }
+    return n;
+}
+// Objects with an attack box come first (most are purely visual), then by distance.
+static int cmp_obj(const void *a, const void *b) {
+    const ObjRef *p = a, *q = b;
+    if (p->hit != q->hit) return q->hit - p->hit;
+    return p->dist < q->dist ? -1 : p->dist > q->dist;
+}
+static int g_last_action = -1;
+static uint32_t g_ep_frames;
+static int g_obj_total;  // objects seen at the last observation (diagnostics)
+static void build_obs(float *o, char (*names)[32]) {
+    ObsBuilder b = {o, 0, names};
+    uint32_t f0 = fighter(0), f1 = fighter(1);
+    float sx = RDF(f0 + A_X), sy = RDF(f0 + A_Y);
+    int dir = RD8(f0 + A_FACING) >= 0 ? 1 : -1;
+    put(&b, "int_p1_action", RD16(f0 + A_ACTION));
+    put(&b, "int_p2_action", RD16(f1 + A_ACTION));
+    put(&b, "int_last_action", g_last_action + 1);
+    put(&b, "int_opponent", RD8(G_PLAYER_ID + 1));
+    put_fighter(&b, "p1", f0, sx, sy, dir);
+    put_fighter(&b, "p2", f1, sx, sy, dir);
+    ObjRef refs[256];
+    int n = collect_objects(f0, 1, sx, sy, refs, 0, 256);
+    n = collect_objects(f1, 0, sx, sy, refs, n, 256);
+    g_obj_total = n;
+    qsort(refs, n, sizeof refs[0], cmp_obj);
+    for (int i = 0; i < NOBJ; i++) {
+        char p[16], nm[32];
+        snprintf(p, sizeof p, "obj%d", i);
+#define PUTO(field, value) do { snprintf(nm, sizeof nm, "%s_%s", p, field); put(&b, nm, value); } while (0)
+        if (i < n) {
+            uint32_t ob = refs[i].obj, fi = RDU32(ob + A_FRAME_INFO);
+            int facing = RD8(ob + A_FACING);
+            Box hit;
+            boxes(ob, fi, FI_HIT_BOXES, sx, sy, dir, &hit);
+            PUTO("present", 1);
+            PUTO("mine", refs[i].self);
+            PUTO("dx", (RDF(ob + A_X) - sx) * dir / 640);
+            PUTO("dy", (RDF(ob + A_Y) - sy) / 240);
+            PUTO("vx", facing * RDF(ob + A_VX) * dir / 10);
+            PUTO("vy", RDF(ob + A_VY) / 10);
+            PUTO("has_hit", hit.n > 0);
+            put_box(&b, p, &hit);
+            PUTO("damage", fi ? RD16(fi + FI_DAMAGE) / 1000.0f : 0);
+            PUTO("hits_left", clampf(RD16(ob + 0x80) / 5.0f, -1, 2));
+        } else {
+            static const char *fields[] = {"present", "mine", "dx", "dy", "vx", "vy", "has_hit", "l", "t", "r", "b", "damage", "hits_left"};
+            for (int k = 0; k < 13; k++) PUTO(fields[k], 0);
+        }
+#undef PUTO
+    }
+    put(&b, "dist_x", fabsf(RDF(f1 + A_X) - sx) / 640);
+    put(&b, "dist_y", (RDF(f1 + A_Y) - sy) / 240);
+    put(&b, "episode_progress", (float)g_ep_frames / (float)opt.max_episode_frames);
+    if (b.n != OBS_DIM) FAIL("observation has %d entries, protocol.h says %d", b.n, OBS_DIM);
+}
+
+// ---------------------------------------------------------------- pipes
+static void write_full(int fd, const void *p, size_t n) {
+    const char *c = p;
+    while (n) {
+        ssize_t w = write(fd, c, n);
+        if (w < 0 && errno == EINTR) continue;
+        if (w <= 0) _exit(71);  // trainer gone
+        c += w; n -= w;
+    }
+}
+static int read_full(int fd, void *p, size_t n) {
+    char *c = p;
+    while (n) {
+        ssize_t r = read(fd, c, n);
+        if (r < 0 && errno == EINTR) continue;
+        if (r <= 0) return 0;
+        c += r; n -= r;
+    }
+    return 1;
+}
+static uint32_t g_seq;
+static void msg_init(EnvMsg *m, int type) {
+    memset(m, 0, sizeof *m);
+    m->magic = PROTO_MAGIC; m->type = type; m->version = PROTO_VERSION;
+    m->msg_size = sizeof *m; m->obs_dim = OBS_DIM; m->n_actions = g_nactions;
+    m->seq = ++g_seq;
+    m->opponent = (uint8_t)opt.opponent;
+}
+
+// ---------------------------------------------------------------- episode state
+static struct {
+    uint32_t episode, seed, decisions;
+    const Action *cur;
+    int pos;
+    int16_t hp[2], spirit[2];
+    int8_t rounds[2];
+    float dealt, taken, sp_drained, sp_lost;
+    int rw, rl;
+    int primed;
+} ep;
+
+static void account(uint32_t f0, uint32_t f1) {
+    uint32_t f[2] = {f0, f1};
+    for (int s = 0; s < 2; s++) {
+        int16_t hp = RD16(f[s] + F_HEALTH), sp = RD16(f[s] + F_SPIRIT);
+        int8_t r = RD8(f[s] + F_ROUNDS);
+        if (ep.primed) {
+            if (hp < ep.hp[s]) { if (s) ep.dealt += ep.hp[s] - hp; else ep.taken += ep.hp[s] - hp; }
+            if (sp < ep.spirit[s]) { if (s) ep.sp_drained += ep.spirit[s] - sp; else ep.sp_lost += ep.spirit[s] - sp; }
+            if (r < ep.rounds[s]) { if (s) ep.rw += ep.rounds[s] - r; else ep.rl += ep.rounds[s] - r; }
+        }
+        ep.hp[s] = hp; ep.spirit[s] = sp; ep.rounds[s] = r;
+    }
+    ep.primed = 1;
+}
+static void send_step(int done, int truncated, int outcome) {
+    EnvMsg m;
+    msg_init(&m, MSG_STEP);
+    uint32_t f0 = fighter(0), f1 = fighter(1);
+    m.episode = ep.episode; m.decision = ep.decisions; m.episode_frames = g_ep_frames; m.episode_seed = ep.seed;
+    m.done = done; m.truncated = truncated; m.outcome = outcome;
+    m.rounds_won = ep.rw; m.rounds_lost = ep.rl;
+    m.p1_rounds = RD8(f0 + F_ROUNDS); m.p2_rounds = RD8(f1 + F_ROUNDS);
+    m.p1_hp = RD16(f0 + F_HEALTH); m.p2_hp = RD16(f1 + F_HEALTH);
+    m.dmg_dealt = ep.dealt; m.dmg_taken = ep.taken; m.spirit_drained = ep.sp_drained; m.spirit_lost = ep.sp_lost;
+    build_obs(m.obs, 0);
+    ep.dealt = ep.taken = ep.sp_drained = ep.sp_lost = 0;
+    ep.rw = ep.rl = 0;
+    write_full(opt.fd_out, &m, sizeof m);
+}
+static int read_action(void) {
+    for (;;) {
+        ActMsg a;
+        if (!read_full(opt.fd_in, &a, sizeof a)) _exit(72);
+        if (a.magic != PROTO_MAGIC) FAIL("bad action magic %#x", a.magic);
+        if (a.seq != g_seq) continue;  // stale answer to an aborted episode
+        if (a.action < 0 || a.action >= g_nactions) FAIL("action %d out of range", a.action);
+        return a.action;
+    }
+}
+
+// ---------------------------------------------------------------- menus
+static void tap(int dik) { if (g_frame % 8 < 2) g_keys[dik] = 0x80; }
+static void navigate(int scene, uint32_t owner) {
+    if (scene == SCENE_TITLE && owner) {
+        if (RD8(owner + TITLE_MENU_INDEX) != 3) tap(DIK_DOWN); else tap(DIK_A);
+    } else if (scene == SCENE_CHARACTER_SELECT && owner) {
+        int s0 = RD8(owner + SELECT_PLAYER_STATE), s1 = RD8(owner + SELECT_PLAYER_STATE + 1);
+        int c0 = RD8(owner + SELECT_CHOSEN), c1 = RD8(owner + SELECT_CHOSEN + 1);
+        // VS COM: once P1 has confirmed (state >= 4) its keys drive the CPU's cursor.
+        if (s0 == 0 && c0 != opt.character) tap(DIK_RIGHT);
+        else if (s0 < 4) tap(DIK_A);
+        else if (s1 == 0 && c1 != opt.opponent) tap(DIK_RIGHT);
+        else tap(DIK_A);
+    } else {
+        tap(DIK_A);  // logo, opening, loading
+    }
+}
+
+// ---------------------------------------------------------------- zygote
+static uint32_t mix32(uint32_t a, uint32_t b, uint32_t c) {
+    uint64_t z = ((uint64_t)a << 32 | b) ^ ((uint64_t)c * 0x9e3779b97f4a7c15ull);
+    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ull;
+    z = (z ^ (z >> 27)) * 0x94d049bb133111ebull;
+    return (uint32_t)(z ^ (z >> 31));
+}
+static void check_setup(void) {
+    if (RD8(G_COMBAT_MODE) != MODE_DUEL_CPU) FAIL("combat mode %d, expected VS COM", RD8(G_COMBAT_MODE));
+    if (RD8(G_DIFFICULTY) != opt.difficulty) FAIL("difficulty %d, expected %d (config.ini byte 86)", RD8(G_DIFFICULTY), opt.difficulty);
+    if (RD8(G_PLAYER_ID) != opt.character || RD8(G_PLAYER_ID + 1) != opt.opponent)
+        FAIL("characters %d vs %d, expected %d vs %d", RD8(G_PLAYER_ID), RD8(G_PLAYER_ID + 1), opt.character, opt.opponent);
+    if (RD8(fighter(0) + F_CPU) != 0 || RD8(fighter(1) + F_CPU) == 0) FAIL("unexpected control assignment");
+}
+static void selftest_child(int index);
+static void write_obs_names(void);
+// Returns only in a forked episode child.
+static void become_zygote(void) {
+    check_setup();
+    logf_("match start at frame %llu: %d vs %d, difficulty %d, spell cards %d/%d, arena %d, boot rand %#x",
+          (unsigned long long)g_frame, RD8(G_PLAYER_ID), RD8(G_PLAYER_ID + 1), RD8(G_DIFFICULTY), RD8(G_SPELL_FIRST),
+          RD8(G_SPELL_SECOND), RD8(G_STAGE_SELECTION), crt_holdrand_ptr() ? *crt_holdrand_ptr() : 0);
+    if (opt.mode == MODE_SELFTEST) {
+        int pass = 0, fail = 0;
+        for (int i = 0; i < g_nactions; i++) {
+            pid_t pid = fork();
+            if (pid == 0) { selftest_child(i); return; }
+            int st;
+            waitpid(pid, &st, 0);
+            if (WIFEXITED(st) && WEXITSTATUS(st) == 0) pass++; else fail++;
+        }
+        fprintf(stderr, "selftest: %d passed, %d failed\n", pass, fail);
+        _exit(fail ? 1 : 0);
+    }
+    write_obs_names();
+    EnvMsg hello;
+    msg_init(&hello, MSG_HELLO);
+    build_obs(hello.obs, 0);
+    write_full(opt.fd_out, &hello, sizeof hello);
+    prctl(PR_SET_PDEATHSIG, SIGKILL);
+    for (uint32_t e = 0;; e++) {
+        // Drop answers that may still be queued for an episode that died.
+        int fl = fcntl(opt.fd_in, F_GETFL);
+        fcntl(opt.fd_in, F_SETFL, fl | O_NONBLOCK);
+        char junk[256];
+        while (read(opt.fd_in, junk, sizeof junk) > 0) {}
+        fcntl(opt.fd_in, F_SETFL, fl);
+        pid_t pid = fork();
+        if (pid < 0) FAIL("fork: %s", strerror(errno));
+        if (pid == 0) {
+            prctl(PR_SET_PDEATHSIG, SIGKILL);
+            memset(&ep, 0, sizeof ep);
+            ep.episode = e;
+            ep.seed = mix32(opt.seed, opt.worker, e);
+            if (crt_holdrand_ptr()) *crt_holdrand_ptr() = ep.seed;
+            g_seq += 1000000u * (e + 1);  // keep seq unique across episodes
+            return;
+        }
+        int st;
+        waitpid(pid, &st, 0);
+        if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) {
+            logf_("episode %u died (status %#x); reporting an aborted episode", e, st);
+            EnvMsg m;
+            msg_init(&m, MSG_STEP);
+            m.seq = 0xffffffffu;
+            m.episode = e; m.done = 1; m.truncated = 1; m.outcome = OUTCOME_ABORT;
+            write_full(opt.fd_out, &m, sizeof m);
+        }
+    }
+}
+
+// ---------------------------------------------------------------- selftest
+// From the match start, run one action, then hold neutral for the rest of 70
+// frames, and report the commands the game parsed and the actions P1 entered.
+// The selftest child runs inside the normal frame hook.
+static struct { int active, index, pos, frames, ok; int cmds[16], ncmd; int acts[24], nact; int max_obj; } st;
+static void selftest_child(int index) { st.index = index; }
+
+// ---------------------------------------------------------------- frame hook
+static int g_in_episode;
+static void frame_hook(void) {
+    uint32_t ebp = g_winmain_ebp;
+    int scene = (uint16_t)RD16(ebp + WINMAIN_SCENE_STATE) & 0xff;
+    uint32_t owner = RDU32(ebp + WINMAIN_SCENE_OWNER);
+    uint32_t f0 = fighter(0), f1 = fighter(1);
+    int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
+    int phase = in_battle ? RD8(owner + BATTLE_PHASE) : -1;
+
+    if (!g_in_episode && !st.active) {
+        if (in_battle && phase == PHASE_FIGHTING) {
+            become_zygote();  // returns in the child only
+            if (opt.mode == MODE_SELFTEST) { st.active = 1; }
+            else { g_in_episode = 1; g_ep_frames = 0; account(f0, f1); }
+        } else {
+            if (g_frame > 20000) FAIL("menus did not reach a match within 20000 frames (scene %d)", scene);
+            navigate(scene, owner);
+            return;
+        }
+    }
+    int facing = RD8(f0 + A_FACING);
+
+    if (st.active) {
+        const Action *a = &g_actions[st.index];
+        if (st.frames > 0) {
+            int cmd = RDU8(f0 + F_AI_COMMAND);
+            if (cmd) { int k; for (k = 0; k < st.ncmd && st.cmds[k] != cmd; k++) {} if (k == st.ncmd && st.ncmd < 16) st.cmds[st.ncmd++] = cmd; }
+            int act = RD16(f0 + A_ACTION);
+            if (!st.nact || st.acts[st.nact - 1] != act) { if (st.nact < 24) st.acts[st.nact++] = act; }
+            float tmp[OBS_DIM];
+            build_obs(tmp, 0);
+            if (g_obj_total > st.max_obj) st.max_obj = g_obj_total;
+        }
+        if (st.pos < a->len) emit_frame(a->f[st.pos++], facing);
+        if (++st.frames > 70) {
+            int ok = a->expect_cmd < 0;
+            for (int k = 0; k < st.ncmd; k++) if (st.cmds[k] == a->expect_cmd) ok = 1;
+            char cmds[128] = "", acts[256] = "";
+            for (int k = 0; k < st.ncmd; k++) snprintf(cmds + strlen(cmds), sizeof cmds - strlen(cmds), "%d ", st.cmds[k]);
+            for (int k = 0; k < st.nact; k++) snprintf(acts + strlen(acts), sizeof acts - strlen(acts), "%d ", st.acts[k]);
+            fprintf(stderr, "%-3d %-8s expect %-4d %s | cmds: %-12s| actions: %s| objects <= %d\n", st.index, a->name,
+                    a->expect_cmd, ok ? "ok  " : "FAIL", cmds, acts, st.max_obj);
+            _exit(ok ? 0 : 1);
+        }
+        return;
+    }
+
+    // Episode child.
+    g_ep_frames++;
+    account(f0, f1);
+    int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+    if (r0 <= 0 || r1 <= 0 || phase == PHASE_VS_MATCH_KO) {
+        int outcome = (r0 <= 0 && r1 <= 0) ? OUTCOME_DRAW : r1 <= 0 ? OUTCOME_WIN : r0 <= 0 ? OUTCOME_LOSS : OUTCOME_DRAW;
+        send_step(1, 0, outcome);
+        _exit(0);
+    }
+    if ((int)g_ep_frames >= opt.max_episode_frames) {
+        send_step(1, 1, OUTCOME_TIMEOUT);
+        _exit(0);
+    }
+    if (phase != PHASE_FIGHTING) { ep.cur = 0; return; }  // round transitions: neutral input
+    if (!ep.cur || ep.pos >= ep.cur->len) {
+        send_step(0, 0, OUTCOME_NONE);
+        int a = read_action();
+        ep.cur = &g_actions[a];
+        ep.pos = 0;
+        ep.decisions++;
+        g_last_action = a;
+    }
+    emit_frame(ep.cur->f[ep.pos++], facing);
+}
+
+// ---------------------------------------------------------------- describe
+// The action table does not need the game; the observation names do, so the
+// zygote writes them to $TH075_OBS_NAMES (one name per line) when it is set.
+static void write_obs_names(void) {
+    const char *path = getenv("TH075_OBS_NAMES");
+    if (!path) return;
+    static char names[OBS_DIM][32];
+    float o[OBS_DIM];
+    build_obs(o, names);
+    FILE *f = fopen(path, "w");
+    if (!f) FAIL("cannot write %s", path);
+    for (int i = 0; i < OBS_DIM; i++) fprintf(f, "%s\n", names[i]);
+    fclose(f);
+}
+static void describe(void) {
+    printf("{\n  \"protocol_version\": %d,\n  \"obs_dim\": %d,\n  \"obs_ints\": %d,\n  \"msg_size\": %zu,\n", PROTO_VERSION, OBS_DIM,
+           OBS_INTS, sizeof(EnvMsg));
+    printf("  \"decision_frames\": %d,\n  \"actions\": [\n", opt.decision_frames);
+    for (int i = 0; i < g_nactions; i++) {
+        printf("    {\"index\": %d, \"name\": \"%s\", \"expect_cmd\": %d, \"frames\": \"", i, g_actions[i].name, g_actions[i].expect_cmd);
+        for (int k = 0; k < g_actions[i].len; k++) {
+            int bt = g_actions[i].f[k].btn;
+            printf("%s%d%s%s%s%s", k ? " " : "", g_actions[i].f[k].dir, bt & BTN_A ? "A" : "", bt & BTN_B ? "B" : "",
+                   bt & BTN_C ? "C" : "", bt & BTN_D ? "D" : "");
+        }
+        printf("\"}%s\n", i + 1 < g_nactions ? "," : "");
+    }
+    printf("  ]\n}\n");
+}
+
+int main(int argc, char **argv) {
+    for (int i = 1; i < argc; i++) {
+        const char *a = argv[i];
+        const char *v = i + 1 < argc ? argv[i + 1] : 0;
+#define ARG(flag) (!strcmp(a, flag) && v && (i++, 1))
+        if (!strcmp(a, "--describe")) opt.mode = MODE_DESCRIBE;
+        else if (!strcmp(a, "--selftest")) opt.mode = MODE_SELFTEST;
+        else if (!strcmp(a, "--verbose")) opt.verbose = 1;
+        else if (ARG("--game")) opt.game_dir = v;
+        else if (ARG("--fd-in")) opt.fd_in = atoi(v);
+        else if (ARG("--fd-out")) opt.fd_out = atoi(v);
+        else if (ARG("--character")) opt.character = atoi(v);
+        else if (ARG("--opponent")) opt.opponent = atoi(v);
+        else if (ARG("--difficulty")) opt.difficulty = atoi(v);
+        else if (ARG("--decision-frames")) opt.decision_frames = atoi(v);
+        else if (ARG("--max-episode-frames")) opt.max_episode_frames = atoi(v);
+        else if (ARG("--seed")) opt.seed = strtoul(v, 0, 0);
+        else if (ARG("--worker")) opt.worker = atoi(v);
+        else if (ARG("--boot-ms")) opt.boot_ms = strtoul(v, 0, 0);
+        else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
+#undef ARG
+    }
+    if (opt.decision_frames < 1 || opt.decision_frames > 8) { fprintf(stderr, "decision frames must be 1..8\n"); return 2; }
+    build_actions(opt.character);
+    if (opt.mode == MODE_DESCRIBE) { describe(); return 0; }
+    if (!opt.game_dir) { fprintf(stderr, "--game is required\n"); return 2; }
+    signal(SIGPIPE, SIG_DFL);
+    g_time_base = opt.boot_ms;
+    if (opt.mode == MODE_SELFTEST) st.index = 0;
+    runtime_set_frame_hook(frame_hook);
+    if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
+    return runtime_run(opt.game_dir);
+}
