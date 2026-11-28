@@ -1,0 +1,14 @@
+# Lunatic: the CPU guards every guardable hit whenever its frame allows it.
+name = "lunatic-youmu-ppo"
+purpose = "Same setup as E001 at Lunatic, where the CPU always guards when it can"
+
+[env]
+character = 2
+opponents = [5]
+difficulty = 3
+max_episode_frames = 10800
+n_envs = 15
+seed = 3
+
+[ppo]
+total_decisions = 40_000_000
