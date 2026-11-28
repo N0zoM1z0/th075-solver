@@ -1,0 +1,54 @@
+# Native host
+
+`host/runtime.c` runs the retail Japanese TH075 v1.11 executable
+(SHA-256 `bd441e99…22c98`) natively inside a 32-bit Linux process. There is
+no Wine and no recompilation: the game executes its own machine code, so
+gameplay arithmetic is the retail arithmetic.
+
+## How it works
+
+| Piece | What the host does |
+| --- | --- |
+| Image | Maps the PE at its fixed base `0x400000` (it has no relocations) and copies the sections. |
+| Imports | Binds all 158 imports (KERNEL32, USER32, GDI32, WINMM, ADVAPI32, ole32, d3d8, DINPUT8) to stubs. |
+| FS / TEB | Installs an LDT entry for a fake TEB/PEB; SEH frames use `fs:[0]` as on Windows. |
+| Threads | The frame-pacing event pump and the audio streaming worker are not started; waits return at once. |
+| Time | `timeGetTime` and friends return a virtual clock: boot time plus 1000/60 ms per main-loop iteration. WinMain seeds `srand` from it. |
+| Direct3D 8 | Null device: every resource is described faithfully, every lock returns one shared scratch buffer. `CreateDevice` sets the x87 control word to 24-bit precision, as Direct3D does without `D3DCREATE_FPU_PRESERVE`. |
+| DirectInput 8 | The keyboard's `GetDeviceState` returns `g_keys`, which the embedding program sets every frame. |
+| DirectSound 8 | Null device and buffers. |
+| Files | Paths resolve case-insensitively inside the game directory. |
+| Frame hook | `PeekMessageA` runs once per main-loop iteration; a naked trampoline records WinMain's EBP so the hook can read the scene state and scene pointer. |
+
+The runtime needs about 25 MB of resident memory and boots to the first
+battle frame in under a second.
+
+## Facts the environment relies on
+
+All addresses come from the reconstruction (github.com/N0zoM1z0/th075) and
+are collected in `host/game.h`.
+
+- Battle polls the keyboard exactly once per frame
+  (`BattleScene::PollPauseShortcut`), so per-frame key state is the complete
+  input interface.
+- The only randomness is the CRT `rand()`; its state for the main thread is
+  `_holdrand` at offset 0x14 of the TLS slot 0 block.
+- Replays record P1 input, the CPU's per-frame AI output and every recorded
+  random sample, so retail playback does not re-run the AI.
+- Difficulty is byte 86 of `config.ini` (the Options-menu setting).
+- On Hard and Lunatic the CPU guards every guardable hit whenever its current
+  frame allows guarding (`Fighter::SelectHitResponse`: `choice = 16`); Easy and
+  Normal skip a random share of guards.
+
+## Determinism
+
+`fork()` of a process at a frame boundary is an exact savestate: two children
+fed the same inputs produce identical fighter states and CRT random state,
+also across separate processes started with the same boot time. The
+environment uses this only as an episode reset (see `host/env.c`).
+
+## Not yet verified
+
+That trajectories produced here replay identically on the retail game under
+Windows or Wine. The planned check exports a replay from the host and plays
+it back on the retail executable.
