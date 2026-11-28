@@ -13,6 +13,7 @@ an opponent:
     run = "normal-all-ppo"              # run name; the newest matching run is used
     checkpoint = "final"                # or "decisions<=5333333" (latest checkpoint at or below)
     opponent = 4
+    # difficulty = 3                    # optional, here or at the top; default: the run's own
 
 Results go to experiments/comparisons/<name>/ (spec, results.json, results.md).
 
@@ -32,6 +33,7 @@ from .evaluate import evaluate
 from .model import ActorCritic
 from .runlog import EXPERIMENTS, RUNS
 
+DIFF = ["Easy", "Normal", "Hard", "Lunatic"]
 NAMES = ["Reimu", "Marisa", "Sakuya", "Alice", "Patchouli", "Youmu", "Remilia", "Yuyuko", "Yukari", "Suika", "Meiling"]
 
 
@@ -76,11 +78,14 @@ def main():
         model.load_state_dict(ck["model"])
         for mode in spec.get("modes", ["sampled"]):
             with tempfile.TemporaryDirectory(prefix="th075cmp-") as tmp:
+                difficulty = entry.get("difficulty", spec.get("difficulty"))
                 r = evaluate(model, ck["config"], episodes_per_worker=spec.get("episodes_per_worker", 4),
                              greedy=mode == "greedy", seed_offset=spec.get("seed_offset", 1_000_003),
-                             work_dir=Path(tmp), opponents=[entry["opponent"]], shm_prefix="th075rl-cmp")
+                             work_dir=Path(tmp), opponents=[entry["opponent"]], shm_prefix="th075rl-cmp",
+                             difficulty=difficulty)
             row = {"label": entry["label"], "run": run.name, "checkpoint": str(ck_path.relative_to(RUNS)),
                    "checkpoint_decisions": ck["decisions"], "opponent": entry["opponent"], "mode": mode,
+                   "difficulty": ck["config"]["env"]["difficulty"] if difficulty is None else difficulty,
                    **{k: r[k] for k in ("episodes", "outcomes", "win_rate", "win_rate_ci95", "rounds_lost_mean",
                                         "dmg_dealt_mean", "dmg_taken_mean", "frames_mean")}}
             rows.append(row)
@@ -89,11 +94,12 @@ def main():
     (out / "results.json").write_text(json.dumps({"name": spec["name"], "purpose": spec.get("purpose", ""),
                                                   "rows": rows}, indent=2) + "\n")
     lines = [f"# {spec['name']}", "", spec.get("purpose", ""), "",
-             "| Entry | Opponent | Policy | Checkpoint decisions | Win rate (95% CI) | Rounds lost | HP taken | Frames |",
-             "| --- | --- | --- | ---: | --- | ---: | ---: | ---: |"]
+             "| Entry | Opponent | Difficulty | Policy | Checkpoint decisions | Win rate (95% CI) | Rounds lost | HP taken | Frames |",
+             "| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: |"]
     for r in rows:
         lo, hi = r["win_rate_ci95"]
-        lines.append(f"| {r['label']} | {NAMES[r['opponent']]} | {r['mode']} | {r['checkpoint_decisions']:,} | "
+        lines.append(f"| {r['label']} | {NAMES[r['opponent']]} | {DIFF[r['difficulty']]} | {r['mode']} | "
+                     f"{r['checkpoint_decisions']:,} | "
                      f"{r['win_rate']:.2f} [{lo:.2f}, {hi:.2f}] | {r['rounds_lost_mean']:.2f} | "
                      f"{r['dmg_taken_mean']:.0f} | {r['frames_mean']:.0f} |")
     (out / "results.md").write_text("\n".join(lines) + "\n")
