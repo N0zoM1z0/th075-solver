@@ -1,0 +1,645 @@
+{
+  "id": "E002",
+  "name": "normal-all-ppo",
+  "date": "2026-11-28",
+  "status": "completed",
+  "git_commit": "b6978fd0cb",
+  "config_digest": "a0650acdc5f4",
+  "purpose": "Generalize E001: Sakuya vs all ten Arcade opponents (Normal), opponent id embedded in the observation",
+  "character": 2,
+  "opponents": "0,1,2,3,4,5,6,7,8,9",
+  "difficulty": 1,
+  "decisions": 39997440,
+  "updates": 5208,
+  "wall_hours": 1.03,
+  "train_win_rate_last": 1.0,
+  "eval_win_rate": 0.9889,
+  "eval_mode": "sampled",
+  "eval": {
+    "baseline": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 90,
+      "outcomes": {
+        "timeout": 82,
+        "loss": 8
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0409
+      ],
+      "rounds_won_mean": 0.089,
+      "rounds_lost_mean": 0.989,
+      "dmg_dealt_mean": 11830.4,
+      "dmg_taken_mean": 17361.1,
+      "frames_mean": 10717.3,
+      "by_opponent": {
+        "0": {
+          "episodes": 12,
+          "outcomes": {
+            "timeout": 12
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2425
+          ],
+          "rounds_won_mean": 0.0,
+          "rounds_lost_mean": 1.0,
+          "dmg_dealt_mean": 11756.2,
+          "dmg_taken_mean": 16658.6,
+          "frames_mean": 10800.0
+        },
+        "1": {
+          "episodes": 12,
+          "outcomes": {
+            "timeout": 12
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2425
+          ],
+          "rounds_won_mean": 0.0,
+          "rounds_lost_mean": 0.917,
+          "dmg_dealt_mean": 11828.4,
+          "dmg_taken_mean": 16727.0,
+          "frames_mean": 10800.0
+        },
+        "2": {
+          "episodes": 12,
+          "outcomes": {
+            "timeout": 11,
+            "loss": 1
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2425
+          ],
+          "rounds_won_mean": 0.0,
+          "rounds_lost_mean": 1.083,
+          "dmg_dealt_mean": 12052.1,
+          "dmg_taken_mean": 19314.5,
+          "frames_mean": 10764.0
+        },
+        "3": {
+          "episodes": 12,
+          "outcomes": {
+            "timeout": 12
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2425
+          ],
+          "rounds_won_mean": 0.25,
+          "rounds_lost_mean": 0.667,
+          "dmg_dealt_mean": 13649.6,
+          "dmg_taken_mean": 12575.5,
+          "frames_mean": 10800.0
+        },
+        "4": {
+          "episodes": 12,
+          "outcomes": {
+            "loss": 3,
+            "timeout": 9
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2425
+          ],
+          "rounds_won_mean": 0.083,
+          "rounds_lost_mean": 1.167,
+          "dmg_dealt_mean": 10732.1,
+          "dmg_taken_mean": 18993.5,
+          "frames_mean": 10585.0
+        },
+        "5": {
+          "episodes": 6,
+          "outcomes": {
+            "timeout": 3,
+            "loss": 3
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.3903
+          ],
+          "rounds_won_mean": 0.167,
+          "rounds_lost_mean": 1.5,
+          "dmg_dealt_mean": 13496.2,
+          "dmg_taken_mean": 20940.0,
+          "frames_mean": 10396.5
+        },
+        "6": {
+          "episodes": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.3903
+          ],
+          "rounds_won_mean": 0.167,
+          "rounds_lost_mean": 0.833,
+          "dmg_dealt_mean": 10469.5,
+          "dmg_taken_mean": 18849.3,
+          "frames_mean": 10800.0
+        },
+        "7": {
+          "episodes": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.3903
+          ],
+          "rounds_won_mean": 0.0,
+          "rounds_lost_mean": 1.0,
+          "dmg_dealt_mean": 11859.0,
+          "dmg_taken_mean": 17771.0,
+          "frames_mean": 10800.0
+        },
+        "8": {
+          "episodes": 6,
+          "outcomes": {
+            "timeout": 6
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.3903
+          ],
+          "rounds_won_mean": 0.0,
+          "rounds_lost_mean": 1.0,
+          "dmg_dealt_mean": 9910.2,
+          "dmg_taken_mean": 17795.3,
+          "frames_mean": 10800.0
+        },
+        "9": {
+          "episodes": 6,
+          "outcomes": {
+            "timeout": 5,
+            "loss": 1
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.3903
+          ],
+          "rounds_won_mean": 0.333,
+          "rounds_lost_mean": 0.833,
+          "dmg_dealt_mean": 11684.8,
+          "dmg_taken_mean": 16522.5,
+          "frames_mean": 10465.2
+        }
+      }
+    },
+    "sampled": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 90,
+      "outcomes": {
+        "win": 89,
+        "loss": 1
+      },
+      "win_rate": 0.9889,
+      "win_rate_ci95": [
+        0.9397,
+        0.998
+      ],
+      "rounds_won_mean": 1.989,
+      "rounds_lost_mean": 0.089,
+      "dmg_dealt_mean": 21067.7,
+      "dmg_taken_mean": 5575.9,
+      "frames_mean": 3692.4,
+      "by_opponent": {
+        "0": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 19843.8,
+          "dmg_taken_mean": 3808.7,
+          "frames_mean": 3176.2
+        },
+        "1": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.25,
+          "dmg_dealt_mean": 23774.5,
+          "dmg_taken_mean": 8531.8,
+          "frames_mean": 4899.0
+        },
+        "2": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 21035.4,
+          "dmg_taken_mean": 6480.0,
+          "frames_mean": 3678.9
+        },
+        "3": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 19962.2,
+          "dmg_taken_mean": 1667.9,
+          "frames_mean": 2675.2
+        },
+        "4": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 19711.0,
+          "dmg_taken_mean": 2109.6,
+          "frames_mean": 2615.8
+        },
+        "5": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 6
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.6097,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 20222.8,
+          "dmg_taken_mean": 7547.3,
+          "frames_mean": 3614.2
+        },
+        "6": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 5,
+            "loss": 1
+          },
+          "win_rate": 0.8333,
+          "win_rate_ci95": [
+            0.4365,
+            0.9699
+          ],
+          "rounds_won_mean": 1.833,
+          "rounds_lost_mean": 0.833,
+          "dmg_dealt_mean": 25694.2,
+          "dmg_taken_mean": 17405.7,
+          "frames_mean": 7824.2
+        },
+        "7": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 6
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.6097,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 20769.7,
+          "dmg_taken_mean": 3610.2,
+          "frames_mean": 2944.7
+        },
+        "8": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 6
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.6097,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 20017.3,
+          "dmg_taken_mean": 3627.3,
+          "frames_mean": 3504.0
+        },
+        "9": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 6
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.6097,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 20657.3,
+          "dmg_taken_mean": 6251.7,
+          "frames_mean": 3408.7
+        }
+      }
+    },
+    "greedy": {
+      "greedy": true,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 90,
+      "outcomes": {
+        "win": 86,
+        "loss": 4
+      },
+      "win_rate": 0.9556,
+      "win_rate_ci95": [
+        0.8912,
+        0.9826
+      ],
+      "rounds_won_mean": 1.933,
+      "rounds_lost_mean": 0.1,
+      "dmg_dealt_mean": 20555.9,
+      "dmg_taken_mean": 4474.0,
+      "frames_mean": 3421.2,
+      "by_opponent": {
+        "0": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.083,
+          "dmg_dealt_mean": 20974.7,
+          "dmg_taken_mean": 4847.0,
+          "frames_mean": 3540.9
+        },
+        "1": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 20908.3,
+          "dmg_taken_mean": 4758.5,
+          "frames_mean": 3595.8
+        },
+        "2": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 21107.7,
+          "dmg_taken_mean": 6041.2,
+          "frames_mean": 3785.6
+        },
+        "3": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 19726.2,
+          "dmg_taken_mean": 1484.3,
+          "frames_mean": 2633.7
+        },
+        "4": {
+          "episodes": 12,
+          "outcomes": {
+            "win": 12
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7575,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 19692.6,
+          "dmg_taken_mean": 1778.9,
+          "frames_mean": 2492.8
+        },
+        "5": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 6
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.6097,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 20801.0,
+          "dmg_taken_mean": 3805.0,
+          "frames_mean": 3065.8
+        },
+        "6": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 4,
+            "loss": 2
+          },
+          "win_rate": 0.6667,
+          "win_rate_ci95": [
+            0.3,
+            0.9032
+          ],
+          "rounds_won_mean": 1.667,
+          "rounds_lost_mean": 0.667,
+          "dmg_dealt_mean": 23438.7,
+          "dmg_taken_mean": 12741.2,
+          "frames_mean": 6232.3
+        },
+        "7": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 6
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.6097,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 19688.2,
+          "dmg_taken_mean": 2499.0,
+          "frames_mean": 2662.0
+        },
+        "8": {
+          "episodes": 6,
+          "outcomes": {
+            "win": 6
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.6097,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 20097.3,
+          "dmg_taken_mean": 1710.5,
+          "frames_mean": 3096.2
+        },
+        "9": {
+          "episodes": 6,
+          "outcomes": {
+            "loss": 2,
+            "win": 4
+          },
+          "win_rate": 0.6667,
+          "win_rate_ci95": [
+            0.3,
+            0.9032
+          ],
+          "rounds_won_mean": 1.333,
+          "rounds_lost_mean": 0.667,
+          "dmg_dealt_mean": 19494.3,
+          "dmg_taken_mean": 8534.8,
+          "frames_mean": 4164.8
+        }
+      }
+    }
+  },
+  "demo": [
+    {
+      "process": 0,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 10000 rounds 2, CPU hp 0 rounds 0, 3308 frames, 474 decisions",
+      "replay": "E002-p0e0-win.rep"
+    },
+    {
+      "process": 0,
+      "episode": 1,
+      "outcome": "win",
+      "detail": "P1 hp 7517 rounds 2, CPU hp 0 rounds 0, 2900 frames, 406 decisions",
+      "replay": "E002-p0e1-win.rep"
+    },
+    {
+      "process": 1,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 8449 rounds 2, CPU hp 0 rounds 0, 2608 frames, 371 decisions",
+      "replay": "E002-p1e0-win.rep"
+    },
+    {
+      "process": 1,
+      "episode": 1,
+      "outcome": "win",
+      "detail": "P1 hp 8805 rounds 2, CPU hp 0 rounds 0, 3946 frames, 585 decisions",
+      "replay": "E002-p1e1-win.rep"
+    },
+    {
+      "process": 2,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 8604 rounds 2, CPU hp 0 rounds 0, 2425 frames, 349 decisions",
+      "replay": "E002-p2e0-win.rep"
+    },
+    {
+      "process": 3,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 8611 rounds 2, CPU hp 0 rounds 0, 2964 frames, 406 decisions",
+      "replay": "E002-p3e0-win.rep"
+    }
+  ],
+  "final_metrics": {
+    "update": 5208,
+    "decisions": 39997440,
+    "episodes": 13,
+    "lr": 3.01e-05,
+    "win_rate_100": 1.0,
+    "loss_rate_100": 0.0,
+    "timeout_rate_100": 0.0,
+    "reward_100": 5.6335,
+    "dmg_dealt_100": 20619.9,
+    "dmg_taken_100": 4469.0,
+    "rounds_won_100": 2.0,
+    "policy_loss": -0.00151,
+    "value_loss": 0.00933,
+    "entropy": 1.54717,
+    "approx_kl": 0.00035,
+    "clip_frac": 0.00178,
+    "epochs_run": 4,
+    "explained_variance": 0.94179,
+    "logp_drift": 5.9604644775390625e-06,
+    "collect_s": 0.34,
+    "update_s": 1.04,
+    "decisions_per_s": 22382.4,
+    "mem_available_gb": 230.9,
+    "trainer_rss_gb": 0.63,
+    "workers_rss_mb": 443.4,
+    "wall_s": 3687.5
+  }
+}
