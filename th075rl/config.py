@@ -34,6 +34,8 @@ DEFAULTS = {
         "target_kl": 0.05,
     },
     "eval": {"episodes_per_worker": 4, "baseline": True},
+    # Episodes recorded as game replays at the end (VS COM "save replay").
+    "demo": {"episodes": 4, "max_episode_frames": 36000},
     "resources": {
         "torch_threads": 16,
         "min_mem_available_gb": 16,  # stop cleanly below this host MemAvailable

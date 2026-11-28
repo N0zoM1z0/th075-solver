@@ -8,6 +8,7 @@ interrupted, publishes the curated record to experiments/<id>-<name>/.
 import argparse
 import collections
 import json
+import shutil
 import signal
 import time
 from pathlib import Path
@@ -17,6 +18,7 @@ import torch
 
 from . import config as C
 from . import protocol as P
+from .demo import run_demo
 from .evaluate import evaluate
 from .model import ActorCritic
 from .ppo import PPOConfig, build_batch, ppo_update
@@ -87,7 +89,10 @@ def main():
     if args.scratch:
         args.no_publish = True
     game = check_game_dir(ROOT / env["game_dir"])
-    binary = ROOT / env["binary"]
+    # Workers run a private copy, so rebuilding host/ during a run cannot change it.
+    binary = run.dir / "th075env"
+    shutil.copyfile(ROOT / env["binary"], binary)
+    binary.chmod(0o755)
     run.write_manifest({"game": game, "binary_sha256": sha256_file(binary)})
     run.log(f"run {run.id} ({cfg['name']}): {cfg['purpose']}")
     run.log(f"config digest {run.manifest['config_digest']}, git {run.manifest['git_commit'][:10]}"
@@ -129,7 +134,8 @@ def main():
     if cfg["eval"]["baseline"]:
         # The untrained policy is close to uniform: this is the random-play baseline.
         r = evaluate(model, cfg, episodes_per_worker=cfg["eval"]["episodes_per_worker"], greedy=False,
-                     seed_offset=1_000_003, work_dir=run.dir / "eval-baseline", shm_prefix=f"th075rl-{run.id}-ev")
+                     seed_offset=1_000_003, work_dir=run.dir / "eval-baseline", shm_prefix=f"th075rl-{run.id}-ev",
+                     binary=binary)
         (run.dir / "eval-baseline.json").write_text(json.dumps(r, indent=2) + "\n")
         evals["baseline"] = r
         run.log(f"baseline (initial policy, sampled): win {r['win_rate']:.3f} {r['win_rate_ci95']} over "
@@ -213,11 +219,20 @@ def main():
             mode = "greedy" if greedy else "sampled"
             run.log(f"evaluating ({mode}, {ev['episodes_per_worker']} episodes per worker)")
             r = evaluate(model, cfg, episodes_per_worker=ev["episodes_per_worker"], greedy=greedy,
-                         seed_offset=1_000_003, work_dir=run.dir / f"eval-{mode}", shm_prefix=f"th075rl-{run.id}-ev")
+                         seed_offset=1_000_003, work_dir=run.dir / f"eval-{mode}", shm_prefix=f"th075rl-{run.id}-ev",
+                         binary=binary)
             (run.dir / f"eval-{mode}.json").write_text(json.dumps(r, indent=2) + "\n")
             evals[mode] = r
             run.log(f"eval {mode}: win {r['win_rate']:.3f} {r['win_rate_ci95']} over {r['episodes']} episodes, "
                     f"outcomes {r['outcomes']}")
+
+    demo = []
+    if cfg["demo"]["episodes"] and status == "completed":
+        run.log(f"recording {cfg['demo']['episodes']} demo episodes as game replays")
+        demo = run_demo(model, cfg, episodes=cfg["demo"]["episodes"], out_dir=run.dir / "replays", tag=run.id,
+                        binary=binary, max_episode_frames=cfg["demo"]["max_episode_frames"])
+        for d in demo:
+            run.log(f"demo {d['process']}/{d['episode']}: {d['outcome']} {d['detail']} -> {d['replay']}")
 
     write_curve(run.dir, rows)
     plot(run.dir, rows)
@@ -232,6 +247,7 @@ def main():
         "train_win_rate_last": last.get("win_rate_100", ""),
         "eval_win_rate": best_eval.get("win_rate", ""), "eval_mode": "sampled" if best_eval else "",
         "eval": {k: {kk: vv for kk, vv in v.items() if kk != "episode_list"} for k, v in evals.items()},
+        "demo": demo,
         "final_metrics": last,
     }
     run.write_json("summary.json", summary)

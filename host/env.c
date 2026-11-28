@@ -41,7 +41,7 @@
 #include <sys/stat.h>
 
 // ---------------------------------------------------------------- options
-enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST };
+enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST, MODE_DEMO };
 static struct {
     int mode;
     const char *game_dir;
@@ -55,7 +55,10 @@ static struct {
     int verbose;
     const char *rollout_shm, *weights_dir;
     int rollout_cap;
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0};
+    int demo;                 // --demo N: play N episodes with --weights and save each as a replay
+    const char *demo_weights;
+    int demo_greedy;
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -588,6 +591,26 @@ static void become_zygote(void) {
         fprintf(stderr, "selftest: %d passed, %d failed\n", pass, fail);
         _exit(fail ? 1 : 0);
     }
+    if (opt.mode == MODE_DEMO) {
+        for (int i = 0; i < opt.demo; i++) {
+            pid_t pid = fork();
+            if (pid == 0) {
+                memset(&ep, 0, sizeof ep);
+                ep.episode = i;
+                ep.seed = mix32(opt.seed, opt.worker, i);
+                if (crt_holdrand_ptr()) *crt_holdrand_ptr() = ep.seed;
+                g_rng[0] = ((uint64_t)mix32(opt.seed ^ 0x5a5a5a5au, opt.worker, i) << 32) | mix32(i, opt.seed, 77);
+                g_rng[1] = ((uint64_t)mix32(opt.worker, i, opt.seed) << 32) | 0x9e3779b9u;
+                const char *err = "";
+                if (policy_load(&g_policy, opt.demo_weights, &err)) FAIL("%s: %s", opt.demo_weights, err);
+                return;
+            }
+            int st;
+            waitpid(pid, &st, 0);
+            if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) logf_("demo episode %d failed (status %#x)", i, st);
+        }
+        _exit(0);
+    }
     write_obs_names();
     EnvMsg hello;
     msg_init(&hello, MSG_HELLO);
@@ -634,6 +657,46 @@ static void become_zygote(void) {
 // The selftest child runs inside the normal frame hook.
 static struct { int active, index, pos, frames, ok; int cmds[16], ncmd; int acts[24], nact; int max_obj; } st;
 static void selftest_child(int index) { st.index = index; }
+
+// ---------------------------------------------------------------- demo
+static int g_demo_post;
+static char g_demo_result[192];
+static int g_demo_saw_name_entry, g_demo_post_frames;
+static int demo_decide(void) {
+    float obs[OBS_DIM], logits[MAX_ACTIONS], logp;
+    build_obs(obs, 0);
+    policy_logits(&g_policy, obs, logits);
+    double u = (rng_next() >> 11) * (1.0 / 9007199254740992.0);
+    return policy_choose(logits, g_nactions, u, opt.demo_greedy, &logp);
+}
+static void newest_replay(char *out, size_t n) {
+    out[0] = 0;
+    for (int k = 999; k >= 0; k--) {
+        char p[64];
+        snprintf(p, sizeof p, "replay/replay%03d.rep", k);
+        if (!access(p, F_OK)) { snprintf(out, n, "%s/%s", opt.game_dir, p); return; }
+    }
+}
+// After the match: advance the victory quote, choose "save replay" in the
+// post-match menu, then confirm the name entry (eight letters, then END).
+static void demo_post_match(int scene, uint32_t owner, int phase) {
+    if (scene == SCENE_REPLAY_NAME_ENTRY) { g_demo_saw_name_entry = 1; tap(DIK_A); return; }
+    if (g_demo_saw_name_entry && scene != SCENE_REPLAY_NAME_ENTRY) {
+        char path[600];
+        newest_replay(path, sizeof path);
+        fprintf(stderr, "demo %u: %s -> %s\n", ep.episode, g_demo_result, path[0] ? path : "(no replay written)");
+        _exit(0);
+    }
+    if (scene == SCENE_BATTLE && owner && phase == PHASE_VICTORY_QUOTE) {
+        if (RDU8(owner + BATTLE_PAUSE_MENU_OPEN)) {
+            if (RD8(owner + BATTLE_PAUSE_MENU_ROW) != 2) tap(DIK_DOWN); else tap(DIK_A);
+        } else {
+            tap(DIK_A);
+        }
+        return;
+    }
+    if (++g_demo_post_frames > 6000) FAIL("demo: post-match navigation stuck (scene %d, phase %d)", scene, phase);
+}
 
 // ---------------------------------------------------------------- frame hook
 static int g_in_episode;
@@ -683,17 +746,31 @@ static void frame_hook(void) {
         return;
     }
 
+    if (g_demo_post) { demo_post_match(scene, owner, phase); return; }
+
     // Episode child.
     g_ep_frames++;
     account(f0, f1);
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
     if (r0 <= 0 || r1 <= 0 || phase == PHASE_VS_MATCH_KO) {
         int outcome = (r0 <= 0 && r1 <= 0) ? OUTCOME_DRAW : r1 <= 0 ? OUTCOME_WIN : r0 <= 0 ? OUTCOME_LOSS : OUTCOME_DRAW;
+        if (opt.mode == MODE_DEMO) {
+            snprintf(g_demo_result, sizeof g_demo_result, "%s, P1 hp %d rounds %d, CPU hp %d rounds %d, %u frames, %u decisions",
+                     outcome == OUTCOME_WIN ? "win" : outcome == OUTCOME_LOSS ? "loss" : "draw", RD16(f0 + F_HEALTH), r0,
+                     RD16(f1 + F_HEALTH), r1, g_ep_frames, ep.decisions);
+            g_demo_post = 1;
+            return;
+        }
         if (g_ctl) { EnvMsg m; fill_msg(&m, 1, 0, outcome); rollout_end_record(&m); }
         else send_step(1, 0, outcome);
         _exit(0);
     }
     if ((int)g_ep_frames >= opt.max_episode_frames) {
+        if (opt.mode == MODE_DEMO) {
+            fprintf(stderr, "demo %u: timeout after %u frames (P1 hp %d rounds %d, CPU hp %d rounds %d), no replay\n", ep.episode,
+                    g_ep_frames, RD16(f0 + F_HEALTH), r0, RD16(f1 + F_HEALTH), r1);
+            _exit(0);
+        }
         if (g_ctl) { EnvMsg m; fill_msg(&m, 1, 1, OUTCOME_TIMEOUT); rollout_end_record(&m); }
         else send_step(1, 1, OUTCOME_TIMEOUT);
         _exit(0);
@@ -701,7 +778,8 @@ static void frame_hook(void) {
     if (phase != PHASE_FIGHTING) { ep.cur = 0; return; }  // round transitions: neutral input
     if (!ep.cur || ep.pos >= ep.cur->len) {
         int a;
-        if (g_ctl) a = rollout_decide();
+        if (opt.mode == MODE_DEMO) a = demo_decide();
+        else if (g_ctl) a = rollout_decide();
         else { send_step(0, 0, OUTCOME_NONE); a = read_action(); }
         ep.cur = &g_actions[a];
         ep.pos = 0;
@@ -763,6 +841,9 @@ int main(int argc, char **argv) {
         else if (ARG("--rollout-shm")) opt.rollout_shm = v;
         else if (ARG("--rollout-cap")) opt.rollout_cap = atoi(v);
         else if (ARG("--weights-dir")) opt.weights_dir = v;
+        else if (ARG("--demo")) { opt.mode = MODE_DEMO; opt.demo = atoi(v); }
+        else if (ARG("--weights")) opt.demo_weights = v;
+        else if (!strcmp(a, "--greedy")) opt.demo_greedy = 1;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
@@ -777,6 +858,7 @@ int main(int argc, char **argv) {
     }
     g_time_base = opt.boot_ms;
     if (opt.mode == MODE_SELFTEST) st.index = 0;
+    if (opt.mode == MODE_DEMO && !opt.demo_weights) { fprintf(stderr, "--demo needs --weights\n"); return 2; }
     runtime_set_frame_hook(frame_hook);
     if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
     return runtime_run(opt.game_dir);

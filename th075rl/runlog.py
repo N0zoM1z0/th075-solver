@@ -149,6 +149,8 @@ def publish(run_dir: Path, summary: dict, files=(), final_policy: Path = None, m
                  "curves.png", "dirty.patch") + tuple(files):
         if (run_dir / name).exists():
             shutil.copyfile(run_dir / name, dest / name)
+    if (run_dir / "replays").is_dir():
+        shutil.copytree(run_dir / "replays", dest / "replays", dirs_exist_ok=True)
     if final_policy and final_policy.exists() and final_policy.stat().st_size <= max_policy_mb * 1024 * 1024:
         shutil.copyfile(final_policy, dest / "policy_final.pt")
     notes = dest / "notes.md"

@@ -48,6 +48,8 @@ enum {
 #define BATTLE_PHASE_FRAMES 0x0C       // src/battle/BattleScene.hpp
 #define BATTLE_PHASE 0x18              // signed char, BattlePhase below
 #define BATTLE_FIGHTERS 0x44
+#define BATTLE_PAUSE_MENU_OPEN 0xA0       // unsigned char
+#define BATTLE_PAUSE_MENU_ROW 0x118       // signed char; after a VS match: 1 leave, 2 save replay
 
 enum {  // src/battle/BattlePhase.hpp
     PHASE_ROUND_INTRO = 0, PHASE_FIGHTING = 1, PHASE_VS_ROUND_KO = 2, PHASE_VS_MATCH_KO = 3,

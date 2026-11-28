@@ -24,7 +24,8 @@ from .vecenv import RewardWeights
 
 
 def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy: bool, seed_offset: int,
-             work_dir: Path, n_envs: int = None, opponents=None, difficulty=None, shm_prefix="th075rl-eval"):
+             work_dir: Path, n_envs: int = None, opponents=None, difficulty=None, shm_prefix="th075rl-eval",
+             binary: Path = None):
     env = cfg["env"]
     work_dir.mkdir(parents=True, exist_ok=True)
     weights = work_dir / "weights"
@@ -32,7 +33,7 @@ def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy:
     model.export(weights / "policy-00000000.bin", 0)
     n = n_envs or env["n_envs"]
     pool = RolloutPool(
-        binary=ROOT / env["binary"], game_dir=ROOT / env["game_dir"], score_dat=ROOT / env["score_dat"],
+        binary=binary or ROOT / env["binary"], game_dir=ROOT / env["game_dir"], score_dat=ROOT / env["score_dat"],
         work_dir=work_dir, weights_dir=weights, shm_prefix=shm_prefix, n_envs=n, steps=2048,
         character=env["character"], opponents=opponents or env["opponents"],
         difficulty=env["difficulty"] if difficulty is None else difficulty,
