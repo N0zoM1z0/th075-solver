@@ -1,0 +1,42 @@
+{
+  "id": "E001",
+  "name": "normal-youmu-ppo",
+  "started": "2026-11-28 15:14:42 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/e001_normal_youmu.toml"
+  ],
+  "git_commit": "2d50b4746ad4d8304a4ae4c77430a4f31f54ac4b",
+  "git_dirty": false,
+  "config_digest": "5ea3f6ea63dd",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "63.32",
+    "55.49",
+    "58.01"
+  ],
+  "mem_available_gb_at_start": 224.3,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "e995691609c50360c7ec43e0b38afb9c78aa194ca4b740886c730805ffab62c7"
+}

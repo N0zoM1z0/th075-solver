@@ -1,0 +1,54 @@
+{
+  "checkpoint": "final.pt",
+  "max_episode_frames": 36000,
+  "episodes": [
+    {
+      "process": 0,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 8551 rounds 2, CPU hp 0 rounds 0, 2912 frames, 459 decisions",
+      "replay": "sampled-p0e0-win.rep",
+      "policy": "sampled"
+    },
+    {
+      "process": 1,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 8477 rounds 2, CPU hp 0 rounds 0, 3847 frames, 622 decisions",
+      "replay": "sampled-p1e0-win.rep",
+      "policy": "sampled"
+    },
+    {
+      "process": 2,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 10000 rounds 2, CPU hp 0 rounds 0, 3395 frames, 542 decisions",
+      "replay": "sampled-p2e0-win.rep",
+      "policy": "sampled"
+    },
+    {
+      "process": 3,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 10000 rounds 2, CPU hp 0 rounds 0, 3295 frames, 532 decisions",
+      "replay": "sampled-p3e0-win.rep",
+      "policy": "sampled"
+    },
+    {
+      "process": 0,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 9437 rounds 2, CPU hp 0 rounds 0, 3308 frames, 481 decisions",
+      "replay": "greedy-p0e0-win.rep",
+      "policy": "greedy"
+    },
+    {
+      "process": 1,
+      "episode": 0,
+      "outcome": "win",
+      "detail": "P1 hp 10000 rounds 2, CPU hp 0 rounds 0, 2817 frames, 396 decisions",
+      "replay": "greedy-p1e0-win.rep",
+      "policy": "greedy"
+    }
+  ]
+}

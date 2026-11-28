@@ -1,0 +1,9 @@
+{
+  "method": "python -m th075rl.retail <replay>: unmodified th075.exe v1.11 under Wine 8.0 (wine32) on Xvfb, menus driven with xdotool, final state read from /proc/<pid>/mem",
+  "date": "2026-11-28",
+  "results": [
+    {"replay": "greedy-p1e0-win.rep", "host": {"outcome": "win", "p1_hp": 10000, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0}, "retail": {"outcome": "win", "p1_hp": 10000, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0}, "match": true},
+    {"replay": "sampled-p0e0-win.rep", "host": {"outcome": "win", "p1_hp": 8551, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0}, "retail": {"outcome": "win", "p1_hp": 8551, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0}, "match": true},
+    {"replay": "sampled-p1e0-win.rep", "host": {"outcome": "win", "p1_hp": 8477, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0}, "retail": {"outcome": "win", "p1_hp": 8477, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0}, "match": true}
+  ]
+}

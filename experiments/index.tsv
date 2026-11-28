@@ -1,0 +1,2 @@
+id	name	date	status	git_commit	config_digest	purpose	character	opponents	difficulty	decisions	wall_hours	train_win_rate_last	eval_win_rate	eval_mode	notes
+E001	normal-youmu-ppo	2026-11-28	completed	2d50b4746a	5ea3f6ea63dd	First end-to-end PPO pipeline run: Sakuya vs Youmu (Normal), 15 workers, MLP 2x256, reward = HP diff + rounds + match	2	5	1	19998720	0.66	1.0	1.0	sampled	60/60 sampled and greedy (baseline 0/60); 3 replays retail-verified under Wine

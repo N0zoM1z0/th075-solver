@@ -47,8 +47,12 @@ fed the same inputs produce identical fighter states and CRT random state,
 also across separate processes started with the same boot time. The
 environment uses this only as an episode reset (see `host/env.c`).
 
-## Not yet verified
+## Retail equivalence
 
-That trajectories produced here replay identically on the retail game under
-Windows or Wine. The planned check exports a replay from the host and plays
-it back on the retail executable.
+`python -m th075rl.retail <replay>` plays a host-recorded replay on the
+unmodified executable under Wine (private prefix, Xvfb, xdotool) and reads the
+final state from the game process. On November 28, 2026 three E001 replays
+ended with exactly the same health and rounds on retail as in the host
+(10000, 8551 and 8477 P1 HP; `experiments/E001-normal-youmu-ppo/retail-check.json`).
+This is evidence, not proof, of frame-exact equivalence; Windows playback has
+not been checked yet.

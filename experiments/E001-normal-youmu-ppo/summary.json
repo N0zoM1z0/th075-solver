@@ -1,0 +1,161 @@
+{
+  "id": "E001",
+  "name": "normal-youmu-ppo",
+  "date": "2026-11-28",
+  "status": "completed",
+  "git_commit": "2d50b4746a",
+  "config_digest": "5ea3f6ea63dd",
+  "purpose": "First end-to-end PPO pipeline run: Sakuya vs Youmu (Normal), 15 workers, MLP 2x256, reward = HP diff + rounds + match",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 1,
+  "decisions": 19998720,
+  "updates": 2604,
+  "wall_hours": 0.66,
+  "train_win_rate_last": 1.0,
+  "eval_win_rate": 1.0,
+  "eval_mode": "sampled",
+  "eval": {
+    "baseline": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 15,
+        "timeout": 45
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_won_mean": 0.067,
+      "rounds_lost_mean": 1.183,
+      "dmg_dealt_mean": 14020.5,
+      "dmg_taken_mean": 20066.4,
+      "frames_mean": 10561.4,
+      "by_opponent": {
+        "5": {
+          "episodes": 60,
+          "outcomes": {
+            "loss": 15,
+            "timeout": 45
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.0602
+          ],
+          "rounds_won_mean": 0.067,
+          "rounds_lost_mean": 1.183,
+          "dmg_dealt_mean": 14020.5,
+          "dmg_taken_mean": 20066.4,
+          "frames_mean": 10561.4
+        }
+      }
+    },
+    "sampled": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_won_mean": 2.0,
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 22083.5,
+      "dmg_taken_mean": 3012.8,
+      "frames_mean": 3837.8,
+      "by_opponent": {
+        "5": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 60
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.9398,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 22083.5,
+          "dmg_taken_mean": 3012.8,
+          "frames_mean": 3837.8
+        }
+      }
+    },
+    "greedy": {
+      "greedy": true,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_won_mean": 2.0,
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 21107.8,
+      "dmg_taken_mean": 1828.8,
+      "frames_mean": 3364.6,
+      "by_opponent": {
+        "5": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 60
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.9398,
+            1.0
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 0.0,
+          "dmg_dealt_mean": 21107.8,
+          "dmg_taken_mean": 1828.8,
+          "frames_mean": 3364.6
+        }
+      }
+    }
+  },
+  "final_metrics": {
+    "update": 2604,
+    "decisions": 19998720,
+    "episodes": 13,
+    "lr": 3.01e-05,
+    "win_rate_100": 1.0,
+    "loss_rate_100": 0.0,
+    "timeout_rate_100": 0.0,
+    "reward_100": 6.0997,
+    "dmg_dealt_100": 21624.0,
+    "dmg_taken_100": 2610.1,
+    "rounds_won_100": 2.0,
+    "policy_loss": -0.00158,
+    "value_loss": 0.00942,
+    "entropy": 1.77108,
+    "approx_kl": 0.00053,
+    "clip_frac": 0.00294,
+    "epochs_run": 4,
+    "explained_variance": 0.8899,
+    "logp_drift": 6.9141387939453125e-06,
+    "collect_s": 0.33,
+    "update_s": 0.19,
+    "decisions_per_s": 22982.8,
+    "mem_available_gb": 220.7,
+    "trainer_rss_gb": 0.72,
+    "workers_rss_mb": 435.1,
+    "wall_s": 2350.3
+  }
+}
