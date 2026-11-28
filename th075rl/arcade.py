@@ -10,6 +10,7 @@ game. Every run is kept as a game replay.
         --policy 4=runs/E003-.../checkpoints/final.pt --runs 20 --difficulty 1 --out arcade/
 """
 import argparse
+import sys
 import collections
 import json
 import re
@@ -42,7 +43,8 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path) -> dict:
 
 
 def run_arcade(bundle: Path, *, runs: int, difficulty: int, processes: int, out_dir: Path, seed: int = 4_000_037,
-               max_match_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None):
+               max_match_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None,
+               keep_replays: int = 3):
     binary = Path(binary or ROOT / "build/host/th075env").resolve()
     game_dir = game_dir or ROOT / "_reference/game/th075"
     score_dat = score_dat or game_dir / "全开档/score.dat"
@@ -73,7 +75,7 @@ def run_arcade(bundle: Path, *, runs: int, difficulty: int, processes: int, out_
                 entry = {"process": i, "run": int(m.group(1)), "status": m.group(2), "matches_played": int(m.group(3)),
                          "stages": int(m.group(4)), "matches": matches, "replay": None}
                 path = m.group(6)
-                if path != "(no replay)" and Path(path).exists():
+                if path != "(no replay)" and Path(path).exists() and len([r for r in results if r["replay"]]) < keep_replays:
                     name = f"arcade-p{i}r{entry['run']}-{entry['status']}.rep"
                     shutil.copyfile(path, out_dir / name)
                     entry["replay"] = name
@@ -107,6 +109,7 @@ def main():
     ap.add_argument("--processes", type=int, default=4)
     ap.add_argument("--difficulty", type=int, required=True)
     ap.add_argument("--max-match-frames", type=int, default=36000)
+    ap.add_argument("--keep-replays", type=int, default=3, help="replays to copy into --out")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     per = {int(k): Path(v) for k, v in (p.split("=", 1) for p in args.policy)}
@@ -115,9 +118,11 @@ def main():
     with tempfile.TemporaryDirectory(prefix="th075bundle-") as tmp:
         manifest = build_bundle(args.default, per, Path(tmp))
         res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
-                         out_dir=args.out / "replays", max_match_frames=args.max_match_frames)
+                         out_dir=args.out / "replays", max_match_frames=args.max_match_frames,
+                         keep_replays=args.keep_replays)
     res["policies"] = manifest
     res["difficulty"] = args.difficulty
+    res["command"] = sys.argv
     (args.out / "arcade.json").write_text(json.dumps(res, indent=2) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k != "run_list"}, indent=2))
 

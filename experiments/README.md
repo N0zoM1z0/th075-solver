@@ -33,3 +33,17 @@ Conventions:
 - Throwaway runs (`python -m th075rl.train <config> --scratch`) are not
   numbered and never published.
 - Evaluations use episode seeds offset by 1,000,003 from training.
+
+## Comparisons and Arcade evaluations
+
+Two further kinds of records evaluate existing checkpoints without training:
+
+- `experiments/comparisons/C###-<name>/` — written by
+  `python -m th075rl.compare comparisons/<spec>.toml`: several checkpoints,
+  each against one opponent on the same evaluation seeds (`spec.toml`,
+  `results.json`, `results.md`).
+- `experiments/arcade/A###-<name>/` — written by `python -m th075rl.arcade`:
+  full Arcade runs through the game's random opponent order with one policy
+  per opponent (`arcade.json` with every run and match, a few replays).
+
+Jobs are chained with `scripts/run_queue.sh`, one training job at a time.

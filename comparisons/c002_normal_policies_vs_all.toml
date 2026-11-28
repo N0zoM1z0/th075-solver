@@ -1,0 +1,127 @@
+# How far do the two Normal policies reach against every Arcade opponent?
+# E001 trained only against Youmu; E002 trained against all ten.
+name = "C002-normal-policies-vs-all-opponents"
+purpose = "E001 (Youmu only) and E002 (all ten) final policies against each Arcade opponent at Normal, 60 episodes each"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["greedy", "sampled"]
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 0
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 1
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 2
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 3
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 4
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 5
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 6
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 7
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 8
+
+[[entry]]
+label = "E001 final (trained vs Youmu)"
+run = "normal-youmu-ppo"
+checkpoint = "final"
+opponent = 9
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 0
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 1
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 2
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 3
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 4
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 5
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 6
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 7
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 8
+
+[[entry]]
+label = "E002 final (trained vs all)"
+run = "normal-all-ppo"
+checkpoint = "final"
+opponent = 9
