@@ -11,6 +11,7 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S004 | as S003, stock logged | 30 | 0 | 5.2 | stage 3: 1, stage 6: 19, stage 7: 10 |
 | S005 | E015 for 1-2, E024 for 3-4, E023 for 5, E016 greedy for 6, E021 for 7 with E020 for its last card | 30 | **1** | 5.9 | stage 6: 3, stage 7: 26 |
 | S006 | as S005 with E025 (greedy) for 6; new runner | 60 | **7** | 6.1 | stage 6: 1, stage 7: 52 |
+| S007 | as S006 with E026 for 7 (E020 for its last card) | 60 | **11** | 6.2 | stage 6: 1, stage 7: 48 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -47,6 +48,7 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D003 | E021 | 60 | 11 | 3, 7, 10, 9, 3, 17 (3 softlocks) |
 | D004 | E021, E020 for the last card | 60 | 14 | 3, 7, 10, 9, 3, 14 (3 softlocks) |
 | D005 | E021, episode_progress fed as in training | 30 | 6 | 1, 1, 4, 5, 5, 8 |
+| D006 | E026, damage trace (`--trace-damage`, `worker-*.log.gz`) | 8 | 1 | 1, 0, 0, 3, 0, 3 |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -59,6 +61,17 @@ own training cap). E021 wins Suika's stage from its start about a fifth of
 the time with six P1 rounds; double-knockout softlocks ended 5% of runs.
 A 1CC run reaches stage 7 with two rounds plus whatever stock is left (0.4
 on average in S004).
+
+D006 traces every hit in eight E026 runs from the stage-7 start
+(`--trace-damage`; `trace-summary.txt` sums them by boss rounds left).
+Per run that reached each card, P1 lost (thousands of HP, rounds left 8..1)
+2.5, 5.5, **22.9**, 4.5, 7.0, 11.0, 3.7 and 17.0, against 60 for six P1
+rounds. Round 6 is the card where Suika rises off screen (action 740) and
+drops onto P1's x position (action 741, landing 23 frames after she
+reappears 604 pixels up): 164,000 of its 184,000 damage came from her
+landing; seven of nine drops in one run hit, P1 being in an attack each
+time. Round 3 (rocks, objects 923-927) and the last card (objects 907,
+918, 919) come next.
 
 S005 is the first complete Lunatic Story clear without a continue (run 11
 of 30, one process, seed 5,000,011): stock 2, 2, 2, 3, 3, 3, 2 at the
@@ -84,3 +97,13 @@ earlier shared heap a run depended on how the host was built.
 All five replays that reproduce natively also reproduce on the retail game
 under Wine: every stage won with P1's health and rounds at each stage's end
 identical to the host (`retail-verification.json`).
+
+S007 changes only the stage-7 member (E026, trained with the stock a
+complete run brings): 11 of 60 runs cleared (18.3%). Stages 1-6 play
+exactly as in S006 (same members and seeds), so the stock at stage 7 is
+the same (1.49 on average); stage 7 spent 1.73 stock per clear (S006:
+1.86). Stage 7 cleared 0 of 8 runs that arrived with no stock, 1 of 17 with
+one, 8 of 30 with two and 2 of 3 with three. The 48 failures there by boss
+rounds left (6..1): 8, 2, 7, 13, 3, 15. Native playback reproduces 7 of
+the 11 replays; the other four desynchronize at stage 4 (Youmu's AI, as in
+S006).

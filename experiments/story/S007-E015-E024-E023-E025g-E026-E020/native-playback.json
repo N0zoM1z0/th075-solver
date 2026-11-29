@@ -1,0 +1,816 @@
+{
+  "binary": "/home/yann/yann/touhou/th075-solver/build/host/th075env",
+  "replays": 11,
+  "identical": 7,
+  "runs": [
+    {
+      "replay": "story-p0-r1.rep",
+      "stages_played": 7,
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            6859,
+            1714
+          ],
+          "playback": [
+            6859,
+            1714
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            3125,
+            2611
+          ],
+          "playback": [
+            3125,
+            2611
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            5659,
+            4569
+          ],
+          "playback": [
+            5659,
+            4569
+          ],
+          "match": true
+        },
+        {
+          "stage": 4,
+          "run": [
+            3883,
+            4205
+          ],
+          "playback": [
+            3883,
+            4205
+          ],
+          "match": true
+        },
+        {
+          "stage": 5,
+          "run": [
+            6160,
+            5706
+          ],
+          "playback": [
+            6160,
+            5706
+          ],
+          "match": true
+        },
+        {
+          "stage": 6,
+          "run": [
+            3721,
+            5972
+          ],
+          "playback": [
+            3721,
+            5972
+          ],
+          "match": true
+        },
+        {
+          "stage": 7,
+          "run": [
+            5928,
+            23656
+          ],
+          "playback": [
+            5928,
+            23656
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p3-r1.rep",
+      "stages_played": 7,
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            7545,
+            2081
+          ],
+          "playback": [
+            7545,
+            2081
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            9250,
+            1546
+          ],
+          "playback": [
+            9250,
+            1546
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            7074,
+            6680
+          ],
+          "playback": [
+            7074,
+            6680
+          ],
+          "match": true
+        },
+        {
+          "stage": 4,
+          "run": [
+            3706,
+            5572
+          ],
+          "playback": [
+            3706,
+            5572
+          ],
+          "match": true
+        },
+        {
+          "stage": 5,
+          "run": [
+            3244,
+            6669
+          ],
+          "playback": [
+            3244,
+            6669
+          ],
+          "match": true
+        },
+        {
+          "stage": 6,
+          "run": [
+            1112,
+            9458
+          ],
+          "playback": [
+            1112,
+            9458
+          ],
+          "match": true
+        },
+        {
+          "stage": 7,
+          "run": [
+            1386,
+            15959
+          ],
+          "playback": [
+            1386,
+            15959
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p4-r2.rep",
+      "stages_played": 3,
+      "identical": false,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            7710,
+            2111
+          ],
+          "playback": [
+            7710,
+            2111
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            1777,
+            3835
+          ],
+          "playback": [
+            1777,
+            3835
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            7120,
+            5383
+          ],
+          "playback": [
+            7120,
+            5383
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p5-r1.rep",
+      "stages_played": 7,
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            6991,
+            2076
+          ],
+          "playback": [
+            6991,
+            2076
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            10000,
+            3369
+          ],
+          "playback": [
+            10000,
+            3369
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            4405,
+            6117
+          ],
+          "playback": [
+            4405,
+            6117
+          ],
+          "match": true
+        },
+        {
+          "stage": 4,
+          "run": [
+            7937,
+            4625
+          ],
+          "playback": [
+            7937,
+            4625
+          ],
+          "match": true
+        },
+        {
+          "stage": 5,
+          "run": [
+            3281,
+            5150
+          ],
+          "playback": [
+            3281,
+            5150
+          ],
+          "match": true
+        },
+        {
+          "stage": 6,
+          "run": [
+            1414,
+            8921
+          ],
+          "playback": [
+            1414,
+            8921
+          ],
+          "match": true
+        },
+        {
+          "stage": 7,
+          "run": [
+            3617,
+            14665
+          ],
+          "playback": [
+            3617,
+            14665
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p5-r2.rep",
+      "stages_played": 3,
+      "identical": false,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            5198,
+            2558
+          ],
+          "playback": [
+            5198,
+            2558
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            2051,
+            2483
+          ],
+          "playback": [
+            2051,
+            2483
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            1963,
+            4324
+          ],
+          "playback": [
+            1963,
+            4324
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p7-r3.rep",
+      "stages_played": 3,
+      "identical": false,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            8664,
+            2283
+          ],
+          "playback": [
+            8664,
+            2283
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            1614,
+            2775
+          ],
+          "playback": [
+            1614,
+            2775
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            1007,
+            4734
+          ],
+          "playback": [
+            1007,
+            4734
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p10-r2.rep",
+      "stages_played": 7,
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            6672,
+            2797
+          ],
+          "playback": [
+            6672,
+            2797
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            8086,
+            4053
+          ],
+          "playback": [
+            8086,
+            4053
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            3393,
+            6123
+          ],
+          "playback": [
+            3393,
+            6123
+          ],
+          "match": true
+        },
+        {
+          "stage": 4,
+          "run": [
+            330,
+            4426
+          ],
+          "playback": [
+            330,
+            4426
+          ],
+          "match": true
+        },
+        {
+          "stage": 5,
+          "run": [
+            7770,
+            4349
+          ],
+          "playback": [
+            7770,
+            4349
+          ],
+          "match": true
+        },
+        {
+          "stage": 6,
+          "run": [
+            1236,
+            7134
+          ],
+          "playback": [
+            1236,
+            7134
+          ],
+          "match": true
+        },
+        {
+          "stage": 7,
+          "run": [
+            9920,
+            19147
+          ],
+          "playback": [
+            9920,
+            19147
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p11-r1.rep",
+      "stages_played": 7,
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            7661,
+            2479
+          ],
+          "playback": [
+            7661,
+            2479
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            9700,
+            3696
+          ],
+          "playback": [
+            9700,
+            3696
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            4681,
+            5421
+          ],
+          "playback": [
+            4681,
+            5421
+          ],
+          "match": true
+        },
+        {
+          "stage": 4,
+          "run": [
+            1695,
+            5418
+          ],
+          "playback": [
+            1695,
+            5418
+          ],
+          "match": true
+        },
+        {
+          "stage": 5,
+          "run": [
+            55,
+            6957
+          ],
+          "playback": [
+            55,
+            6957
+          ],
+          "match": true
+        },
+        {
+          "stage": 6,
+          "run": [
+            4231,
+            9008
+          ],
+          "playback": [
+            4231,
+            9008
+          ],
+          "match": true
+        },
+        {
+          "stage": 7,
+          "run": [
+            3813,
+            15705
+          ],
+          "playback": [
+            3813,
+            15705
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p12-r2.rep",
+      "stages_played": 3,
+      "identical": false,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            9802,
+            1347
+          ],
+          "playback": [
+            9802,
+            1347
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            1362,
+            4528
+          ],
+          "playback": [
+            1362,
+            4528
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            0,
+            4932
+          ],
+          "playback": [
+            0,
+            4932
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p14-r2.rep",
+      "stages_played": 7,
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            5870,
+            2746
+          ],
+          "playback": [
+            5870,
+            2746
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            4920,
+            2363
+          ],
+          "playback": [
+            4920,
+            2363
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            2517,
+            5380
+          ],
+          "playback": [
+            2517,
+            5380
+          ],
+          "match": true
+        },
+        {
+          "stage": 4,
+          "run": [
+            944,
+            6384
+          ],
+          "playback": [
+            944,
+            6384
+          ],
+          "match": true
+        },
+        {
+          "stage": 5,
+          "run": [
+            2607,
+            4223
+          ],
+          "playback": [
+            2607,
+            4223
+          ],
+          "match": true
+        },
+        {
+          "stage": 6,
+          "run": [
+            5040,
+            8431
+          ],
+          "playback": [
+            5040,
+            8431
+          ],
+          "match": true
+        },
+        {
+          "stage": 7,
+          "run": [
+            8884,
+            15579
+          ],
+          "playback": [
+            8884,
+            15579
+          ],
+          "match": true
+        }
+      ]
+    },
+    {
+      "replay": "story-p14-r3.rep",
+      "stages_played": 7,
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "run": [
+            1606,
+            4100
+          ],
+          "playback": [
+            1606,
+            4100
+          ],
+          "match": true
+        },
+        {
+          "stage": 2,
+          "run": [
+            9050,
+            3223
+          ],
+          "playback": [
+            9050,
+            3223
+          ],
+          "match": true
+        },
+        {
+          "stage": 3,
+          "run": [
+            2875,
+            4338
+          ],
+          "playback": [
+            2875,
+            4338
+          ],
+          "match": true
+        },
+        {
+          "stage": 4,
+          "run": [
+            7972,
+            4477
+          ],
+          "playback": [
+            7972,
+            4477
+          ],
+          "match": true
+        },
+        {
+          "stage": 5,
+          "run": [
+            3171,
+            4737
+          ],
+          "playback": [
+            3171,
+            4737
+          ],
+          "match": true
+        },
+        {
+          "stage": 6,
+          "run": [
+            6860,
+            8292
+          ],
+          "playback": [
+            6860,
+            8292
+          ],
+          "match": true
+        },
+        {
+          "stage": 7,
+          "run": [
+            7619,
+            13074
+          ],
+          "playback": [
+            7619,
+            13074
+          ],
+          "match": true
+        }
+      ]
+    }
+  ]
+}
