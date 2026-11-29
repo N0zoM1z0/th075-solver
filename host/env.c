@@ -1169,10 +1169,13 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         g_last_action = a;
     }
     // Diagnostic (TH075_TEST_DODGE=ACTION, e.g. 66 or hj9): when Suika's drop
-    // (action 741) starts, play that action toward the screen centre once.
+    // (action 741) starts, or once she is below TH075_TEST_DODGE_Y pixels
+    // (default 500), play that action toward the screen centre once.
     static const char *dodge = (const char *)1;
     static int dodge_fwd = -1, dodge_back = -1, dodging;
+    static float dodge_y = 500.0f;
     if (dodge == (const char *)1) {
+        if (getenv("TH075_TEST_DODGE_Y")) dodge_y = atof(getenv("TH075_TEST_DODGE_Y"));
         dodge = getenv("TH075_TEST_DODGE");
         if (dodge) {
             char back[16];
@@ -1182,11 +1185,13 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
                 if (!strcmp(g_actions[i].name, dodge)) dodge_fwd = i;
                 if (!strcmp(g_actions[i].name, back)) dodge_back = i;
             }
-            if (dodge_fwd < 0 || dodge_back < 0) FAIL("TH075_TEST_DODGE: no action %s / %s", dodge, back);
+            if (dodge_back < 0) dodge_back = dodge_fwd;  // no mirrored action (e.g. 623A): play it as is
+            if (dodge_fwd < 0) FAIL("TH075_TEST_DODGE: no action %s", dodge);
         }
     }
     if (dodge) {
-        int drop = RD16(f1 + A_ACTION) == 741 && RD16(f1 + A_ANIM_STAGE) == 0 && RDF(f1 + A_Y) > 500;
+        int drop = RD16(f1 + A_ACTION) == 741 && RD16(f1 + A_ANIM_STAGE) == 0 && RDF(f1 + A_Y) < dodge_y &&
+                   RDF(f1 + A_Y) > dodge_y - 100.0f;
         if (drop && !dodging) {
             int a = (640.0f - RDF(f0 + A_X)) * facing > 0 ? dodge_fwd : dodge_back;
             ep.cur = &g_actions[a];

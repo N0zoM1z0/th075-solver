@@ -1,0 +1,218 @@
+diff --git a/experiments/index.tsv b/experiments/index.tsv
+index afdf46f..a4c0b1c 100644
+--- a/experiments/index.tsv
++++ b/experiments/index.tsv
+@@ -25,3 +25,4 @@ E023	story-stage5-stock0	2026-11-29	completed	570c1ebe1a	f8ea7814ff9a	Story stag
+ E024	story-stages34-stock0	2026-11-29	completed	1f26de8e48	20e2458e7429	Story stages 3-4 from the start with stock 0 (two thirds) or 1, round_lost 3, warm start from E015	2	5	3	14999040	0.45	0.91	1.0	sampled	completed 15M: stock 0 wins stage 3 53% -> 92%, stage 4 56% -> 75%
+ E025	story-stage6-stock	2026-11-29	completed	915b9f469f	b320435eea8d	Story stage 6 from the start with stock 0/1/1/2 per worker, damage dealt 4x, warm start from E016	2	5	3	14999040	0.58	0.66	1.0	sampled	completed 15M: stage 6 stock curriculum: greedy 100% with 2.07 rounds lost (E016 3.35)
+ E026	story-stage7-stock	2026-11-29	completed	62a046b1ff	3db99bd1779c	Story stage 7 from the start with stock 0-2 (nine workers) and from its later cards, dealt 10x taken 0.5x, warm start from E021	2	5	3	29998080	1.08	0.49	0.2833	sampled	completed 30M: stage 7 from the start with 2 stock 6% -> 19%, 1 stock 1% -> 3% (training)
++E027	story-stage7-cards-stock0	2026-11-29	stopped: signal 15	6c96766ce7	10b9c3602fef	Story stage 7 from each of Suika's cards (rounds left 7-1) with stock 0 or 1 after refill, dealt 10x taken 0.5x, warm start from E026	2	5	3	14131200	0.5	0.22			stopped at 14M: no start improved (round 6 with stock 0: 0.7 boss rounds cleared); the reward does not ask for dodging Suika's drop (D006)
+diff --git a/host/env.c b/host/env.c
+index 7122821..0f6ba53 100644
+--- a/host/env.c
++++ b/host/env.c
+@@ -72,6 +72,8 @@ static struct {
+     int story_save_replay;    // --story-save-replay: after a clear, go through the ending and save the replay
+     int run_offset;           // --run-offset K: Story/Arcade runs are numbered from K (to replay one run)
+     const char *trace_state;  // --trace-state FILE: one line per Fighting frame of every battle (diagnostics)
++    // (fields below are zero-initialized; keep the positional initializer above in step with the ones before)
++    int story_end_round;      // --story-end-round R: an episode is won once the boss has R rounds left (training only)
+ } opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0};
+ 
+ static void logf_(const char *fmt, ...) {
+@@ -481,9 +483,10 @@ static void trace_damage(uint32_t f0, uint32_t f1) {
+             if (refs[i].dist < 100.0f * 100.0f) near++;
+             if (best < 0 || refs[i].dist < refs[best].dist) best = i;
+         }
+-        logf_("damage %d: P1 action %d -> %d at (%.0f,%.0f), boss action %d dist %.0f, nearest object %d at %.0f, %d within 100",
++        logf_("damage %d: P1 action %d -> %d at (%.0f,%.0f), boss action %d dist %.0f, nearest object %d at %.0f, %d within 100, boss rounds %d",
+               last_hp - hp, last_act, RD16(f0 + A_ACTION), sx, sy, RD16(f1 + A_ACTION), fabsf(RDF(f1 + A_X) - sx),
+-              best >= 0 ? RD16(refs[best].obj + A_ACTION) : -1, best >= 0 ? sqrtf(refs[best].dist) : -1.0f, near);
++              best >= 0 ? RD16(refs[best].obj + A_ACTION) : -1, best >= 0 ? sqrtf(refs[best].dist) : -1.0f, near,
++              RD8(f1 + F_ROUNDS));
+     }
+     last_hp = hp; last_rounds = rounds; last_act = RD16(f0 + A_ACTION);
+     // Damage P1 deals, with where the boss was.
+@@ -492,17 +495,17 @@ static void trace_damage(uint32_t f0, uint32_t f1) {
+     int16_t bhp = RD16(f1 + F_HEALTH);
+     int brounds = RD8(f1 + F_ROUNDS);
+     if (last_bhp >= 0 && brounds == last_brounds && bhp < last_bhp)
+-        logf_("dealt %d: P1 action %d at (%.0f,%.0f), boss action %d at (%.0f,%.0f), boss hp %d",
++        logf_("dealt %d: P1 action %d at (%.0f,%.0f), boss action %d at (%.0f,%.0f), boss hp %d rounds %d",
+               last_bhp - bhp, RD16(f0 + A_ACTION), RDF(f0 + A_X), RDF(f0 + A_Y), RD16(f1 + A_ACTION),
+-              RDF(f1 + A_X), RDF(f1 + A_Y), bhp);
++              RDF(f1 + A_X), RDF(f1 + A_Y), bhp, brounds);
+     last_bhp = bhp; last_brounds = brounds;
+     // Every 30 frames: the boss's state and whether it can be hit at all.
+     if (g_frame % 30 == 0) {
+         uint32_t fi = RDU32(f1 + A_FRAME_INFO);
+-        logf_("state: boss action %d stage %d at (%.0f,%.0f) hurt boxes %d hp %d invuln %d | P1 action %d at (%.0f,%.0f) hp %d",
++        logf_("state: boss action %d stage %d at (%.0f,%.0f) hurt boxes %d hp %d rounds %d invuln %d | P1 action %d at (%.0f,%.0f) hp %d rounds %d",
+               RD16(f1 + A_ACTION), RD16(f1 + A_ANIM_STAGE), RDF(f1 + A_X), RDF(f1 + A_Y),
+-              fi ? vec_count(fi + FI_HURT_BOXES, 16) : -1, bhp, RD16(f1 + A_HIT_INVULN), RD16(f0 + A_ACTION),
+-              RDF(f0 + A_X), RDF(f0 + A_Y), hp);
++              fi ? vec_count(fi + FI_HURT_BOXES, 16) : -1, bhp, brounds, RD16(f1 + A_HIT_INVULN), RD16(f0 + A_ACTION),
++              RDF(f0 + A_X), RDF(f0 + A_Y), hp, rounds);
+     }
+ }
+ 
+@@ -1080,6 +1083,7 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
+     }
+     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+     if (g_story_policy_path[0]) g_ep_frames++;  // every frame once the stage's member plays
++    if (opt.trace_damage && phase == PHASE_FIGHTING) trace_damage(f0, f1);
+     if (stage >= 1 && stage <= 7 && phase == PHASE_FIGHTING) story_load_policy(stage, RD8(G_PLAYER_ID + 1), r1);
+     if (!sr.stage_over && (r0 <= 0 || r1 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT)) {
+         sr.stage_over = 1;
+@@ -1383,8 +1387,11 @@ static void frame_hook(void) {
+     account(f0, f1);
+     if (opt.trace_damage) trace_damage(f0, f1);
+     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+-    if (r0 <= 0 || r1 <= 0 || phase == PHASE_VS_MATCH_KO) {
+-        int outcome = (r0 <= 0 && r1 <= 0) ? OUTCOME_DRAW : r1 <= 0 ? OUTCOME_WIN : r0 <= 0 ? OUTCOME_LOSS : OUTCOME_DRAW;
++    // A per-round bundle member trains on its boss rounds only: the episode is
++    // won once the boss is down to --story-end-round rounds.
++    int end_round = opt.story_stage && opt.story_end_round && r1 <= opt.story_end_round && r0 > 0;
++    if (r0 <= 0 || r1 <= 0 || end_round || phase == PHASE_VS_MATCH_KO) {
++        int outcome = (r0 <= 0 && r1 <= 0) ? OUTCOME_DRAW : (r1 <= 0 || end_round) ? OUTCOME_WIN : r0 <= 0 ? OUTCOME_LOSS : OUTCOME_DRAW;
+         if (opt.mode == MODE_DEMO) {
+             snprintf(g_demo_result, sizeof g_demo_result, "%s, P1 hp %d rounds %d, CPU hp %d rounds %d, %u frames, %u decisions",
+                      outcome == OUTCOME_WIN ? "win" : outcome == OUTCOME_LOSS ? "loss" : "draw", RD16(f0 + F_HEALTH), r0,
+@@ -1492,6 +1499,7 @@ int main(int argc, char **argv) {
+         else if (!strcmp(a, "--story-unlock")) opt.story_unlock = 1;
+         else if (ARG("--story-run")) { opt.mode = MODE_STORY_RUN; opt.story_run = atoi(v); }
+         else if (ARG("--story-round")) opt.story_round = atoi(v);
++        else if (ARG("--story-end-round")) opt.story_end_round = atoi(v);
+         else if (ARG("--warmup-weights")) opt.warmup = v;
+         else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
+         else if (!strcmp(a, "--trace-damage")) opt.trace_damage = 1;
+@@ -1522,6 +1530,7 @@ int main(int argc, char **argv) {
+     // a 1CC (the menu sets the stock to two and allows no continues).
+     if (opt.mode == MODE_STORY_RUN && !opt.story_stage) opt.story_stage = 1;
+     if (opt.story_round && (!opt.story_stage || !opt.warmup)) { fprintf(stderr, "--story-round needs --story-stage and --warmup-weights\n"); return 2; }
++    if (opt.story_end_round && (opt.mode != MODE_ENV || !opt.story_stage)) { fprintf(stderr, "--story-end-round is for Story training episodes\n"); return 2; }
+     runtime_set_frame_hook(frame_hook);
+     if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
+     return runtime_run(opt.game_dir);
+diff --git a/th075rl/arcade.py b/th075rl/arcade.py
+index 9719d94..1850faf 100644
+--- a/th075rl/arcade.py
++++ b/th075rl/arcade.py
+@@ -70,9 +70,11 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict
+ 
+ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed: int = 5_000_011,
+               max_stage_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None,
+-              start_stage: int = 1, save_replays_to: Path = None):
++              start_stage: int = 1, save_replays_to: Path = None, worker_args=(), log_dir: Path = None):
+     """Complete Story runs from stage 1 (1CC: the first continue prompt ends a run). With start_stage > 1
+-    runs start there from the start-stage menu (stock two, no continues): a diagnostic, not a 1CC."""
++    runs start there from the start-stage menu (stock two, no continues): a diagnostic, not a 1CC.
++    ``worker_args`` are appended to every worker's command line (e.g. --trace-damage); with ``log_dir``
++    each process's log is kept there as worker-<i>.log."""
+     binary = Path(binary or ROOT / "build/host/th075env").resolve()
+     game_dir = game_dir or ROOT / "_reference/game/th075"
+     score_dat = score_dat or game_dir / "全开档/score.dat"
+@@ -91,10 +93,14 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
+                 args += ["--story-stage", str(start_stage), "--story-unlock"]
+             if save_replays_to:
+                 args.append("--story-save-replay")
++            args += list(worker_args)
+             procs.append((i, subprocess.Popen(args, cwd=stage, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                                               text=True)))
+         for i, p in procs:
+             _, err = p.communicate()
++            if log_dir:
++                log_dir.mkdir(parents=True, exist_ok=True)
++                (log_dir / f"worker-{i}.log").write_text(err)
+             for line in err.splitlines():
+                 m = STORY_LINE.match(line.strip())
+                 if not m:
+@@ -219,6 +225,8 @@ def main():
+                     help="Story: save the replay of every cleared run into --out/replays")
+     ap.add_argument("--start-stage", type=int, default=1,
+                     help="Story runs start at this stage from the start-stage menu (diagnostic, not a 1CC)")
++    ap.add_argument("--trace-damage", action="store_true",
++                    help="Story: workers log every hit taken and dealt; logs go to --out/worker-<i>.log")
+     ap.add_argument("--runs", type=int, default=20)
+     ap.add_argument("--processes", type=int, default=4)
+     ap.add_argument("--difficulty", type=int, required=True)
+@@ -250,7 +258,9 @@ def main():
+         if args.story:
+             res = run_story(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
+                             max_stage_frames=args.max_match_frames, binary=binary, start_stage=args.start_stage,
+-                            save_replays_to=args.out / "replays" if args.save_replays else None)
++                            save_replays_to=args.out / "replays" if args.save_replays else None,
++                            worker_args=["--trace-damage"] if args.trace_damage else [],
++                            log_dir=args.out if args.trace_damage else None)
+             res["start_stage"] = args.start_stage
+         else:
+             res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
+diff --git a/th075rl/config.py b/th075rl/config.py
+index b6155ab..b801384 100644
+--- a/th075rl/config.py
++++ b/th075rl/config.py
+@@ -38,6 +38,10 @@ DEFAULTS = {
+         # Training only: Story stock at the start of every episode, cycled over
+         # the workers like story_starts ([] keeps the stock as reached).
+         "story_stock": [],
++        # Training only: an episode is won once the boss is down to this many
++        # rounds left (0: play the whole stage), for a per-round bundle member
++        # (sNrR) that should learn its own cards only.
++        "story_end_round": 0,
+     },
+     # round_lost = None weighs P1's lost rounds like the opponent's (`round`);
+     # damage_dealt = None weighs damage dealt like damage taken (`damage`). Story
+diff --git a/th075rl/rollout.py b/th075rl/rollout.py
+index ead615d..a686ae8 100644
+--- a/th075rl/rollout.py
++++ b/th075rl/rollout.py
+@@ -25,7 +25,7 @@ class RolloutWorker:
+                  difficulty: int,
+                  decision_frames: int, max_episode_frames: int, seed: int, boot_ms: int, obs_names_path=None,
+                  story_stage: int = 0, story_round: int = 0, warmup_weights: Path = None, story_refill: bool = False,
+-                 story_boss_hp: int = 0, story_stock: int = None):
++                 story_boss_hp: int = 0, story_stock: int = None, story_end_round: int = 0):
+         self.worker, self.opponent, self.capacity = worker, opponent, capacity
+         self.layout = layout
+         self.story_stage, self.story_round, self.story_boss_hp = story_stage, story_round, story_boss_hp
+@@ -47,6 +47,8 @@ class RolloutWorker:
+             self.args += ["--story-stage", str(story_stage), "--story-unlock"]
+             if story_stock is not None:
+                 self.args += ["--story-stock", str(story_stock)]
++            if story_end_round:
++                self.args += ["--story-end-round", str(story_end_round)]
+         if story_round:
+             self.args += ["--story-round", str(story_round), "--warmup-weights", str(Path(warmup_weights).resolve())]
+             if story_refill:
+@@ -145,7 +147,7 @@ class RolloutPool:
+                  decision_frames: int, max_episode_frames: int, seed: int, reward: RewardWeights,
+                  boot_ms_base: int = 100000, startup_timeout: float = 120.0, collect_timeout: float = 900.0,
+                  story_stages=(), story_starts=(), warmup_weights: Path = None, story_refill: bool = False,
+-                 story_stock=()):
++                 story_stock=(), story_end_round: int = 0):
+         self.n, self.steps, self.reward = n_envs, steps, reward
+         self.collect_timeout = collect_timeout
+         self.obs_names_path = work_dir / "obs_names.txt"
+@@ -161,7 +163,8 @@ class RolloutPool:
+                     seed=seed, boot_ms=boot_ms_base + 7919 * i + 1000 * seed,
+                     obs_names_path=self.obs_names_path if i == 0 else None,
+                     **self._story_args(i, story_stages, story_starts, warmup_weights, story_refill),
+-                    story_stock=story_stock[i % len(story_stock)] if story_stock else None))
++                    story_stock=story_stock[i % len(story_stock)] if story_stock else None,
++                    story_end_round=story_end_round))
+             # Mid-stage starts play part of a stage before the first episode.
+             if story_starts:
+                 startup_timeout = max(startup_timeout, 3600.0)
+diff --git a/th075rl/train.py b/th075rl/train.py
+index 69a811f..77a45c9 100644
+--- a/th075rl/train.py
++++ b/th075rl/train.py
+@@ -128,7 +128,7 @@ def main():
+         difficulty=env["difficulty"], decision_frames=env["decision_frames"],
+         max_episode_frames=env["max_episode_frames"], seed=env["seed"], reward=reward,
+         story_stages=env["story_stages"], story_starts=env["story_starts"], warmup_weights=warmup,
+-        story_refill=env["story_refill"], story_stock=env["story_stock"])
++        story_refill=env["story_refill"], story_stock=env["story_stock"], story_end_round=env["story_end_round"])
+     obs_names = (run.dir / "workers" / "obs_names.txt").read_text().split()
+     model = ActorCritic(pool.layout.obs_dim, P.OBS_INTS, pool.n_actions, **cfg["model"])
+     shape = model.shape

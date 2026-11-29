@@ -1,0 +1,44 @@
+# A bundle member for Suika's round 6 only (s7r6). On that 2,500-HP card she
+# rises off screen for ~270 frames, then drops onto P1's x position and lands
+# 23 frames later (D006): seven drops in nine hit P1 for ~2,700, about 300
+# dealt per cycle, and the stage-7 reward (dealt 10x, taken 0.5x) scored that
+# trade as a gain. Here a hit costs more than a cycle's damage earns, so
+# dodging and punishing the landing pays. Every episode starts at round 6
+# (refill: two P1 rounds; stock 0 or 1) and is won once the boss is down to
+# 5 rounds left, so the member learns this card alone. Warm start from E026.
+name = "story-stage7-round6"
+purpose = "Suika's round 6 only (s7r6 member): starts at 6 rounds left with stock 0/0/1, episode won at 5 left, dealt 10x taken 2x round_lost 2, warm start from E026"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 6]]
+story_stock = [0, 0, 1]
+story_refill = true
+story_end_round = 5
+max_episode_frames = 15000
+n_envs = 15
+seed = 231
+
+[reward]
+damage = 2.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E026-story-stage7-stock/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+
+[eval]
+# The final evaluation plays whole stages; this member is judged in a bundle (D runs).
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

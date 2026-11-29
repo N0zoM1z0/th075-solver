@@ -49,6 +49,9 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D004 | E021, E020 for the last card | 60 | 14 | 3, 7, 10, 9, 3, 14 (3 softlocks) |
 | D005 | E021, episode_progress fed as in training | 30 | 6 | 1, 1, 4, 5, 5, 8 |
 | D006 | E026, damage trace (`--trace-damage`, `worker-*.log.gz`) | 8 | 1 | 1, 0, 0, 3, 0, 3 |
+| D007 | E026, E020 for the last card | 60 | **23** | 3, 3, 2, 14, 6, 9 |
+| D008 | E026, E028 for round 6, E020 for the last card | 60 | 17 | 2, 0, 7, 16, 7, 11 |
+| D009 | S007's bundle from stage 1, damage trace by source | 3 | 1 | (complete runs) |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -72,6 +75,14 @@ reappears 604 pixels up): 164,000 of its 184,000 damage came from her
 landing; seven of nine drops in one run hit, P1 being in an attack each
 time. Round 3 (rocks, objects 923-927) and the last card (objects 907,
 918, 919) come next.
+
+D007 is S007's stage-7 members from the stage start (two stock): 23 of 60
+cleared, against 14 of 60 for E021 with E020 (D004). D008 adds E028 as the
+round-6 member and does worse (17 of 60): E028 did not learn the card.
+D009 traces three complete runs of S007's bundle with protocol-4 damage
+attribution (`trace-summary.txt`): P1's objects (knives, projectiles) dealt
+0%, 15%, 15%, 2%, 13%, 3% and 50% of the damage on stages 1-7; the rest is
+P1's body.
 
 S005 is the first complete Lunatic Story clear without a continue (run 11
 of 30, one process, seed 5,000,011): stock 2, 2, 2, 3, 3, 3, 2 at the
