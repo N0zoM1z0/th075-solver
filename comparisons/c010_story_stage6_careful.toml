@@ -1,0 +1,18 @@
+# Stock use on Yukari's stage: E022 (lost rounds 3x) against E016.
+name = "C010-story-stage6-careful"
+purpose = "E022 and E016 on stage 6 from the start, 60 episodes each, sampled and greedy"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["sampled", "greedy"]
+
+[[entry]]
+label = "E016 final, stage 6"
+run = "story-walls-dealt"
+checkpoint = "final"
+story_stage = 6
+
+[[entry]]
+label = "E022 final, stage 6"
+run = "story-stage6-careful"
+checkpoint = "final"
+story_stage = 6
