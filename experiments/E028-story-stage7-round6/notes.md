@@ -28,6 +28,30 @@ help: forcing a dash (66), a high jump (hj9), a jump (9) or a throw
 be prepared before the drop (her rise is a 270-frame clock in her height),
 which near-uniform play finds only by chance.
 
+## Later finding: the counter needs anticipation
+
+Scripted tests in the Story runner (`TH075_TEST_DODGE` with
+`TH075_TEST_DODGE_Y` above 1,000 = during her rise, `TH075_TEST_IDLE` = P1
+stands still from 2,000 px of her rise until the move; one E026 run from
+the stage-7 start, same seed):
+
+| P1 during her rise | Move, when she passes | Drops hit |
+| --- | --- | ---: |
+| policy plays | hj8 at 5,300-6,200 px | 38-77% |
+| policy plays | hj9 / 9 / 66 at 5,900-6,350 px | 50-75% |
+| stands still | 66 (dash toward the centre) at 6,300 px | **1 of 7** |
+| stands still | 66 at 6,400 px | **1 of 7** |
+| stands still | hj9 at 5,900-6,200 px | 40% |
+| stands still | hj8 at 6,000 px | 50% |
+| stands still | 9 at 6,200 px | 86% |
+
+She locks onto P1's x when the drop starts (about 6,480 px, rising 24
+px/frame); a dash started 3-7 frames before carries P1 160-265 px away by
+her landing. Jumps stay in her column, which she falls through. With P1 not
+knocked down the card also ends sooner (7 drops instead of 13-26). So the
+card is beatable, but by a two-part habit (stay free during the rise, dash
+on a cue a few frames wide) that near-uniform play almost never produces.
+
 ## Next
 
 Round 6 needs a more sample-efficient setup (episodes that start just

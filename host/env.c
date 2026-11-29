@@ -1190,13 +1190,20 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         }
     }
     if (dodge) {
-        int drop = RD16(f1 + A_ACTION) == 741 && RD16(f1 + A_ANIM_STAGE) == 0 && RDF(f1 + A_Y) < dodge_y &&
-                   RDF(f1 + A_Y) > dodge_y - 100.0f;
+        // TH075_TEST_DODGE_Y above 1000 means during her rise (action 740), before the drop.
+        int act = dodge_y > 1000.0f ? 740 : 741;
+        int drop = RD16(f1 + A_ACTION) == act && (act == 740 || RD16(f1 + A_ANIM_STAGE) == 0) &&
+                   (act == 740 ? RDF(f1 + A_Y) >= dodge_y && RDF(f1 + A_Y) < dodge_y + 100.0f
+                               : RDF(f1 + A_Y) < dodge_y && RDF(f1 + A_Y) > dodge_y - 100.0f);
         if (drop && !dodging) {
             int a = (640.0f - RDF(f0 + A_X)) * facing > 0 ? dodge_fwd : dodge_back;
             ep.cur = &g_actions[a];
             ep.pos = 0;
             logf_("test dodge: %s at P1 x %.0f action %d", g_actions[a].name, RDF(f0 + A_X), RD16(f0 + A_ACTION));
+        } else if (!drop && getenv("TH075_TEST_IDLE") && RD16(f1 + A_ACTION) == 740 && ep.pos == 0 &&
+                   RDF(f1 + A_Y) > 2000.0f) {
+            // TH075_TEST_IDLE: stand still during her rise (from 2,000 px up) until the scripted move.
+            ep.cur = &g_actions[0];
         }
         dodging = drop;
     }
