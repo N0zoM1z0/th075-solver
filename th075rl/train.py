@@ -127,7 +127,8 @@ def main():
         n_envs=env["n_envs"], steps=pcfg["rollout_steps"], character=env["character"], opponents=env["opponents"],
         difficulty=env["difficulty"], decision_frames=env["decision_frames"],
         max_episode_frames=env["max_episode_frames"], seed=env["seed"], reward=reward,
-        story_stages=env["story_stages"], story_starts=env["story_starts"], warmup_weights=warmup)
+        story_stages=env["story_stages"], story_starts=env["story_starts"], warmup_weights=warmup,
+        story_refill=env["story_refill"])
     obs_names = (run.dir / "workers" / "obs_names.txt").read_text().split()
     model = ActorCritic(pool.layout.obs_dim, P.OBS_INTS, pool.n_actions, **cfg["model"])
     shape = model.shape

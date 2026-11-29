@@ -65,7 +65,8 @@ static struct {
     int story_run;            // --story-run N: play N complete Story runs from stage 1 with --bundle
     int story_round;          // --story-round R: start episodes when the boss has R rounds left
     const char *warmup;       // --warmup-weights FILE: policy that plays the stage up to that round
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int story_refill;         // --story-refill: mid-stage starts give P1 full health and two rounds (training only)
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -1011,6 +1012,16 @@ static int warmup_frame(int phase, uint32_t f0, uint32_t f1) {
     if (r1 <= opt.story_round && phase == PHASE_FIGHTING) {
         logf_("warm-up attempt %d reached boss round %d at frame %llu: P1 hp %d rounds %d stock %d", g_warm_attempt, r1,
               (unsigned long long)g_frame, RD16(f0 + F_HEALTH), r0, RD8(G_STORY_STOCK));
+        if (opt.story_refill) {
+            // Training-only: the warm-up usually arrives with P1 nearly beaten,
+            // which leaves little to learn from. Give P1 the health and rounds
+            // of a player who cleared the earlier rounds without loss; the boss,
+            // positions, stock and rand state stay as reached.
+            *(volatile int16_t *)(uintptr_t)(f0 + F_HEALTH) = 10000;
+            *(volatile int16_t *)(uintptr_t)(f0 + F_RECOVERABLE) = 10000;
+            *(volatile int8_t *)(uintptr_t)(f0 + F_ROUNDS) = 2;
+            logf_("story refill: P1 hp 10000 rounds 2 stock %d", RD8(G_STORY_STOCK));
+        }
         g_warm_active = 0;
         ep.cur = 0;
         return 0;
@@ -1239,6 +1250,7 @@ int main(int argc, char **argv) {
         else if (ARG("--story-run")) { opt.mode = MODE_STORY_RUN; opt.story_run = atoi(v); opt.story_stage = 1; }
         else if (ARG("--story-round")) opt.story_round = atoi(v);
         else if (ARG("--warmup-weights")) opt.warmup = v;
+        else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
