@@ -64,8 +64,10 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict 
 
 
 def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed: int = 5_000_011,
-              max_stage_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None):
-    """Complete Story runs from stage 1 (1CC: the first continue prompt ends a run)."""
+              max_stage_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None,
+              start_stage: int = 1):
+    """Complete Story runs from stage 1 (1CC: the first continue prompt ends a run). With start_stage > 1
+    runs start there from the start-stage menu (stock two, no continues): a diagnostic, not a 1CC."""
     binary = Path(binary or ROOT / "build/host/th075env").resolve()
     game_dir = game_dir or ROOT / "_reference/game/th075"
     score_dat = score_dat or game_dir / "全开档/score.dat"
@@ -80,6 +82,8 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
             args = [str(binary), "--story-run", str(n), "--bundle", str(Path(bundle).resolve()), "--game", str(stage),
                     "--difficulty", str(difficulty), "--max-episode-frames", str(max_stage_frames),
                     "--seed", str(seed), "--worker", str(i)]
+            if start_stage > 1:
+                args += ["--story-stage", str(start_stage), "--story-unlock"]
             procs.append((i, subprocess.Popen(args, cwd=stage, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                                               text=True)))
         for i, p in procs:
@@ -97,6 +101,8 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
                              "p1_rounds_end": int(lives1)}
                     if len(f) >= 10:  # newer runners also log the Story stock
                         stage.update(stock_start=int(f[8]), stock_end=int(f[9]))
+                    if len(f) >= 11:  # and the boss's rounds left when the stage ended
+                        stage.update(boss_rounds_end=int(f[10]))
                     stages.append(stage)
                 results.append({"process": i, "run": int(m.group(1)), "status": m.group(2),
                                 "stages_cleared": int(m.group(3)), "stages": stages})
@@ -104,6 +110,7 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
     reached = collections.Counter()
     failed_at = collections.Counter()
     stock = collections.defaultdict(list)
+    boss_left = collections.defaultdict(collections.Counter)
     for r in results:
         for s in r["stages"]:
             reached[s["stage"]] += 1
@@ -111,11 +118,14 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
                 failed_at[s["stage"]] += 1
             if "stock_start" in s:
                 stock[s["stage"]].append(s["stock_start"])
+            if s["result"] != "clear" and "boss_rounds_end" in s:
+                boss_left[s["stage"]][s["boss_rounds_end"]] += 1
     return {"runs": n, "cleared": sum(r["status"] == "cleared" for r in results),
             "clear_rate": round(sum(r["status"] == "cleared" for r in results) / n, 4) if n else 0.0,
             "stages_cleared_mean": round(sum(r["stages_cleared"] for r in results) / n, 3) if n else 0.0,
             "runs_reaching_stage": dict(sorted(reached.items())), "failed_at_stage": dict(sorted(failed_at.items())),
             "stock_at_stage_start_mean": {k: round(sum(v) / len(v), 2) for k, v in sorted(stock.items())},
+            "failed_with_boss_rounds_left": {k: dict(sorted(v.items())) for k, v in sorted(boss_left.items())},
             "run_list": results}
 
 
@@ -185,6 +195,8 @@ def main():
                     help="per-opponent policy; sN=CHECKPOINT selects Story stage N, sNrR=CHECKPOINT stage N "
                          "while the boss has R rounds left")
     ap.add_argument("--story", action="store_true", help="complete Story runs from stage 1 instead of Arcade")
+    ap.add_argument("--start-stage", type=int, default=1,
+                    help="Story runs start at this stage from the start-stage menu (diagnostic, not a 1CC)")
     ap.add_argument("--runs", type=int, default=20)
     ap.add_argument("--processes", type=int, default=4)
     ap.add_argument("--difficulty", type=int, required=True)
@@ -215,7 +227,8 @@ def main():
         manifest["binary"] = str(binary)
         if args.story:
             res = run_story(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
-                            max_stage_frames=args.max_match_frames, binary=binary)
+                            max_stage_frames=args.max_match_frames, binary=binary, start_stage=args.start_stage)
+            res["start_stage"] = args.start_stage
         else:
             res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
                              out_dir=args.out / "replays", max_match_frames=args.max_match_frames,

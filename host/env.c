@@ -1012,7 +1012,7 @@ static void story_finish(const char *status) {
     _exit(0);
 }
 static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint32_t f1) {
-    if (sr.stages_cleared >= 7 && (scene == SCENE_BATTLE_ENDING || scene == SCENE_CREDITS || ++sr.ending_frames > 30000))
+    if (sr.stages_cleared >= 8 - opt.story_stage && (scene == SCENE_BATTLE_ENDING || scene == SCENE_CREDITS || ++sr.ending_frames > 30000))
         story_finish("cleared");
     int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
     if (!in_battle) { navigate(scene, owner); return; }
@@ -1035,19 +1035,19 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         sr.stage_over = 1;
         int win = r1 <= 0 && r0 > 0;
         // stage:boss:result:P1 hp at end:frames:P1 hp at start:P1 rounds at start:P1 rounds at end:
-        // stock at start:stock at end
-        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:%s:%d:%u:%d:%d:%d:%d:%d",
+        // stock at start:stock at end:boss rounds left at end
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:%s:%d:%u:%d:%d:%d:%d:%d:%d",
                  sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), win ? "clear" : "fail", RD16(f0 + F_HEALTH),
-                 sr.stage_frames, sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK));
+                 sr.stage_frames, sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK), r1);
         if (!win) story_finish("failed");
         sr.stages_cleared++;
     }
     // Safety net over every battle frame of the stage, not only Fighting ones,
     // and the known softlock (see story_stalled): either ends the run.
     if (++sr.battle_frames > 3u * (uint32_t)opt.max_episode_frames || story_stalled(phase)) {
-        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:stuck:%d:%u:%d:%d:%d:%d:%d",
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:stuck:%d:%u:%d:%d:%d:%d:%d:%d",
                  sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), RD16(f0 + F_HEALTH), sr.stage_frames,
-                 sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK));
+                 sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK), r1);
         story_finish("stuck");
     }
     if (sr.stage_over || phase != PHASE_FIGHTING) {
@@ -1060,9 +1060,9 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         return;
     }
     if (++sr.stage_frames > (uint32_t)opt.max_episode_frames) {
-        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:timeout:%d:%u:%d:%d:%d:%d:%d",
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:timeout:%d:%u:%d:%d:%d:%d:%d:%d",
                  sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), RD16(f0 + F_HEALTH), sr.stage_frames,
-                 sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK));
+                 sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK), r1);
         story_finish("timeout");
     }
     int facing = RD8(f0 + A_FACING);
@@ -1384,7 +1384,7 @@ int main(int argc, char **argv) {
         else if (ARG("--bundle")) opt.bundle = v;
         else if (ARG("--story-stage")) opt.story_stage = atoi(v);
         else if (!strcmp(a, "--story-unlock")) opt.story_unlock = 1;
-        else if (ARG("--story-run")) { opt.mode = MODE_STORY_RUN; opt.story_run = atoi(v); opt.story_stage = 1; }
+        else if (ARG("--story-run")) { opt.mode = MODE_STORY_RUN; opt.story_run = atoi(v); }
         else if (ARG("--story-round")) opt.story_round = atoi(v);
         else if (ARG("--warmup-weights")) opt.warmup = v;
         else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
@@ -1407,6 +1407,10 @@ int main(int argc, char **argv) {
     if (opt.mode == MODE_DEMO && !opt.demo_weights) { fprintf(stderr, "--demo needs --weights\n"); return 2; }
     if (opt.mode == MODE_ARCADE_RUN && !opt.bundle) { fprintf(stderr, "--arcade needs --bundle\n"); return 2; }
     if (opt.mode == MODE_STORY_RUN && !opt.bundle) { fprintf(stderr, "--story-run needs --bundle\n"); return 2; }
+    // Complete runs start at stage 1; with --story-stage S (and --story-unlock)
+    // they start at stage S from the start-stage menu, a diagnostic that is not
+    // a 1CC (the menu sets the stock to two and allows no continues).
+    if (opt.mode == MODE_STORY_RUN && !opt.story_stage) opt.story_stage = 1;
     if (opt.story_round && (!opt.story_stage || !opt.warmup)) { fprintf(stderr, "--story-round needs --story-stage and --warmup-weights\n"); return 2; }
     runtime_set_frame_hook(frame_hook);
     if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
