@@ -66,7 +66,8 @@ static struct {
     int story_round;          // --story-round R: start episodes when the boss has R rounds left
     const char *warmup;       // --warmup-weights FILE: policy that plays the stage up to that round
     int story_refill;         // --story-refill: mid-stage starts give P1 full health and two rounds (training only)
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int trace_damage;         // --trace-damage: log every hit P1 takes in episodes (diagnostics)
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -443,6 +444,31 @@ static struct {
     int rw, rl;
     int primed;
 } ep;
+
+// --trace-damage: one line per health loss of P1 within a round: damage, P1
+// action before and after, boss action, and the nearest opponent object with
+// an attack box (its action is the effect id) with its distance, plus the
+// number of such objects within 100 pixels.
+static void trace_damage(uint32_t f0, uint32_t f1) {
+    static int16_t last_hp = -1, last_act;
+    static int last_rounds = -1;
+    int16_t hp = RD16(f0 + F_HEALTH);
+    int rounds = RD8(f0 + F_ROUNDS);
+    if (last_hp >= 0 && rounds == last_rounds && hp < last_hp) {
+        float sx = RDF(f0 + A_X), sy = RDF(f0 + A_Y);
+        ObjRef refs[256];
+        int n = collect_objects(f1, 0, sx, sy, refs, 0, 256), best = -1, near = 0;
+        for (int i = 0; i < n; i++) {
+            if (!refs[i].hit) continue;
+            if (refs[i].dist < 100.0f * 100.0f) near++;
+            if (best < 0 || refs[i].dist < refs[best].dist) best = i;
+        }
+        logf_("damage %d: P1 action %d -> %d at (%.0f,%.0f), boss action %d dist %.0f, nearest object %d at %.0f, %d within 100",
+              last_hp - hp, last_act, RD16(f0 + A_ACTION), sx, sy, RD16(f1 + A_ACTION), fabsf(RDF(f1 + A_X) - sx),
+              best >= 0 ? RD16(refs[best].obj + A_ACTION) : -1, best >= 0 ? sqrtf(refs[best].dist) : -1.0f, near);
+    }
+    last_hp = hp; last_rounds = rounds; last_act = RD16(f0 + A_ACTION);
+}
 
 static void account(uint32_t f0, uint32_t f1) {
     uint32_t f[2] = {f0, f1};
@@ -1199,6 +1225,7 @@ static void frame_hook(void) {
     // Episode child.
     g_ep_frames++;
     account(f0, f1);
+    if (opt.trace_damage) trace_damage(f0, f1);
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
     if (r0 <= 0 || r1 <= 0 || phase == PHASE_VS_MATCH_KO) {
         int outcome = (r0 <= 0 && r1 <= 0) ? OUTCOME_DRAW : r1 <= 0 ? OUTCOME_WIN : r0 <= 0 ? OUTCOME_LOSS : OUTCOME_DRAW;
@@ -1206,6 +1233,8 @@ static void frame_hook(void) {
             snprintf(g_demo_result, sizeof g_demo_result, "%s, P1 hp %d rounds %d, CPU hp %d rounds %d, %u frames, %u decisions",
                      outcome == OUTCOME_WIN ? "win" : outcome == OUTCOME_LOSS ? "loss" : "draw", RD16(f0 + F_HEALTH), r0,
                      RD16(f1 + F_HEALTH), r1, g_ep_frames, ep.decisions);
+            // Story stages have no post-match replay menu to drive: report and stop.
+            if (opt.story_stage) { logf_("demo %u: %s (no replay)", ep.episode, g_demo_result); _exit(0); }
             g_demo_post = 1;
             return;
         }
@@ -1309,6 +1338,7 @@ int main(int argc, char **argv) {
         else if (ARG("--story-round")) opt.story_round = atoi(v);
         else if (ARG("--warmup-weights")) opt.warmup = v;
         else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
+        else if (!strcmp(a, "--trace-damage")) opt.trace_damage = 1;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
