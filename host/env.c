@@ -905,14 +905,35 @@ static void arcade_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint
 // the first continue prompt (a 1CC failure) or when the ending starts.
 // StoryRoundRecovery (src/battle/BattleStateMachine.cpp) waits for both
 // fighters' round-ready flag (+0x3CF). P1 sets it only in action 0x63, which
-// it enters from a knockdown (0x60/0x61); when the hit that cost P1 a round
-// leaves P1 standing instead (P1's health is restored in the same frame), the
-// flag is never set and the game waits forever, in the retail build as well.
-// A normal recovery lasts at most 160 frames.
+// it enters from a knockdown (0x60/0x61). After a double knockout the boss's
+// round is resolved first and P1 gets up with 0 health; P1's own knockout is
+// resolved when fighting resumes, with P1 standing, so the flag is never set
+// and the game waits forever, in the retail build as well. A normal recovery
+// lasts at most 160 frames. In a complete run this ends the run, so training
+// episodes count it as a loss.
 static uint32_t g_recovery_frames;
+// P1's last action changes, logged when the softlock is detected.
+static struct { uint32_t frame; int16_t p1, p2, hp, p2hp; } g_act_ring[32];
+static unsigned g_act_n;
+static void track_actions(uint32_t f0, uint32_t f1) {
+    int16_t a = RD16(f0 + A_ACTION);
+    if (g_act_n && g_act_ring[(g_act_n - 1) % 32].p1 == a) return;
+    g_act_ring[g_act_n % 32].frame = (uint32_t)g_frame;
+    g_act_ring[g_act_n % 32].p1 = a;
+    g_act_ring[g_act_n % 32].p2 = RD16(f1 + A_ACTION);
+    g_act_ring[g_act_n % 32].hp = RD16(f0 + F_HEALTH);
+    g_act_ring[g_act_n % 32].p2hp = RD16(f1 + F_HEALTH);
+    g_act_n++;
+}
 static int story_stalled(int phase) {
     if (phase != PHASE_STORY_ROUND_RECOVERY) { g_recovery_frames = 0; return 0; }
-    return ++g_recovery_frames > 600;
+    if (++g_recovery_frames != 601) return g_recovery_frames > 601;
+    char buf[1024] = "";
+    for (unsigned k = g_act_n > 32 ? g_act_n - 32 : 0; k < g_act_n; k++)
+        snprintf(buf + strlen(buf), sizeof buf - strlen(buf), " %u:%d/%d/%d/%d", g_act_ring[k % 32].frame,
+                 g_act_ring[k % 32].p1, g_act_ring[k % 32].p2, g_act_ring[k % 32].hp, g_act_ring[k % 32].p2hp);
+    logf_("StoryRoundRecovery softlock; P1 action changes (frame:P1 action/boss action/P1 hp/boss hp):%s", buf);
+    return 1;
 }
 
 static struct {
@@ -1074,6 +1095,7 @@ static void frame_hook(void) {
     uint32_t f0 = fighter(0), f1 = fighter(1);
     int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
     int phase = in_battle ? RD8(owner + BATTLE_PHASE) : -1;
+    if (in_battle) track_actions(f0, f1);
 
     if (opt.mode == MODE_PLAYBACK) { playback_frame(scene, owner, phase, f0, f1); return; }
     if (opt.mode == MODE_STORY_RUN) {
@@ -1191,10 +1213,15 @@ static void frame_hook(void) {
         else send_step(1, 0, outcome);
         _exit(0);
     }
-    int stalled = story_stalled(phase);
-    if (stalled) logf_("episode %u stalled in StoryRoundRecovery after %u frames (P1 rounds %d, boss rounds %d): truncated",
-                       ep.episode, g_ep_frames, r0, r1);
-    if ((int)g_ep_frames >= opt.max_episode_frames || stalled) {
+    if (story_stalled(phase)) {
+        logf_("episode %u stalled in StoryRoundRecovery after %u frames (P1 rounds %d, boss rounds %d): a loss",
+              ep.episode, g_ep_frames, r0, r1);
+        if (opt.mode == MODE_DEMO) _exit(0);
+        if (g_ctl) { EnvMsg m; fill_msg(&m, 1, 0, OUTCOME_LOSS); rollout_end_record(&m); }
+        else send_step(1, 0, OUTCOME_LOSS);
+        _exit(0);
+    }
+    if ((int)g_ep_frames >= opt.max_episode_frames) {
         if (opt.mode == MODE_DEMO) {
             fprintf(stderr, "demo %u: timeout after %u frames (P1 hp %d rounds %d, CPU hp %d rounds %d), no replay\n", ep.episode,
                     g_ep_frames, RD16(f0 + F_HEALTH), r0, RD16(f1 + F_HEALTH), r1);
