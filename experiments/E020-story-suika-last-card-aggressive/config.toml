@@ -1,0 +1,39 @@
+# E018 with a stronger push to attack. On the phases below 5,000 HP, E018's
+# policy dealt less over training (70 -> 35 per 1,000 frames) while taking
+# less: reaching Suika (fixed in the air at the center, hittable most of the
+# phase) means crossing dense bullets, a trade that stays negative locally
+# with damage dealt at 4x. Clearing a 2,500-HP phase with 20,000 HP of P1
+# rounds needs a dealt/taken ratio above 0.125, so dealt counts 10x and taken
+# 0.5x here (lost rounds keep their full cost). Warm start from E017, before
+# E018's retreat.
+name = "story-suika-last-card-aggressive"
+purpose = "Suika's last card and its health phases as E018, with damage dealt 10x and damage taken 0.5x; from E017"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 0], [7, 2], [7, 2], [7, 1], [7, 1], [7, 1], [7, 1, 7499], [7, 1, 7499], [7, 1, 7499], [7, 1, 4999], [7, 1, 4999], [7, 1, 4999], [7, 1, 2499], [7, 1, 2499], [7, 1, 2499]]
+story_refill = true
+max_episode_frames = 36000
+n_envs = 15
+seed = 151
+
+[reward]
+damage = 0.5
+damage_dealt = 10.0
+
+[init]
+checkpoint = "runs/E017-story-stage7-late/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 30_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

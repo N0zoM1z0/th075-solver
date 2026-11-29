@@ -1,0 +1,42 @@
+{
+  "id": "E020",
+  "name": "story-suika-last-card-aggressive",
+  "started": "2026-11-29 09:32:39 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/story_suika_last_card_aggressive.toml"
+  ],
+  "git_commit": "b38d7ec4378c52e939ec5ce40d6d7395487c4d30",
+  "git_dirty": true,
+  "config_digest": "fca911147294",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "67.27",
+    "56.07",
+    "53.11"
+  ],
+  "mem_available_gb_at_start": 227.3,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "ef1db2a303ff98db0640ed9421c795eac5edec607f31e6e22cd6ad4b65d80738"
+}
