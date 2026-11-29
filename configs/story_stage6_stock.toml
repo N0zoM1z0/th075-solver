@@ -1,0 +1,35 @@
+# Yukari's stage with little stock. E022 (lost rounds 3x, two stock at every
+# start) did not move in 3.8M decisions: wins stayed near 80% and P1's lost
+# rounds near 4.4. Here the stock at the start varies per worker (0, 1, 1, 2):
+# with none, losing both rounds ends the episode, as spending a stock costs a
+# 1CC. Warm start from E016.
+name = "story-stage6-stock"
+purpose = "Story stage 6 from the start with stock 0/1/1/2 per worker, damage dealt 4x, warm start from E016"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [6]
+max_episode_frames = 36000
+n_envs = 15
+seed = 201
+story_stock = [0, 1, 1, 2]
+
+[reward]
+damage_dealt = 4.0
+
+[init]
+checkpoint = "runs/E016-story-walls-dealt/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
