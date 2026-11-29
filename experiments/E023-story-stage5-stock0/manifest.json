@@ -1,0 +1,42 @@
+{
+  "id": "E023",
+  "name": "story-stage5-stock0",
+  "started": "2026-11-29 11:50:27 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/story_stage5_stock0.toml"
+  ],
+  "git_commit": "570c1ebe1a7a88ca34c579c6a8fcac180e49560d",
+  "git_dirty": false,
+  "config_digest": "f8ea7814ff9a",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "41.95",
+    "54.11",
+    "54.97"
+  ],
+  "mem_available_gb_at_start": 225.5,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "6ffd2145cc37f27b7d19a475cf6a3b3fa3d58b9cd41f565de049ebd8d2b478c4"
+}
