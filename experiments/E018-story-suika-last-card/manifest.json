@@ -1,0 +1,42 @@
+{
+  "id": "E018",
+  "name": "story-suika-last-card",
+  "started": "2026-11-29 08:29:36 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/story_suika_last_card.toml"
+  ],
+  "git_commit": "9ae7d68fb5e60668ac74dcc67c53dd57d0fdfa10",
+  "git_dirty": true,
+  "config_digest": "fdc450ad70ea",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "34.92",
+    "52.79",
+    "55.26"
+  ],
+  "mem_available_gb_at_start": 220.6,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "1935e13263d609b2bb663a13c51f8235b26e5994218548251c4b3829187fab31"
+}
