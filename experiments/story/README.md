@@ -14,6 +14,7 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S007 | as S006 with E026 for 7 (E020 for its last card) | 60 | **11** | 6.2 | stage 6: 1, stage 7: 48 |
 | S008 | as S007 with E020 greedy for the last card | 60 | **14** | 6.2 | stage 6: 1, stage 7: 45 |
 | S009 | as S008 with E029 for 1-4 | 60 | 7 | 6.0 | stage 6: 2, stage 7: 51 |
+| S010 | showcase: E030 (knife damage only) for 1-4, then as S008; damage traced | 60 | 9 | 5.8 | stage 3: 1, stage 4: 1, stage 6: 6, stage 7: 43 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -146,3 +147,12 @@ an early stage reshuffles every later stage, so S009 is not paired with
 S008 past stage 4; with the same stock at stage 7 the gap in clears is
 chance (60 runs at ~20%: about +-3). Stock reaching stage 7 is the measure
 for changes to stages 1-6.
+
+S010 is the first showcase bundle for the owner's style request: E030
+(rewarded for knife damage only) plays stages 1-4, the 1CC members the
+rest. 9 of 60 runs cleared, with replays. P1's objects dealt 16%, 31%, 44%,
+15%, 14%, 2% and 38% of the damage on stages 1-7 (`trace-summary.txt`;
+S007's bundle: 0%, 15%, 15%, 2%, 13%, 3%, 50%). The knives cost stock:
+0.39 and 0.45 per clear on stages 3 and 4 (S008: 0.07, 0.40), so runs reach
+stage 7 with 1.27 stock (S008: 1.49). Native playback reproduces 6 of the
+9 replays (three desynchronize at stage 4).
