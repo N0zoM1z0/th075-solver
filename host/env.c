@@ -41,7 +41,7 @@
 #include <sys/stat.h>
 
 // ---------------------------------------------------------------- options
-enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST, MODE_DEMO, MODE_PLAYBACK, MODE_ARCADE_RUN };
+enum { MODE_ENV, MODE_DESCRIBE, MODE_SELFTEST, MODE_DEMO, MODE_PLAYBACK, MODE_ARCADE_RUN, MODE_STORY_RUN };
 static struct {
     int mode;
     const char *game_dir;
@@ -62,7 +62,8 @@ static struct {
     const char *bundle;
     int story_stage;          // --story-stage S: episodes are Story stage S (1..7) instead of VS COM
     int story_unlock;         // --story-unlock: raise P1's highest Story stage to 7 in memory (training only)
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int story_run;            // --story-run N: play N complete Story runs from stage 1 with --bundle
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -859,6 +860,83 @@ static void arcade_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint
     emit_frame(ep.cur->f[ep.pos++], facing);
 }
 
+// ---------------------------------------------------------------- story run
+// One complete Story run per fork of a zygote taken at the title screen: start
+// at stage 1 (the save is not modified), play every stage with the policy for
+// that stage (<bundle>/policy-stage<s>.bin, else policy-opp<id>.bin, else
+// policy-default.bin), advance dialogue and result screens with A, and stop at
+// the first continue prompt (a 1CC failure) or when the ending starts.
+static struct {
+    int active, stage, stage_over, stages_cleared, lost, ending_frames;
+    uint32_t stage_frames;
+    int lives_at_start, hp_at_start;
+    char log[2048];
+} sr;
+static void story_load_policy(int stage, int opponent) {
+    char path[1024];
+    snprintf(path, sizeof path, "%s/policy-stage%02d.bin", opt.bundle, stage);
+    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-opp%02d.bin", opt.bundle, opponent);
+    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-default.bin", opt.bundle);
+    const char *err = "";
+    if (g_policy_version != 0xffffffffu) policy_free(&g_policy);
+    if (policy_load(&g_policy, path, &err)) FAIL("%s: %s", path, err);
+    g_policy_version = 0;
+}
+static void story_finish(const char *status) {
+    fprintf(stderr, "story %u: %s after %d/7 stages; %s\n", ep.episode, status, sr.stages_cleared, sr.log);
+    _exit(0);
+}
+static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint32_t f1) {
+    if (sr.stages_cleared >= 7 && (scene == SCENE_BATTLE_ENDING || scene == SCENE_CREDITS || ++sr.ending_frames > 30000))
+        story_finish("cleared");
+    int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
+    if (!in_battle) { navigate(scene, owner); return; }
+    int stage = RD8(G_STAGE);
+    if (stage != sr.stage) {  // a new stage was loaded
+        sr.stage = stage;
+        sr.stage_over = 0;
+        sr.stage_frames = 0;
+        sr.lives_at_start = RD8(f0 + F_ROUNDS);
+        sr.hp_at_start = RD16(f0 + F_HEALTH);
+        ep.cur = 0;
+        ep.decisions = 0;
+        g_last_action = -1;
+        if (stage >= 1 && stage <= 7) story_load_policy(stage, RD8(G_PLAYER_ID + 1));
+    }
+    int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+    if (!sr.stage_over && (r0 <= 0 || r1 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT)) {
+        sr.stage_over = 1;
+        int win = r1 <= 0 && r0 > 0;
+        // stage:boss:result:P1 hp at end:frames:P1 hp at start:P1 rounds at start:P1 rounds at end
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:%s:%d:%u:%d:%d:%d",
+                 sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), win ? "clear" : "fail", RD16(f0 + F_HEALTH),
+                 sr.stage_frames, sr.hp_at_start, sr.lives_at_start, r0);
+        if (!win) story_finish("failed");
+        sr.stages_cleared++;
+    }
+    if (sr.stage_over || phase != PHASE_FIGHTING) {
+        if (phase == PHASE_STORY_CONTINUE_PROMPT) story_finish("failed");
+        ep.cur = 0;
+        tap(DIK_A);  // dialogue and knockout screens
+        return;
+    }
+    if (++sr.stage_frames > (uint32_t)opt.max_episode_frames) {
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:timeout:%d:%u:%d:%d:%d",
+                 sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), RD16(f0 + F_HEALTH), sr.stage_frames,
+                 sr.hp_at_start, sr.lives_at_start, r0);
+        story_finish("timeout");
+    }
+    int facing = RD8(f0 + A_FACING);
+    if (!ep.cur || ep.pos >= ep.cur->len) {
+        int a = demo_decide();
+        ep.cur = &g_actions[a];
+        ep.pos = 0;
+        ep.decisions++;
+        g_last_action = a;
+    }
+    emit_frame(ep.cur->f[ep.pos++], facing);
+}
+
 // ---------------------------------------------------------------- frame hook
 static int g_in_episode;
 static void frame_hook(void) {
@@ -870,6 +948,32 @@ static void frame_hook(void) {
     int phase = in_battle ? RD8(owner + BATTLE_PHASE) : -1;
 
     if (opt.mode == MODE_PLAYBACK) { playback_frame(scene, owner, phase, f0, f1); return; }
+    if (opt.mode == MODE_STORY_RUN) {
+        if (!sr.active) {
+            if (scene != SCENE_TITLE || !owner) { if (g_frame > 20000) FAIL("no title screen"); tap(DIK_A); return; }
+            prctl(PR_SET_PDEATHSIG, SIGKILL);
+            for (int i = 0; i < opt.story_run; i++) {
+                pid_t pid = fork();
+                if (pid == 0) {
+                    memset(&ep, 0, sizeof ep);
+                    ep.episode = i;
+                    ep.seed = mix32(opt.seed, opt.worker, i);
+                    if (crt_holdrand_ptr()) *crt_holdrand_ptr() = ep.seed;
+                    g_rng[0] = ((uint64_t)mix32(opt.seed ^ 0x5a5a5a5au, opt.worker, i) << 32) | mix32(i, opt.seed, 77);
+                    g_rng[1] = ((uint64_t)mix32(opt.worker, i, opt.seed) << 32) | 0x9e3779b9u;
+                    sr.active = 1;
+                    sr.stage = -1;
+                    return;
+                }
+                int stt;
+                waitpid(pid, &stt, 0);
+                if (!(WIFEXITED(stt) && WEXITSTATUS(stt) == 0)) logf_("story run %d failed (status %#x)", i, stt);
+            }
+            _exit(0);
+        }
+        story_run_frame(scene, owner, phase, f0, f1);
+        return;
+    }
     if (opt.mode == MODE_ARCADE_RUN) {
         if (!arc.active) {
             if (scene != SCENE_TITLE || !owner) { if (g_frame > 20000) FAIL("no title screen"); tap(DIK_A); return; }
@@ -1037,6 +1141,7 @@ int main(int argc, char **argv) {
         else if (ARG("--bundle")) opt.bundle = v;
         else if (ARG("--story-stage")) opt.story_stage = atoi(v);
         else if (!strcmp(a, "--story-unlock")) opt.story_unlock = 1;
+        else if (ARG("--story-run")) { opt.mode = MODE_STORY_RUN; opt.story_run = atoi(v); opt.story_stage = 1; }
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
@@ -1053,6 +1158,7 @@ int main(int argc, char **argv) {
     if (opt.mode == MODE_SELFTEST) st.index = 0;
     if (opt.mode == MODE_DEMO && !opt.demo_weights) { fprintf(stderr, "--demo needs --weights\n"); return 2; }
     if (opt.mode == MODE_ARCADE_RUN && !opt.bundle) { fprintf(stderr, "--arcade needs --bundle\n"); return 2; }
+    if (opt.mode == MODE_STORY_RUN && !opt.bundle) { fprintf(stderr, "--story-run needs --bundle\n"); return 2; }
     runtime_set_frame_hook(frame_hook);
     if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
     return runtime_run(opt.game_dir);

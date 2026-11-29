@@ -39,7 +39,8 @@ enum {
 #define WINMAIN_SCENE_OWNER (-0x184)   // SceneBase* currentSceneOwner
 enum {
     SCENE_BATTLE = 0, SCENE_LOAD_BATTLE = 1, SCENE_TITLE = 2, SCENE_CHARACTER_SELECT = 3, SCENE_LOGO = 4,
-    SCENE_REPLAY_BROWSER = 5, SCENE_BATTLE_RESULT = 6, SCENE_REPLAY_NAME_ENTRY = 7,
+    SCENE_REPLAY_BROWSER = 5, SCENE_BATTLE_RESULT = 6, SCENE_REPLAY_NAME_ENTRY = 7, SCENE_BATTLE_ENDING = 8,
+    SCENE_OPTIONS = 9, SCENE_SCORE_NAME_ENTRY = 10, SCENE_CREDITS = 11,
 };
 
 // ---- Scenes
@@ -63,7 +64,8 @@ static inline uint32_t progress_highest_story_stage(int character, int difficult
 
 enum {  // src/battle/BattlePhase.hpp
     PHASE_ROUND_INTRO = 0, PHASE_FIGHTING = 1, PHASE_VS_ROUND_KO = 2, PHASE_VS_MATCH_KO = 3,
-    PHASE_VS_ROUND_RECOVERY = 4, PHASE_VICTORY_QUOTE = 5, PHASE_LEAVE_BATTLE = 6,
+    PHASE_VS_ROUND_RECOVERY = 4, PHASE_VICTORY_QUOTE = 5, PHASE_LEAVE_BATTLE = 6, PHASE_STORY_DIALOGUE = 7,
+    PHASE_STORY_CONTINUE_PROMPT = 12,
 };
 
 // ---- Actor (src/battle/Actor.hpp); shared by fighters and their objects

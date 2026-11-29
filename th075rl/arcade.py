@@ -25,10 +25,11 @@ from .stage import stage_worker
 
 NAMES = ["Reimu", "Marisa", "Sakuya", "Alice", "Patchouli", "Youmu", "Remilia", "Yuyuko", "Yukari", "Suika", "Meiling"]
 LINE = re.compile(r"^arcade (\d+): (\w+) after (\d+)/(\d+) matches; (.*?) -> (\S+|\(no replay\))$")
+STORY_LINE = re.compile(r"^story (\d+): (\w+) after (\d+)/7 stages; (.*)$")
 
 
-def build_bundle(default: Path, per_opponent: dict, dest: Path) -> dict:
-    """Export checkpoints into <dest>/policy-default.bin and policy-oppNN.bin."""
+def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict = None) -> dict:
+    """Export checkpoints into <dest>/policy-default.bin, policy-oppNN.bin and policy-stageNN.bin."""
     dest.mkdir(parents=True, exist_ok=True)
     manifest = {}
     if default:
@@ -39,7 +40,59 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path) -> dict:
         model, _ = load_checkpoint(ck)
         model.export(dest / f"policy-opp{opp:02d}.bin", 0)
         manifest[str(opp)] = str(ck)
+    for stage, ck in (per_stage or {}).items():
+        model, _ = load_checkpoint(ck)
+        model.export(dest / f"policy-stage{stage:02d}.bin", 0)
+        manifest[f"s{stage}"] = str(ck)
     return manifest
+
+
+def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed: int = 5_000_011,
+              max_stage_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None):
+    """Complete Story runs from stage 1 (1CC: the first continue prompt ends a run)."""
+    binary = Path(binary or ROOT / "build/host/th075env").resolve()
+    game_dir = game_dir or ROOT / "_reference/game/th075"
+    score_dat = score_dat or game_dir / "全开档/score.dat"
+    results = []
+    with tempfile.TemporaryDirectory(prefix="th075story-") as tmp:
+        per = [runs // processes + (1 if i < runs % processes else 0) for i in range(processes)]
+        procs = []
+        for i, n in enumerate(per):
+            if not n:
+                continue
+            stage = stage_worker(game_dir, score_dat, Path(tmp) / f"story-{i}", difficulty)
+            args = [str(binary), "--story-run", str(n), "--bundle", str(Path(bundle).resolve()), "--game", str(stage),
+                    "--difficulty", str(difficulty), "--max-episode-frames", str(max_stage_frames),
+                    "--seed", str(seed), "--worker", str(i)]
+            procs.append((i, subprocess.Popen(args, cwd=stage, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                                              text=True)))
+        for i, p in procs:
+            _, err = p.communicate()
+            for line in err.splitlines():
+                m = STORY_LINE.match(line.strip())
+                if not m:
+                    continue
+                stages = []
+                for tok in m.group(4).split():
+                    st, boss, res, hp, frames, hp0, lives0, lives1 = tok.split(":")
+                    stages.append({"stage": int(st), "boss": NAMES[int(boss)], "result": res, "p1_hp_end": int(hp),
+                                   "frames": int(frames), "p1_hp_start": int(hp0), "p1_rounds_start": int(lives0),
+                                   "p1_rounds_end": int(lives1)})
+                results.append({"process": i, "run": int(m.group(1)), "status": m.group(2),
+                                "stages_cleared": int(m.group(3)), "stages": stages})
+    n = len(results)
+    reached = collections.Counter()
+    failed_at = collections.Counter()
+    for r in results:
+        for s in r["stages"]:
+            reached[s["stage"]] += 1
+            if s["result"] != "clear":
+                failed_at[s["stage"]] += 1
+    return {"runs": n, "cleared": sum(r["status"] == "cleared" for r in results),
+            "clear_rate": round(sum(r["status"] == "cleared" for r in results) / n, 4) if n else 0.0,
+            "stages_cleared_mean": round(sum(r["stages_cleared"] for r in results) / n, 3) if n else 0.0,
+            "runs_reaching_stage": dict(sorted(reached.items())), "failed_at_stage": dict(sorted(failed_at.items())),
+            "run_list": results}
 
 
 def run_arcade(bundle: Path, *, runs: int, difficulty: int, processes: int, out_dir: Path, seed: int = 4_000_037,
@@ -104,7 +157,9 @@ def summarize(results):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--default", type=Path, help="checkpoint used for opponents without their own policy")
-    ap.add_argument("--policy", action="append", default=[], metavar="OPP=CHECKPOINT")
+    ap.add_argument("--policy", action="append", default=[], metavar="OPP=CHECKPOINT",
+                    help="per-opponent policy; sN=CHECKPOINT selects Story stage N")
+    ap.add_argument("--story", action="store_true", help="complete Story runs from stage 1 instead of Arcade")
     ap.add_argument("--runs", type=int, default=20)
     ap.add_argument("--processes", type=int, default=4)
     ap.add_argument("--difficulty", type=int, required=True)
@@ -112,18 +167,25 @@ def main():
     ap.add_argument("--keep-replays", type=int, default=3, help="replays to copy into --out")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
-    per = {int(k): Path(v) for k, v in (p.split("=", 1) for p in args.policy)}
-    if not args.default and not per:
+    pairs = [p.split("=", 1) for p in args.policy]
+    per = {int(k): Path(v) for k, v in pairs if not k.startswith("s")}
+    per_stage = {int(k[1:]): Path(v) for k, v in pairs if k.startswith("s")}
+    if not args.default and not per and not per_stage:
         ap.error("give --default and/or --policy")
+    args.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="th075bundle-") as tmp:
-        manifest = build_bundle(args.default, per, Path(tmp))
-        res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
-                         out_dir=args.out / "replays", max_match_frames=args.max_match_frames,
-                         keep_replays=args.keep_replays)
+        manifest = build_bundle(args.default, per, Path(tmp), per_stage)
+        if args.story:
+            res = run_story(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
+                            max_stage_frames=args.max_match_frames)
+        else:
+            res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
+                             out_dir=args.out / "replays", max_match_frames=args.max_match_frames,
+                             keep_replays=args.keep_replays)
     res["policies"] = manifest
     res["difficulty"] = args.difficulty
     res["command"] = sys.argv
-    (args.out / "arcade.json").write_text(json.dumps(res, indent=2) + "\n")
+    (args.out / ("story.json" if args.story else "arcade.json")).write_text(json.dumps(res, indent=2) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k != "run_list"}, indent=2))
 
 
