@@ -1233,7 +1233,7 @@ static void frame_hook(void) {
     if (opt.trace_state && in_battle) {
         // Phase changes with their frame, to compare dialogue lengths.
         static FILE *pf; static int last_phase = -2, last_st = -1; static uint64_t since;
-        if (!pf) { char p[1100]; snprintf(p, sizeof p, "%s.phases", opt.trace_state); pf = fopen(p, "w"); }
+        if (!pf) { char p[1100]; snprintf(p, sizeof p, "%s.phases", opt.trace_state); pf = fopen(p, "w"); if (pf) setvbuf(pf, 0, _IOLBF, 0); }
         int st = RD8(G_STAGE);
         if (phase != last_phase || st != last_st) {
             if (pf) fprintf(pf, "stage %d phase %d -> %d after %llu frames (mode %d)\n", last_st, last_phase, phase,
@@ -1247,7 +1247,7 @@ static void frame_hook(void) {
         static FILE *tf;
         static int last_stage = -1;
         static uint32_t n;
-        if (!tf) tf = fopen(opt.trace_state, "w");
+        if (!tf) { tf = fopen(opt.trace_state, "w"); if (tf) setvbuf(tf, 0, _IOLBF, 0); }
         int st = RD8(G_STAGE);
         if (st != last_stage) { last_stage = st; n = 0; }
         uint32_t *hr = crt_holdrand_ptr();

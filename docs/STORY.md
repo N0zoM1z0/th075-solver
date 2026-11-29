@@ -61,3 +61,24 @@ with the difficulty. The boss uses `ChooseCardAction`
   unmodified save.
 - An episode is one stage: it ends when the boss has no rounds left (win) or
   P1 has lost both rounds (loss), or after `max_episode_frames`.
+
+## Replays
+
+- A Story 1CC offers to save the run's replay after the staff roll (only
+  with no continue used). `--story-save-replay` (`th075rl.arcade --story
+  --save-replays`) goes through the ending and keeps it.
+- Replays do not record dialogue input; playback advances dialogue one step
+  per frame. The runner holds Ctrl through dialogue, which makes the game do
+  the same while recording; with A taps the stage intros ran longer than in
+  playback, and Yukari's orbiting card (its angle grows every frame from the
+  stage start) came out at another angle.
+- `RecordedRange` (recorded random samples) is called by Youmu's Story AI
+  (`CharacterAI5349B0.cpp`: card type 1, timer expired, on the ground, P1
+  within 240 pixels). The AI runs only while recording, so in playback that
+  sample is never taken from the queue and every later sample is shifted:
+  the replay desynchronizes at stage 4. This is the game's own behaviour; a
+  run that took that branch cannot be verified by its replay (two of S006's
+  seven clears).
+- `th075rl.storyplay` plays a Story evaluation's saved replays in the native
+  host and compares each stage with the run's record.
+
