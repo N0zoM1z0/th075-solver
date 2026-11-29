@@ -52,6 +52,8 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D007 | E026, E020 for the last card | 60 | **23** | 3, 3, 2, 14, 6, 9 |
 | D008 | E026, E028 for round 6, E020 for the last card | 60 | 17 | 2, 0, 7, 16, 7, 11 |
 | D009 | S007's bundle from stage 1, damage trace by source | 3 | 1 | (complete runs) |
+| D010 | E026, E020 greedy for the last card (2 processes) | 60 | 19 | 5, 1, 2, 19, 7, 7 |
+| D011 | E026, E020 for the last card (2 processes, D010's seeds) | 60 | 16 | 5, 1, 2, 19, 7, 10 |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -83,6 +85,12 @@ D009 traces three complete runs of S007's bundle with protocol-4 damage
 attribution (`trace-summary.txt`): P1's objects (knives, projectiles) dealt
 0%, 15%, 15%, 2%, 13%, 3% and 50% of the damage on stages 1-7; the rest is
 P1's body.
+
+D010 and D011 share their seeds (a run's seed depends on its process, so
+D007's 15-process sample is a different one): they play the same until
+the last card, where E020 greedy loses 7 of the 26 runs that reach it and
+sampled 10. D007 and D011 (same bundle, other seeds) differ by 23 against
+16 clears: 60 runs of stage 7 tell apart only large differences.
 
 S005 is the first complete Lunatic Story clear without a continue (run 11
 of 30, one process, seed 5,000,011): stock 2, 2, 2, 3, 3, 3, 2 at the
