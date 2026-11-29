@@ -1,0 +1,107 @@
+{
+  "id": "E022",
+  "name": "story-stage6-careful",
+  "date": "2026-11-29",
+  "status": "stopped: signal 15",
+  "git_commit": "d83c45273a",
+  "config_digest": "a721a313d489",
+  "purpose": "Story stage 6 (Yukari) from the start, round_lost 3, damage dealt 4x, warm start from E016",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 3,
+  "decisions": 4200960,
+  "updates": 547,
+  "wall_hours": 0.16,
+  "train_win_rate_last": 0.81,
+  "eval_win_rate": "",
+  "eval_mode": "",
+  "eval": {
+    "baseline": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "win": 52,
+        "loss": 8
+      },
+      "win_rate": 0.8667,
+      "win_rate_ci95": [
+        0.7583,
+        0.9309
+      ],
+      "rounds_won_mean": 6.767,
+      "rounds_lost_mean": 4.15,
+      "dmg_dealt_mean": 33542.9,
+      "dmg_taken_mean": 53544.7,
+      "frames_mean": 19710.2,
+      "by_opponent": {
+        "8": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 52,
+            "loss": 8
+          },
+          "win_rate": 0.8667,
+          "win_rate_ci95": [
+            0.7583,
+            0.9309
+          ],
+          "rounds_won_mean": 6.767,
+          "rounds_lost_mean": 4.15,
+          "dmg_dealt_mean": 33542.9,
+          "dmg_taken_mean": 53544.7,
+          "frames_mean": 19710.2
+        }
+      },
+      "by_story_stage": {
+        "6": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 52,
+            "loss": 8
+          },
+          "win_rate": 0.8667,
+          "win_rate_ci95": [
+            0.7583,
+            0.9309
+          ],
+          "rounds_won_mean": 6.767,
+          "rounds_lost_mean": 4.15,
+          "dmg_dealt_mean": 33542.9,
+          "dmg_taken_mean": 53544.7,
+          "frames_mean": 19710.2
+        }
+      }
+    }
+  },
+  "demo": [],
+  "final_metrics": {
+    "update": 547,
+    "decisions": 4200960,
+    "episodes": 1,
+    "lr": 0.0002245,
+    "win_rate_100": 0.81,
+    "loss_rate_100": 0.19,
+    "timeout_rate_100": 0.0,
+    "reward_100": 3.3356,
+    "dmg_dealt_100": 33578.2,
+    "dmg_taken_100": 53906.7,
+    "rounds_won_100": 6.75,
+    "policy_loss": -0.01272,
+    "value_loss": 0.02818,
+    "entropy": 2.69532,
+    "approx_kl": 0.00784,
+    "clip_frac": 0.03973,
+    "epochs_run": 4,
+    "explained_variance": 0.91516,
+    "logp_drift": 3.361701965332031e-05,
+    "collect_s": 0.52,
+    "update_s": 0.29,
+    "decisions_per_s": 14676.4,
+    "mem_available_gb": 227.3,
+    "trainer_rss_gb": 0.65,
+    "workers_rss_mb": 450.1,
+    "wall_s": 587.9
+  }
+}
