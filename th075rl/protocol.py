@@ -1,7 +1,7 @@
 """Wire format shared with host/protocol.h.
 
 The layout is packed little-endian. Only the observation length differs
-between protocol versions (2: 279, 3: 509), so a ``Layout`` is built for the
+between protocol versions (2: 279, 3: 510), so a ``Layout`` is built for the
 version a given worker binary reports with ``--describe``; that lets runs
 recorded with an older binary be evaluated with their own binary.
 """
@@ -15,9 +15,9 @@ import numpy as np
 
 PROTO_MAGIC = 0x35373054
 PROTO_VERSION = 3   # this source tree's worker
-OBS_DIM = 509
+OBS_DIM = 510
 OBS_INTS = 4
-OBS_DIMS = {2: 279, 3: 509}
+OBS_DIMS = {2: 279, 3: 510}
 
 MSG_HELLO = 1
 MSG_STEP = 2

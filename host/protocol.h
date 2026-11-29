@@ -23,9 +23,10 @@
 
 #define PROTO_MAGIC 0x35373054u  // "T075"
 #define PROTO_VERSION 3
-// Version 3 appends 14 more object slots and a hostile-bullet density grid to
-// the 279 entries of version 2, leaving every earlier entry in place.
-#define OBS_DIM 509
+// Version 3 appends 14 more object slots, a hostile-bullet density grid and
+// P1's Story stock to the 279 entries of version 2, leaving every earlier
+// entry in place.
+#define OBS_DIM 510
 #define OBS_INTS 4               // obs[0..3] carry small integer ids (see env.c)
 
 enum { MSG_HELLO = 1, MSG_STEP = 2, MSG_ROLLOUT_DONE = 3 };

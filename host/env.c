@@ -395,6 +395,8 @@ static void build_obs(float *o, char (*names)[32]) {
         snprintf(nm, sizeof nm, "grid_%d_%d", k % GRID_W, k / GRID_W);
         put(&b, nm, fminf(grid[k], 8.0f) / 4.0f);
     }
+    // Story stock: when P1's rounds run out, one stock refills them (0 outside Story).
+    put(&b, "story_stock", RD8(G_COMBAT_MODE) == MODE_STORY ? RD8(G_STORY_STOCK) / 4.0f : 0.0f);
     if (b.n != OBS_DIM) FAIL("observation has %d entries, protocol.h says %d", b.n, OBS_DIM);
 }
 
@@ -433,7 +435,7 @@ static struct {
     const Action *cur;
     int pos;
     int16_t hp[2], spirit[2];
-    int8_t rounds[2];
+    int8_t rounds[2], stock;
     float dealt, taken, sp_drained, sp_lost;
     int rw, rl;
     int primed;
@@ -451,6 +453,12 @@ static void account(uint32_t f0, uint32_t f1) {
         }
         ep.hp[s] = hp; ep.spirit[s] = sp; ep.rounds[s] = r;
     }
+    // In Story, losing P1's last round with stock left uses one stock and
+    // refills the rounds within the same frame, so the round counter never
+    // shows that loss: count stock spent as rounds lost.
+    int8_t stock = RD8(G_COMBAT_MODE) == MODE_STORY ? RD8(G_STORY_STOCK) : 0;
+    if (ep.primed && stock < ep.stock) ep.rl += ep.stock - stock;
+    ep.stock = stock;
     ep.primed = 1;
 }
 // Fill a STEP message for the current state and consume the reward accumulators.

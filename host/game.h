@@ -50,6 +50,8 @@ enum {
 #define SELECT_OPTIONS_OPEN 0xEA       // signed char [2]; Story: the start-stage subselection
 #define SELECT_OPTIONS_CURSOR 0xEC     // signed char [2]; Story: start stage - 1
 #define G_STORY_CHOICE 0x00671620u     // signed char: Story start stage chosen at select
+#define G_STORY_STOCK 0x00671622u      // signed char: Story stock; refills P1's rounds when they run out
+#define G_STORY_CONTINUES 0x00671623u  // signed char: continues left
 // GameProgress (src/engine/GameProgress.hpp): characters[15].difficulties[4];
 // highestStoryStage limits the Story start-stage selection.
 #define G_PROGRESS 0x006718F8u
