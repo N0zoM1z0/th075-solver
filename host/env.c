@@ -785,12 +785,13 @@ static void selftest_child(int index) { st.index = index; }
 static int g_demo_post;
 static char g_demo_result[192];
 static int g_demo_saw_name_entry, g_demo_post_frames;
+static int g_member_greedy;  // the loaded bundle member plays greedily (a "<member>.greedy" file)
 static int demo_decide(void) {
     float obs[OBS_DIM], logits[MAX_ACTIONS], logp;
     build_obs(obs, 0);
     policy_logits(&g_policy, obs, logits);
     double u = (rng_next() >> 11) * (1.0 / 9007199254740992.0);
-    return policy_choose(logits, g_nactions, u, opt.demo_greedy, &logp);
+    return policy_choose(logits, g_nactions, u, opt.demo_greedy || g_member_greedy, &logp);
 }
 static void newest_replay(char *out, size_t n) {
     out[0] = 0;
@@ -1006,7 +1007,11 @@ static void story_load_policy(int stage, int opponent, int boss_rounds) {
     if (policy_load(&g_policy, path, &err)) FAIL("%s: %s", path, err);
     g_policy_version = 0;
     snprintf(g_story_policy_path, sizeof g_story_policy_path, "%s", path);
-    logf_("story stage %d, boss rounds %d: policy %s", stage, boss_rounds, strrchr(path, '/') + 1);
+    char marker[1100];
+    snprintf(marker, sizeof marker, "%s.greedy", path);
+    g_member_greedy = !access(marker, F_OK);
+    logf_("story stage %d, boss rounds %d: policy %s%s", stage, boss_rounds, strrchr(path, '/') + 1,
+          g_member_greedy ? " (greedy)" : "");
 }
 static void story_finish(const char *status) {
     fprintf(stderr, "story %u: %s after %d/7 stages; %s\n", ep.episode, status, sr.stages_cleared, sr.log);

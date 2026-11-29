@@ -30,7 +30,7 @@ LINE = re.compile(r"^arcade (\d+): (\w+) after (\d+)/(\d+) matches; (.*?) -> (\S
 STORY_LINE = re.compile(r"^story (\d+): (\w+) after (\d+)/7 stages; (.*)$")
 
 
-def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict = None) -> dict:
+def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict = None, greedy=()) -> dict:
     """Export checkpoints into <dest>/policy-default.bin, policy-oppNN.bin and
     policy-stageNN.bin. Members with a shorter (older-protocol) observation are
     expanded to the longest one first; expansion does not change what a
@@ -59,6 +59,9 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict 
             manifest.setdefault("binary", str(binary_for_checkpoint(path, ck)))
         model.export(dest / name, 0)
         manifest[key] = str(path)
+        if key in greedy:  # the runner plays this member greedily
+            (dest / (name + ".greedy")).touch()
+            manifest.setdefault("greedy", []).append(key)
     manifest["obs_dim"] = target
     return manifest
 
@@ -194,6 +197,9 @@ def main():
     ap.add_argument("--policy", action="append", default=[], metavar="OPP=CHECKPOINT",
                     help="per-opponent policy; sN=CHECKPOINT selects Story stage N, sNrR=CHECKPOINT stage N "
                          "while the boss has R rounds left")
+    ap.add_argument("--greedy-for", action="append", default=[], metavar="KEY",
+                    help="play this bundle member greedily instead of sampling (KEY as in --policy: sN, sNrR, an "
+                         "opponent number, or default)")
     ap.add_argument("--story", action="store_true", help="complete Story runs from stage 1 instead of Arcade")
     ap.add_argument("--start-stage", type=int, default=1,
                     help="Story runs start at this stage from the start-stage menu (diagnostic, not a 1CC)")
@@ -214,7 +220,7 @@ def main():
         ap.error("give --default and/or --policy")
     args.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="th075bundle-") as tmp:
-        manifest = build_bundle(args.default, per, Path(tmp), per_stage)
+        manifest = build_bundle(args.default, per, Path(tmp), per_stage, greedy=set(args.greedy_for))
         # The current build carries the latest runner fixes; a member's run copy
         # is only needed when the build's observation no longer matches.
         build = ROOT / "build/host/th075env"
