@@ -60,7 +60,9 @@ static struct {
     int demo_greedy;
     int arcade;               // --arcade N: play N Arcade runs with the policies in --bundle
     const char *bundle;
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int story_stage;          // --story-stage S: episodes are Story stage S (1..7) instead of VS COM
+    int story_unlock;         // --story-unlock: raise P1's highest Story stage to 7 in memory (training only)
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -74,7 +76,7 @@ static void logf_(const char *fmt, ...) {
 
 // ---------------------------------------------------------------- keys (config.ini 1P defaults)
 enum { DIK_UP = 0x15, DIK_DOWN = 0x31, DIK_LEFT = 0x22, DIK_RIGHT = 0x24,
-       DIK_A = 0x10, DIK_B = 0x11, DIK_C = 0x12, DIK_D = 0x20 };
+       DIK_A = 0x10, DIK_B = 0x11, DIK_C = 0x12, DIK_D = 0x20, DIK_PAUSE = 0x57 };
 enum { BTN_A = 1, BTN_B = 2, BTN_C = 4, BTN_D = 8 };
 
 // ---------------------------------------------------------------- action table
@@ -545,8 +547,31 @@ static int read_action(void) {
 static void tap(int dik) { if (g_frame % 8 < 2) g_keys[dik] = 0x80; }
 static void navigate(int scene, uint32_t owner) {
     if (scene == SCENE_TITLE && owner) {
-        int item = opt.mode == MODE_ARCADE_RUN ? 1 : 3;  // 1 Arcade, 3 VS COM
+        // Title items: 0 Story, 1 Arcade, 3 VS COM.
+        int item = opt.story_stage ? 0 : opt.mode == MODE_ARCADE_RUN ? 1 : 3;
         if (RD8(owner + TITLE_MENU_INDEX) != item) tap(DIK_DOWN); else tap(DIK_A);
+    } else if (scene == SCENE_CHARACTER_SELECT && owner && opt.story_stage) {
+        // Story: choose the character, open the start-stage subselection with the
+        // Pause key, move to the stage and confirm; then confirm the rest.
+        int s0 = RD8(owner + SELECT_PLAYER_STATE), c0 = RD8(owner + SELECT_CHOSEN);
+        int open = RD8(owner + SELECT_OPTIONS_OPEN), cursor = RD8(owner + SELECT_OPTIONS_CURSOR);
+        // The start-stage menu only offers stages already reached on this save.
+        // --story-unlock makes the save look as if P1 had reached stage 7 at this
+        // difficulty; it exists to start training episodes at later stages.
+        volatile int8_t *highest = (volatile int8_t *)(uintptr_t)progress_highest_story_stage(opt.character, opt.difficulty);
+        if (opt.story_unlock && *highest < 7) { logf_("story unlock: highest stage %d -> 7", *highest); *highest = 7; }
+        if (opt.story_stage > 1 && *highest < opt.story_stage) FAIL("stage %d is not selectable on this save (highest %d); use --story-unlock", opt.story_stage, *highest);
+        if (s0 == 0 && c0 != opt.character) tap(DIK_RIGHT);
+        else if (s0 == 0 && !open && opt.story_stage > 1) tap(DIK_PAUSE);
+        else if (s0 == 0 && open && cursor != opt.story_stage - 1) tap(DIK_DOWN);
+        else tap(DIK_A);
+        if (g_frame % 120 == 0 && opt.verbose) {
+            uint32_t gp = 0x006718F8u;  // GameProgress (src/engine/GameProgress.hpp)
+            int sf = RD8(gp + 0x16AC4), sd = RD8(gp + 0x16AC5);
+            logf_("select: state %d char %d options %d cursor %d | progress selection %d/%d highest %d (Sakuya L %d)", s0, c0, open,
+                  cursor, sf, sd, sf >= 0 && sd >= 0 ? RD8(gp + sf * 0x17F0 + sd * 0x5FC + 0x556) : -1,
+                  RD8(gp + 2 * 0x17F0 + 3 * 0x5FC + 0x556));
+        }
     } else if (scene == SCENE_CHARACTER_SELECT && owner) {
         int s0 = RD8(owner + SELECT_PLAYER_STATE), s1 = RD8(owner + SELECT_PLAYER_STATE + 1);
         int c0 = RD8(owner + SELECT_CHOSEN), c1 = RD8(owner + SELECT_CHOSEN + 1);
@@ -556,7 +581,7 @@ static void navigate(int scene, uint32_t owner) {
         else if (s1 == 0 && c1 != opt.opponent) tap(DIK_RIGHT);
         else tap(DIK_A);
     } else {
-        tap(DIK_A);  // logo, opening, loading
+        tap(DIK_A);  // logo, opening, loading, Story dialogue
     }
 }
 
@@ -568,10 +593,16 @@ static uint32_t mix32(uint32_t a, uint32_t b, uint32_t c) {
     return (uint32_t)(z ^ (z >> 31));
 }
 static void check_setup(void) {
-    if (RD8(G_COMBAT_MODE) != MODE_DUEL_CPU) FAIL("combat mode %d, expected VS COM", RD8(G_COMBAT_MODE));
+    if (opt.story_stage) {
+        if (RD8(G_COMBAT_MODE) != MODE_STORY) FAIL("combat mode %d, expected Story", RD8(G_COMBAT_MODE));
+        if (RD8(G_STAGE) != opt.story_stage) FAIL("Story stage %d, expected %d", RD8(G_STAGE), opt.story_stage);
+        opt.opponent = RD8(G_PLAYER_ID + 1);  // the stage's boss
+    } else {
+        if (RD8(G_COMBAT_MODE) != MODE_DUEL_CPU) FAIL("combat mode %d, expected VS COM", RD8(G_COMBAT_MODE));
+        if (RD8(G_PLAYER_ID + 1) != opt.opponent) FAIL("opponent %d, expected %d", RD8(G_PLAYER_ID + 1), opt.opponent);
+    }
     if (RD8(G_DIFFICULTY) != opt.difficulty) FAIL("difficulty %d, expected %d (config.ini byte 86)", RD8(G_DIFFICULTY), opt.difficulty);
-    if (RD8(G_PLAYER_ID) != opt.character || RD8(G_PLAYER_ID + 1) != opt.opponent)
-        FAIL("characters %d vs %d, expected %d vs %d", RD8(G_PLAYER_ID), RD8(G_PLAYER_ID + 1), opt.character, opt.opponent);
+    if (RD8(G_PLAYER_ID) != opt.character) FAIL("P1 character %d, expected %d", RD8(G_PLAYER_ID), opt.character);
     if (RD8(fighter(0) + F_CPU) != 0 || RD8(fighter(1) + F_CPU) == 0) FAIL("unexpected control assignment");
 }
 static void selftest_child(int index);
@@ -582,6 +613,10 @@ static void become_zygote(void) {
     logf_("match start at frame %llu: %d vs %d, difficulty %d, spell cards %d/%d, arena %d, boot rand %#x",
           (unsigned long long)g_frame, RD8(G_PLAYER_ID), RD8(G_PLAYER_ID + 1), RD8(G_DIFFICULTY), RD8(G_SPELL_FIRST),
           RD8(G_SPELL_SECOND), RD8(G_STAGE_SELECTION), crt_holdrand_ptr() ? *crt_holdrand_ptr() : 0);
+    if (opt.story_stage)
+        logf_("story stage %d: P1 hp %d rounds %d | boss %d hp %d rounds %d (of %d)", RD8(G_STAGE), RD16(fighter(0) + F_HEALTH),
+              RD8(fighter(0) + F_ROUNDS), RD8(G_PLAYER_ID + 1), RD16(fighter(1) + F_HEALTH), RD8(fighter(1) + F_ROUNDS),
+              RD8(fighter(1) + F_ROUNDS + 1));
     if (opt.mode == MODE_SELFTEST) {
         int pass = 0, fail = 0;
         for (int i = 0; i < g_nactions; i++) {
@@ -1000,6 +1035,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--playback")) opt.mode = MODE_PLAYBACK;
         else if (ARG("--arcade")) { opt.mode = MODE_ARCADE_RUN; opt.arcade = atoi(v); }
         else if (ARG("--bundle")) opt.bundle = v;
+        else if (ARG("--story-stage")) opt.story_stage = atoi(v);
+        else if (!strcmp(a, "--story-unlock")) opt.story_unlock = 1;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }

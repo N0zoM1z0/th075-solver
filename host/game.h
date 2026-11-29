@@ -46,6 +46,15 @@ enum {
 #define TITLE_MENU_INDEX 0x38          // src/ui/TitleScene.hpp; 1 Arcade, 3 VS COM
 #define SELECT_PLAYER_STATE 0x96       // src/ui/CharacterSelectScene.hpp, signed char [2]
 #define SELECT_CHOSEN 0xE0             // signed char [2]
+#define SELECT_OPTIONS_OPEN 0xEA       // signed char [2]; Story: the start-stage subselection
+#define SELECT_OPTIONS_CURSOR 0xEC     // signed char [2]; Story: start stage - 1
+#define G_STORY_CHOICE 0x00671620u     // signed char: Story start stage chosen at select
+// GameProgress (src/engine/GameProgress.hpp): characters[15].difficulties[4];
+// highestStoryStage limits the Story start-stage selection.
+#define G_PROGRESS 0x006718F8u
+static inline uint32_t progress_highest_story_stage(int character, int difficulty) {
+    return G_PROGRESS + character * 0x17F0 + difficulty * 0x5FC + 0x556;
+}
 #define BATTLE_PHASE_FRAMES 0x0C       // src/battle/BattleScene.hpp
 #define BATTLE_PHASE 0x18              // signed char, BattlePhase below
 #define BATTLE_FIGHTERS 0x44
