@@ -8,9 +8,10 @@ The goal is a policy that clears 1P modes at Lunatic.
 > opponent order) with one shared policy plus a Suika fine-tune, trained with
 > PPO in about 2.2 hours on 16 CPU cores (E002 → E007 → E008). See [Results](#results).
 >
-> **Sakuya clears Lunatic Story without a continue in 7 of 60 runs** (S006)
-> with a bundle of per-stage policies; the replays of five of those runs play
-> back identically, stage by stage, on the unmodified game under Wine.
+> **Sakuya clears Lunatic Story without a continue in 14 of 60 runs** (S008)
+> with a bundle of per-stage policies; replays of these clears play back
+> identically, stage by stage, on the unmodified game under Wine (S006: 5 of
+> 5 checked, S007: 3 of 3, S008: 2 of 2 so far).
 > See [Story](#story).
 
 The agent is a reactive policy trained with reinforcement learning. It acts
@@ -95,13 +96,23 @@ by a bundle of per-stage policies, Suika's last card with its own member
 | 3-4 | E024 | episodes started with no stock (losing both rounds ends them) |
 | 5 | E023 | as E024 |
 | 6 | E025 (greedy) | stock curriculum 0/1/1/2; E016 broke its uncleared card with damage dealt 4x |
-| 7 | E021, E020 for the last card | mid-stage starts at Suika's cards, boss health set to card phases, damage dealt 10x and taken 0.5x |
+| 7 | E026, E020 (greedy) for the last card | mid-stage starts at Suika's cards, boss health set to card phases, damage dealt 10x and taken 0.5x; E026 adds stage starts with the stock a complete run brings |
 
-In S006, 7 of 60 complete runs from stage 1 cleared (11.7%). Five of the
-seven replays played back on the retail game under Wine with every stage won
-and P1's health and rounds at each stage's end identical to the host (run
-p0-r2: 1607, 9056, 7120, 5466, 2082, 3525, 2292;
-`experiments/story/S006-E015-E024-E023-E025g-E021-E020/retail-verification.json`).
+In S006, 7 of 60 complete runs from stage 1 cleared (11.7%); with E026 for
+stage 7 (S007) 11, and with Suika's last card played greedily (S008) 14
+(23.3%). Replays played back on the retail game under Wine with every stage
+won and P1's health and rounds at each stage's end identical to the host
+(S006 run p0-r2: 1607, 9056, 7120, 5466, 2082, 3525, 2292;
+`experiments/story/S00N-*/retail-verification.json`). Stage 7 ends nearly
+every failed run; a third of its HP cost is one card (Suika's drop, round 6),
+which no reaction at the drop start avoids
+([experiments/story/README.md](experiments/story/README.md)).
+
+The owner also asked for more varied play with Sakuya's knives: damage is
+now attributed to P1's body or its objects (protocol 4), and a showcase
+bundle whose stages 1-4 are rewarded for knife damage only (E030) clears 9
+of 60 runs (S010) with knives dealing 16-44% of the damage there (the 1CC
+members: 0-15%).
 Making that possible took a deterministic host (the game's heap in an arena
 of its own), dialogue advanced as playback advances it, and runs whose
 replay the game can play back: Youmu's AI consumes a recorded random sample
