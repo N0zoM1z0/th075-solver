@@ -1,0 +1,75 @@
+{
+  "name": "story-lunatic-from-e007",
+  "purpose": "Story generalist: Sakuya's seven Lunatic Story stages (2 workers each), warm start from E007",
+  "env": {
+    "game_dir": "_reference/game/th075",
+    "score_dat": "_reference/game/th075/全开档/score.dat",
+    "binary": "build/host/th075env",
+    "character": 2,
+    "opponents": [
+      5
+    ],
+    "difficulty": 3,
+    "decision_frames": 2,
+    "max_episode_frames": 36000,
+    "n_envs": 14,
+    "seed": 51,
+    "story_stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "reward": {
+    "damage": 1.0,
+    "round": 1.0,
+    "match": 2.0,
+    "spirit": 0.1,
+    "spirit_lost": 0.0
+  },
+  "model": {
+    "hidden": 256,
+    "layers": 2,
+    "emb_action": 16,
+    "emb_last": 8,
+    "emb_opp": 4
+  },
+  "init": {
+    "checkpoint": "runs/E007-hard-all-from-e002/checkpoints/final.pt",
+    "load_optimizer": false
+  },
+  "ppo": {
+    "total_decisions": 40000000,
+    "rollout_steps": 512,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "epochs": 4,
+    "minibatch_size": 2048,
+    "lr": 0.0003,
+    "lr_final_fraction": 0.1,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.05
+  },
+  "eval": {
+    "episodes_per_worker": 6,
+    "baseline": true
+  },
+  "demo": {
+    "episodes": 0,
+    "max_episode_frames": 36000
+  },
+  "resources": {
+    "torch_threads": 16,
+    "min_mem_available_gb": 16,
+    "max_trainer_rss_gb": 8,
+    "checkpoint_every_updates": 50,
+    "keep_checkpoints": 3
+  }
+}

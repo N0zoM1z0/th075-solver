@@ -1,0 +1,42 @@
+{
+  "id": "E009",
+  "name": "story-lunatic-from-e007",
+  "started": "2026-11-29 03:11:16 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/story_lunatic_from_e007.toml"
+  ],
+  "git_commit": "c21c870256adad89715e3c2e9d245616787407ab",
+  "git_dirty": false,
+  "config_digest": "be3ec7e3211b",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "67.74",
+    "58.07",
+    "54.12"
+  ],
+  "mem_available_gb_at_start": 229.0,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "8cc28e5248b4568afc7f056c2c7e8184d0d07246568fed4dd2c2e8af5f9c395f"
+}

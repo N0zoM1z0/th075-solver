@@ -25,11 +25,17 @@ with the difficulty. The boss uses `ChooseCardAction`
   CPU's spell timer does not run down (`Fighter::UpdateCounters`): only the
   spell bonus decays, so outlasting a card is not possible.
 - The boss always has full spell power (900) and does not regenerate.
-- P1 has two rounds per stage. Losing one restores P1's health; P1's health
-  is not restored when the boss loses a round, so damage taken carries over
-  the boss's rounds.
-- Losing both rounds opens the continue prompt; a continue restarts the
-  stage. A run without continues is a 1CC.
+- P1 has two rounds. Losing one restores P1's health; P1's health is not
+  restored when the boss loses a round, so damage taken carries over the
+  boss's rounds.
+- Story stock (`0x671622`, the number in the HUD) refills P1's rounds when
+  both are lost: the game spends one stock and sets the rounds back to two
+  in the same frame (`BattleScene::ResolveKnockout`). A run starts with two
+  stock, and stage dialogue can add one. Only with no stock left does losing
+  both rounds open the continue prompt; a continue restarts the stage. A
+  run without continues is a 1CC.
+- A natural run from stage 1 has three continues; a run started from the
+  start-stage menu has none, and its stock is set to two at that stage.
 - At the start of every stage P1 has full health (10,000) and two rounds,
   whether the stage was reached by play or chosen in the start-stage menu.
 

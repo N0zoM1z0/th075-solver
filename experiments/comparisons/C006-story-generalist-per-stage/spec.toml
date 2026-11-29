@@ -1,0 +1,48 @@
+# Per-stage results of the Lunatic Story generalist, to choose stage fine-tunes.
+name = "C006-story-generalist-per-stage"
+purpose = "Story generalist E009 final on each of Sakuya's seven Lunatic Story stages, 60 greedy episodes each"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["greedy"]
+
+[[entry]]
+label = "E009 final, stage 1"
+run = "story-lunatic-from-e007"
+checkpoint = "final"
+story_stage = 1
+
+[[entry]]
+label = "E009 final, stage 2"
+run = "story-lunatic-from-e007"
+checkpoint = "final"
+story_stage = 2
+
+[[entry]]
+label = "E009 final, stage 3"
+run = "story-lunatic-from-e007"
+checkpoint = "final"
+story_stage = 3
+
+[[entry]]
+label = "E009 final, stage 4"
+run = "story-lunatic-from-e007"
+checkpoint = "final"
+story_stage = 4
+
+[[entry]]
+label = "E009 final, stage 5"
+run = "story-lunatic-from-e007"
+checkpoint = "final"
+story_stage = 5
+
+[[entry]]
+label = "E009 final, stage 6"
+run = "story-lunatic-from-e007"
+checkpoint = "final"
+story_stage = 6
+
+[[entry]]
+label = "E009 final, stage 7"
+run = "story-lunatic-from-e007"
+checkpoint = "final"
+story_stage = 7

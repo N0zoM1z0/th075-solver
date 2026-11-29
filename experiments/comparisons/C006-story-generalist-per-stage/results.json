@@ -1,0 +1,169 @@
+{
+  "name": "C006-story-generalist-per-stage",
+  "purpose": "Story generalist E009 final on each of Sakuya's seven Lunatic Story stages, 60 greedy episodes each",
+  "rows": [
+    {
+      "label": "E009 final, stage 1",
+      "run": "E009-story-lunatic-from-e007",
+      "checkpoint": "E009-story-lunatic-from-e007/checkpoints/final.pt",
+      "checkpoint_decisions": 10372096,
+      "opponent": 0,
+      "story_stage": 1,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 56,
+      "outcomes": {
+        "win": 56
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9358,
+        1.0
+      ],
+      "rounds_lost_mean": 0.232,
+      "dmg_dealt_mean": 13650.9,
+      "dmg_taken_mean": 7059.1,
+      "frames_mean": 3686.1
+    },
+    {
+      "label": "E009 final, stage 2",
+      "run": "E009-story-lunatic-from-e007",
+      "checkpoint": "E009-story-lunatic-from-e007/checkpoints/final.pt",
+      "checkpoint_decisions": 10372096,
+      "opponent": 3,
+      "story_stage": 2,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 56,
+      "outcomes": {
+        "win": 56
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9358,
+        1.0
+      ],
+      "rounds_lost_mean": 0.75,
+      "dmg_dealt_mean": 13681.0,
+      "dmg_taken_mean": 15962.9,
+      "frames_mean": 4944.9
+    },
+    {
+      "label": "E009 final, stage 3",
+      "run": "E009-story-lunatic-from-e007",
+      "checkpoint": "E009-story-lunatic-from-e007/checkpoints/final.pt",
+      "checkpoint_decisions": 10372096,
+      "opponent": 1,
+      "story_stage": 3,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 56,
+      "outcomes": {
+        "win": 55,
+        "loss": 1
+      },
+      "win_rate": 0.9821,
+      "win_rate_ci95": [
+        0.9055,
+        0.9968
+      ],
+      "rounds_lost_mean": 1.339,
+      "dmg_dealt_mean": 24256.9,
+      "dmg_taken_mean": 30351.0,
+      "frames_mean": 8615.5
+    },
+    {
+      "label": "E009 final, stage 4",
+      "run": "E009-story-lunatic-from-e007",
+      "checkpoint": "E009-story-lunatic-from-e007/checkpoints/final.pt",
+      "checkpoint_decisions": 10372096,
+      "opponent": 5,
+      "story_stage": 4,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 56,
+      "outcomes": {
+        "win": 56
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9358,
+        1.0
+      ],
+      "rounds_lost_mean": 1.143,
+      "dmg_dealt_mean": 26839.6,
+      "dmg_taken_mean": 23653.3,
+      "frames_mean": 7302.3
+    },
+    {
+      "label": "E009 final, stage 5",
+      "run": "E009-story-lunatic-from-e007",
+      "checkpoint": "E009-story-lunatic-from-e007/checkpoints/final.pt",
+      "checkpoint_decisions": 10372096,
+      "opponent": 7,
+      "story_stage": 5,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 56,
+      "outcomes": {
+        "loss": 56
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0642
+      ],
+      "rounds_lost_mean": 4.0,
+      "dmg_dealt_mean": 24633.2,
+      "dmg_taken_mean": 64790.4,
+      "frames_mean": 13731.9
+    },
+    {
+      "label": "E009 final, stage 6",
+      "run": "E009-story-lunatic-from-e007",
+      "checkpoint": "E009-story-lunatic-from-e007/checkpoints/final.pt",
+      "checkpoint_decisions": 10372096,
+      "opponent": 8,
+      "story_stage": 6,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 56,
+      "outcomes": {
+        "win": 46,
+        "loss": 10
+      },
+      "win_rate": 0.8214,
+      "win_rate_ci95": [
+        0.7016,
+        0.9
+      ],
+      "rounds_lost_mean": 2.536,
+      "dmg_dealt_mean": 33982.0,
+      "dmg_taken_mean": 51493.1,
+      "frames_mean": 15495.2
+    },
+    {
+      "label": "E009 final, stage 7",
+      "run": "E009-story-lunatic-from-e007",
+      "checkpoint": "E009-story-lunatic-from-e007/checkpoints/final.pt",
+      "checkpoint_decisions": 10372096,
+      "opponent": 9,
+      "story_stage": 7,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 56,
+      "outcomes": {
+        "loss": 56
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0642
+      ],
+      "rounds_lost_mean": 4.0,
+      "dmg_dealt_mean": 17903.9,
+      "dmg_taken_mean": 63057.2,
+      "frames_mean": 19279.8
+    }
+  ]
+}

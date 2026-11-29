@@ -1,0 +1,26 @@
+# Story mode at Lunatic: every Story stage of Sakuya's route, two workers per
+# stage, warm-started from the VS COM Hard/Lunatic generalist E007. Bosses
+# use card AI and spell cards; P1 must clear all boss rounds of a stage
+# without losing both of its rounds.
+name = "story-lunatic-from-e007"
+purpose = "Story generalist: Sakuya's seven Lunatic Story stages (2 workers each), warm start from E007"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [1, 2, 3, 4, 5, 6, 7]
+max_episode_frames = 36000
+n_envs = 14
+seed = 51
+
+[init]
+checkpoint = "runs/E007-hard-all-from-e002/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 40_000_000
+
+[eval]
+episodes_per_worker = 6
+
+[demo]
+episodes = 0
