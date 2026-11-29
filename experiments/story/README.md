@@ -10,6 +10,7 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S003 | E015 for 1-4, E019 for 5, E016 for 6, E020 for 7 | 50 | 0 | 5.5 | stage 5: 1, stage 6: 25, stage 7: 24 |
 | S004 | as S003, stock logged | 30 | 0 | 5.2 | stage 3: 1, stage 6: 19, stage 7: 10 |
 | S005 | E015 for 1-2, E024 for 3-4, E023 for 5, E016 greedy for 6, E021 for 7 with E020 for its last card | 30 | **1** | 5.9 | stage 6: 3, stage 7: 26 |
+| S006 | as S005 with E025 (greedy) for 6; new runner | 60 | **7** | 6.1 | stage 6: 1, stage 7: 52 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -67,3 +68,15 @@ members trained under no stock (E023, E024), stages 1-5 spent 0-0.2 stock
 per clear (S004: up to 0.72), 27 of 30 runs reached stage 7, with 1.26
 stock on average (S004: 0.40); stage 7 ended 26 runs, 9 of them in its
 sixth round.
+
+S006 runs with the deterministic runner (game heap in its own arena, hook
+on its own stack, dialogue advanced as in playback) and saves the replay of
+every clear: 7 of 60 runs cleared (11.7%). Stock spent per cleared stage
+was 0.0, 0.13, 0.07, 0.40, 0.18, 0.75 and 1.86 for stages 1-7; 59 runs
+reached stage 7, with 1.49 stock on average. The native playback of the
+seven replays (`native-playback.json`, `python -m th075rl.storyplay`)
+reproduces five runs exactly, every stage's final health and Fighting
+frames; the other two desynchronize at stage 4 through Youmu's AI
+consuming a recorded random sample (docs/STORY.md). S005's clear could not
+be replayed: it was played before these runner changes, and with the
+earlier shared heap a run depended on how the host was built.
