@@ -905,7 +905,7 @@ static void arcade_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint
 // the first continue prompt (a 1CC failure) or when the ending starts.
 static struct {
     int active, stage, stage_over, stages_cleared, lost, ending_frames;
-    uint32_t stage_frames;
+    uint32_t stage_frames, battle_frames;
     int lives_at_start, hp_at_start;
     char log[2048];
 } sr;
@@ -933,6 +933,7 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         sr.stage = stage;
         sr.stage_over = 0;
         sr.stage_frames = 0;
+        sr.battle_frames = 0;
         sr.lives_at_start = RD8(f0 + F_ROUNDS);
         sr.hp_at_start = RD16(f0 + F_HEALTH);
         ep.cur = 0;
@@ -951,10 +952,20 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         if (!win) story_finish("failed");
         sr.stages_cleared++;
     }
+    // Safety net over every battle frame of the stage, not only Fighting ones.
+    if (++sr.battle_frames > 3u * (uint32_t)opt.max_episode_frames) {
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:stuck:%d:%u:%d:%d:%d",
+                 sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), RD16(f0 + F_HEALTH), sr.stage_frames,
+                 sr.hp_at_start, sr.lives_at_start, r0);
+        story_finish("stuck");
+    }
     if (sr.stage_over || phase != PHASE_FIGHTING) {
         if (phase == PHASE_STORY_CONTINUE_PROMPT) story_finish("failed");
         ep.cur = 0;
-        tap(DIK_A);  // dialogue and knockout screens
+        // Advance dialogue only. Input during knockout and recovery screens is
+        // left neutral, as in training: A pressed there can keep P1's
+        // round-ready flag from being set, which stalls StoryRoundRecovery.
+        if (phase == PHASE_STORY_DIALOGUE) tap(DIK_A);
         return;
     }
     if (++sr.stage_frames > (uint32_t)opt.max_episode_frames) {

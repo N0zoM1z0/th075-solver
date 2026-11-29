@@ -34,7 +34,8 @@ DEFAULTS = {
         # (as after a flawless earlier part of the stage); stock stays as reached.
         "story_refill": False,
     },
-    "reward": {"damage": 1.0, "round": 1.0, "match": 2.0, "spirit": 0.1, "spirit_lost": 0.0},
+    # round_lost = None weighs P1's lost rounds like the opponent's (`round`).
+    "reward": {"damage": 1.0, "round": 1.0, "round_lost": None, "match": 2.0, "spirit": 0.1, "spirit_lost": 0.0},
     "model": {"hidden": 256, "layers": 2, "emb_action": 16, "emb_last": 8, "emb_opp": 4},
     # Warm start: copy network weights from a checkpoint (path relative to the
     # repository); "" trains from scratch. The architecture must match.

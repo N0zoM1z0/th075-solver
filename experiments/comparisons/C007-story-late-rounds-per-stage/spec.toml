@@ -1,0 +1,24 @@
+# Whole-stage results of the late-round curriculum run on the hard Story stages.
+name = "C007-story-late-rounds-per-stage"
+purpose = "E012 final on Lunatic Story stages 5-7 from the stage start, 60 greedy episodes each"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["greedy"]
+
+[[entry]]
+label = "E012 final, stage 5"
+run = "story-late-rounds-v3"
+checkpoint = "final"
+story_stage = 5
+
+[[entry]]
+label = "E012 final, stage 6"
+run = "story-late-rounds-v3"
+checkpoint = "final"
+story_stage = 6
+
+[[entry]]
+label = "E012 final, stage 7"
+run = "story-late-rounds-v3"
+checkpoint = "final"
+story_stage = 7

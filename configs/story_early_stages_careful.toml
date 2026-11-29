@@ -1,0 +1,33 @@
+# Story stages 1-4 played to conserve P1's rounds and stock for the later
+# stages: in complete 1CC runs (S001, S002) P1 lost about 3.5 rounds before
+# reaching stage 5. A lost round costs three times a won boss round here.
+name = "story-early-stages-careful"
+purpose = "Story stages 1-4 at Lunatic with lost rounds weighted 3x (stock conservation for 1CC), warm start from E009"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [1, 2, 3, 4]
+max_episode_frames = 36000
+n_envs = 15
+seed = 101
+
+[reward]
+round_lost = 3.0
+
+[init]
+checkpoint = "runs/E009-story-lunatic-from-e007/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+lr = 1e-4
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
