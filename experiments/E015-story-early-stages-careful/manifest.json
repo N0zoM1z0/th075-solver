@@ -1,0 +1,42 @@
+{
+  "id": "E015",
+  "name": "story-early-stages-careful",
+  "started": "2026-11-29 06:25:44 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/story_early_stages_careful.toml"
+  ],
+  "git_commit": "b0acfda04e2eba2e8ecfac57c63745276ab4165e",
+  "git_dirty": false,
+  "config_digest": "81a5737a99d8",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "37.74",
+    "42.03",
+    "46.79"
+  ],
+  "mem_available_gb_at_start": 223.6,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "11a2d2f230c0101d1a5830c42e61867e93afedaab2d0661e20f4b6530e6080cb"
+}
