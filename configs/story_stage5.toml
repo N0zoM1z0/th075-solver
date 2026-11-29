@@ -1,0 +1,33 @@
+# Yuyuko's stage: E012 wins it 42% of the time from the stage start (C007)
+# but no later policy does. Stage starts plus each of her cards, damage dealt
+# weighted 4x and refill as in E016.
+name = "story-stage5"
+purpose = "Story stage 5 (Yuyuko) from the start and from each card, damage dealt 4x, refill, warm start from E012"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[5, 0], [5, 0], [5, 0], [5, 0], [5, 0], [5, 5], [5, 4], [5, 4], [5, 2], [5, 2], [5, 2], [5, 1], [5, 1], [5, 1], [5, 1]]
+story_refill = true
+max_episode_frames = 36000
+n_envs = 15
+seed = 131
+
+[reward]
+damage_dealt = 4.0
+
+[init]
+checkpoint = "runs/E012-story-late-rounds-v3/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 20_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

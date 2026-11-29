@@ -1,0 +1,217 @@
+{
+  "name": "C008-story-candidates-per-stage",
+  "purpose": "E015 on stages 1-4, E013 on 5-7, E016 on 6-7: whole stages from the start, 60 greedy episodes each",
+  "rows": [
+    {
+      "label": "E015 final, stage 1",
+      "run": "E015-story-early-stages-careful",
+      "checkpoint": "E015-story-early-stages-careful/checkpoints/final.pt",
+      "checkpoint_decisions": 14999040,
+      "opponent": 0,
+      "story_stage": 1,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.0,
+      "dmg_dealt_mean": 13662.0,
+      "dmg_taken_mean": 1597.0,
+      "frames_mean": 2230.1
+    },
+    {
+      "label": "E015 final, stage 2",
+      "run": "E015-story-early-stages-careful",
+      "checkpoint": "E015-story-early-stages-careful/checkpoints/final.pt",
+      "checkpoint_decisions": 14999040,
+      "opponent": 3,
+      "story_stage": 2,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 0.45,
+      "dmg_dealt_mean": 13615.5,
+      "dmg_taken_mean": 9669.0,
+      "frames_mean": 3830.6
+    },
+    {
+      "label": "E015 final, stage 3",
+      "run": "E015-story-early-stages-careful",
+      "checkpoint": "E015-story-early-stages-careful/checkpoints/final.pt",
+      "checkpoint_decisions": 14999040,
+      "opponent": 1,
+      "story_stage": 3,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 1.167,
+      "dmg_dealt_mean": 24392.7,
+      "dmg_taken_mean": 19963.5,
+      "frames_mean": 6778.6
+    },
+    {
+      "label": "E015 final, stage 4",
+      "run": "E015-story-early-stages-careful",
+      "checkpoint": "E015-story-early-stages-careful/checkpoints/final.pt",
+      "checkpoint_decisions": 14999040,
+      "opponent": 5,
+      "story_stage": 4,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_lost_mean": 1.217,
+      "dmg_dealt_mean": 26832.9,
+      "dmg_taken_mean": 18086.7,
+      "frames_mean": 6470.1
+    },
+    {
+      "label": "E013 final, stage 5",
+      "run": "E013-story-late-rounds-refill",
+      "checkpoint": "E013-story-late-rounds-refill/checkpoints/final.pt",
+      "checkpoint_decisions": 7910400,
+      "opponent": 7,
+      "story_stage": 5,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 58,
+        "timeout": 2
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_lost_mean": 5.967,
+      "dmg_dealt_mean": 15435.4,
+      "dmg_taken_mean": 65157.8,
+      "frames_mean": 27496.8
+    },
+    {
+      "label": "E013 final, stage 6",
+      "run": "E013-story-late-rounds-refill",
+      "checkpoint": "E013-story-late-rounds-refill/checkpoints/final.pt",
+      "checkpoint_decisions": 7910400,
+      "opponent": 8,
+      "story_stage": 6,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "timeout": 49,
+        "loss": 11
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_lost_mean": 4.267,
+      "dmg_dealt_mean": 22660.8,
+      "dmg_taken_mean": 54747.4,
+      "frames_mean": 35276.6
+    },
+    {
+      "label": "E013 final, stage 7",
+      "run": "E013-story-late-rounds-refill",
+      "checkpoint": "E013-story-late-rounds-refill/checkpoints/final.pt",
+      "checkpoint_decisions": 7910400,
+      "opponent": 9,
+      "story_stage": 7,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 60
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_lost_mean": 6.0,
+      "dmg_dealt_mean": 10791.3,
+      "dmg_taken_mean": 57778.3,
+      "frames_mean": 17482.4
+    },
+    {
+      "label": "E016 final, stage 6",
+      "run": "E016-story-walls-dealt",
+      "checkpoint": "E016-story-walls-dealt/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 8,
+      "story_stage": 6,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "win": 59,
+        "loss": 1
+      },
+      "win_rate": 0.9833,
+      "win_rate_ci95": [
+        0.9114,
+        0.9971
+      ],
+      "rounds_lost_mean": 3.35,
+      "dmg_dealt_mean": 34264.6,
+      "dmg_taken_mean": 43014.9,
+      "frames_mean": 19113.7
+    },
+    {
+      "label": "E016 final, stage 7",
+      "run": "E016-story-walls-dealt",
+      "checkpoint": "E016-story-walls-dealt/checkpoints/final.pt",
+      "checkpoint_decisions": 19998720,
+      "opponent": 9,
+      "story_stage": 7,
+      "mode": "greedy",
+      "difficulty": 3,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 57,
+        "timeout": 3
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.0602
+      ],
+      "rounds_lost_mean": 5.917,
+      "dmg_dealt_mean": 13584.7,
+      "dmg_taken_mean": 59984.3,
+      "frames_mean": 19107.7
+    }
+  ]
+}
