@@ -1,0 +1,171 @@
+{
+  "id": "E013",
+  "name": "story-late-rounds-refill",
+  "date": "2026-11-29",
+  "status": "stopped: signal 15",
+  "git_commit": "72d9f35395",
+  "config_digest": "f779708843e6",
+  "purpose": "Late-round curriculum on Story stages 5-7 with P1 refilled at mid-stage starts (training only), warm start from E012",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 3,
+  "decisions": 7910400,
+  "updates": 1030,
+  "wall_hours": 0.52,
+  "train_win_rate_last": 0.17,
+  "eval_win_rate": "",
+  "eval_mode": "",
+  "eval": {
+    "baseline": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 57,
+        "win": 3
+      },
+      "win_rate": 0.05,
+      "win_rate_ci95": [
+        0.0171,
+        0.137
+      ],
+      "rounds_won_mean": 4.4,
+      "rounds_lost_mean": 5.95,
+      "dmg_dealt_mean": 22775.0,
+      "dmg_taken_mean": 65624.9,
+      "frames_mean": 21438.3,
+      "by_opponent": {
+        "7": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 17,
+            "win": 3
+          },
+          "win_rate": 0.15,
+          "win_rate_ci95": [
+            0.0524,
+            0.3604
+          ],
+          "rounds_won_mean": 4.4,
+          "rounds_lost_mean": 5.85,
+          "dmg_dealt_mean": 22897.0,
+          "dmg_taken_mean": 64982.9,
+          "frames_mean": 19728.7
+        },
+        "8": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 20
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.1611
+          ],
+          "rounds_won_mean": 5.0,
+          "rounds_lost_mean": 6.0,
+          "dmg_dealt_mean": 26952.5,
+          "dmg_taken_mean": 67946.0,
+          "frames_mean": 22034.4
+        },
+        "9": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 20
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.1611
+          ],
+          "rounds_won_mean": 3.8,
+          "rounds_lost_mean": 6.0,
+          "dmg_dealt_mean": 18475.7,
+          "dmg_taken_mean": 63945.7,
+          "frames_mean": 22551.9
+        }
+      },
+      "by_story_stage": {
+        "5": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 17,
+            "win": 3
+          },
+          "win_rate": 0.15,
+          "win_rate_ci95": [
+            0.0524,
+            0.3604
+          ],
+          "rounds_won_mean": 4.4,
+          "rounds_lost_mean": 5.85,
+          "dmg_dealt_mean": 22897.0,
+          "dmg_taken_mean": 64982.9,
+          "frames_mean": 19728.7
+        },
+        "6": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 20
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.1611
+          ],
+          "rounds_won_mean": 5.0,
+          "rounds_lost_mean": 6.0,
+          "dmg_dealt_mean": 26952.5,
+          "dmg_taken_mean": 67946.0,
+          "frames_mean": 22034.4
+        },
+        "7": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 20
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.1611
+          ],
+          "rounds_won_mean": 3.8,
+          "rounds_lost_mean": 6.0,
+          "dmg_dealt_mean": 18475.7,
+          "dmg_taken_mean": 63945.7,
+          "frames_mean": 22551.9
+        }
+      }
+    }
+  },
+  "demo": [],
+  "final_metrics": {
+    "update": 1030,
+    "decisions": 7910400,
+    "episodes": 2,
+    "lr": 0.0002467,
+    "win_rate_100": 0.17,
+    "loss_rate_100": 0.83,
+    "timeout_rate_100": 0.0,
+    "reward_100": -4.8578,
+    "dmg_dealt_100": 4568.8,
+    "dmg_taken_100": 26097.2,
+    "rounds_won_100": 0.62,
+    "policy_loss": -0.00817,
+    "value_loss": 0.00457,
+    "entropy": 3.19886,
+    "approx_kl": 0.00479,
+    "clip_frac": 0.03127,
+    "epochs_run": 4,
+    "explained_variance": 0.86423,
+    "logp_drift": 6.67572021484375e-06,
+    "collect_s": 0.44,
+    "update_s": 0.28,
+    "decisions_per_s": 17436.2,
+    "mem_available_gb": 221.3,
+    "trainer_rss_gb": 0.78,
+    "workers_rss_mb": 349.4,
+    "wall_s": 1869.9
+  }
+}
