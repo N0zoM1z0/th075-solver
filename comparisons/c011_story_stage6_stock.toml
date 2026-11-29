@@ -1,0 +1,18 @@
+# Yukari's stage after the stock curriculum: E025 against E016.
+name = "C011-story-stage6-stock"
+purpose = "E025 and E016 on stage 6 from the start (two stock), 60 episodes each, sampled and greedy"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["sampled", "greedy"]
+
+[[entry]]
+label = "E016 final, stage 6"
+run = "story-walls-dealt"
+checkpoint = "final"
+story_stage = 6
+
+[[entry]]
+label = "E025 final, stage 6"
+run = "story-stage6-stock"
+checkpoint = "final"
+story_stage = 6
