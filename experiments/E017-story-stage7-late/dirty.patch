@@ -1,0 +1,9 @@
+diff --git a/experiments/index.tsv b/experiments/index.tsv
+index 340a239..f2d186d 100644
+--- a/experiments/index.tsv
++++ b/experiments/index.tsv
+@@ -14,3 +14,4 @@ E012	story-late-rounds-v3	2026-11-29	stopped: signal 15	ba9ca01242	4da73f6f2b3c
+ E013	story-late-rounds-refill	2026-11-29	stopped: signal 15	72d9f35395	f779708843e6	Late-round curriculum on Story stages 5-7 with P1 refilled at mid-stage starts (training only), warm start from E012	2	5	3	7910400	0.52	0.17			stopped at 7.9M: refill; last cards 50-57%; Yukari 2-left and Suika 3-left stay at 0 (policy learns to hide)
+ E014	story-walls-dealt	2026-11-29	failed: worker startup	b0acfda		Story cards Yukari 2-left and Suika 3-left with damage dealt weighted 4x	2		3	0					no warm-up (E013 policy) reached Yukari's last round in 500 attempts; rerun without that start
+ E015	story-early-stages-careful	2026-11-29	completed	b0acfda04e	81a5737a99d8	Story stages 1-4 at Lunatic with lost rounds weighted 3x (stock conservation for 1CC), warm start from E009	2	5	3	14999040	0.45	1.0	1.0	sampled	completed 15M: stages 1-4 100% wins, P1 rounds lost per stages 1-4 6.2 -> 3.8
++E016	story-walls-dealt	2026-11-29	completed	e07b5b0c9a	a8ecb8e44d11	Story cards Yukari 2-left and Suika 3-left with damage dealt weighted 4x, refill, warm start from E013	2	5	3	19998720	1.21	0.4	0.45	sampled
