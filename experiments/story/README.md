@@ -9,6 +9,7 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S002 | E009 for stages 1-4, E012 for 5-7 | 49 | 0 | 3.9 | stage 3: 3, stage 5: 46 |
 | S003 | E015 for 1-4, E019 for 5, E016 for 6, E020 for 7 | 50 | 0 | 5.5 | stage 5: 1, stage 6: 25, stage 7: 24 |
 | S004 | as S003, stock logged | 30 | 0 | 5.2 | stage 3: 1, stage 6: 19, stage 7: 10 |
+| S005 | E015 for 1-2, E024 for 3-4, E023 for 5, E016 greedy for 6, E021 for 7 with E020 for its last card | 30 | **1** | 5.9 | stage 6: 3, stage 7: 26 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -57,3 +58,12 @@ own training cap). E021 wins Suika's stage from its start about a fifth of
 the time with six P1 rounds; double-knockout softlocks ended 5% of runs.
 A 1CC run reaches stage 7 with two rounds plus whatever stock is left (0.4
 on average in S004).
+
+S005 is the first complete Lunatic Story clear without a continue (run 11
+of 30, one process, seed 5,000,011): stock 2, 2, 2, 3, 3, 3, 2 at the
+starts of stages 1-7 (one gained in dialogue before stage 4), one stock
+spent on stage 6 and one on stage 7, which ended with P1 at 509 HP. With the
+members trained under no stock (E023, E024), stages 1-5 spent 0-0.2 stock
+per clear (S004: up to 0.72), 27 of 30 runs reached stage 7, with 1.26
+stock on average (S004: 0.40); stage 7 ended 26 runs, 9 of them in its
+sixth round.
