@@ -68,7 +68,8 @@ static struct {
     int story_refill;         // --story-refill: mid-stage starts give P1 full health and two rounds (training only)
     int trace_damage;         // --trace-damage: log every hit P1 takes in episodes (diagnostics)
     int story_boss_hp;        // --story-boss-hp H: mid-stage starts set the boss's health to H (training only)
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int story_stock;          // --story-stock N: Story episodes start with N stock (training only; -1: as reached)
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -1234,6 +1235,13 @@ static void frame_hook(void) {
         }
         if (g_warm_active) { if (warmup_frame(phase, f0, f1)) return; }
         if (in_battle && phase == PHASE_FIGHTING) {
+            if (opt.story_stage && opt.story_stock >= 0) {
+                // Training-only: with no stock, losing both rounds ends the
+                // episode at the continue prompt, as spending a stock costs a
+                // complete run; the stock is part of the observation.
+                *(volatile int8_t *)(uintptr_t)G_STORY_STOCK = (int8_t)opt.story_stock;
+                logf_("story stock: %d", opt.story_stock);
+            }
             become_zygote();  // returns in the child only
             if (opt.mode == MODE_SELFTEST) { st.active = 1; }
             else { g_in_episode = 1; g_ep_frames = 0; account(f0, f1); }
@@ -1390,6 +1398,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
         else if (!strcmp(a, "--trace-damage")) opt.trace_damage = 1;
         else if (ARG("--story-boss-hp")) opt.story_boss_hp = atoi(v);
+        else if (ARG("--story-stock")) opt.story_stock = atoi(v);
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }

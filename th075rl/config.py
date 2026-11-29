@@ -35,6 +35,9 @@ DEFAULTS = {
         # Training only: mid-stage starts give P1 full health and two rounds
         # (as after a flawless earlier part of the stage); stock stays as reached.
         "story_refill": False,
+        # Training only: Story stock at the start of every episode, cycled over
+        # the workers like story_starts ([] keeps the stock as reached).
+        "story_stock": [],
     },
     # round_lost = None weighs P1's lost rounds like the opponent's (`round`);
     # damage_dealt = None weighs damage dealt like damage taken (`damage`). Story
