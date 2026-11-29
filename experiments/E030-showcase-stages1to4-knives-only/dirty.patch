@@ -1,0 +1,9 @@
+diff --git a/experiments/index.tsv b/experiments/index.tsv
+index 852308b..c0e1422 100644
+--- a/experiments/index.tsv
++++ b/experiments/index.tsv
+@@ -27,3 +27,4 @@ E025	story-stage6-stock	2026-11-29	completed	915b9f469f	b320435eea8d	Story stage
+ E026	story-stage7-stock	2026-11-29	completed	62a046b1ff	3db99bd1779c	Story stage 7 from the start with stock 0-2 (nine workers) and from its later cards, dealt 10x taken 0.5x, warm start from E021	2	5	3	29998080	1.08	0.49	0.2833	sampled	completed 30M: stage 7 from the start with 2 stock 6% -> 19%, 1 stock 1% -> 3% (training)
+ E027	story-stage7-cards-stock0	2026-11-29	stopped: signal 15	6c96766ce7	10b9c3602fef	Story stage 7 from each of Suika's cards (rounds left 7-1) with stock 0 or 1 after refill, dealt 10x taken 0.5x, warm start from E026	2	5	3	14131200	0.5	0.22			stopped at 14M: no start improved (round 6 with stock 0: 0.7 boss rounds cleared); the reward does not ask for dodging Suika's drop (D006)
+ E028	story-stage7-round6	2026-11-29	stopped: signal 15	9e3c738170	d59694272305	Suika's round 6 only (s7r6 member): starts at 6 rounds left with stock 0/0/1, episode won at 5 left, dealt 10x taken 2x round_lost 2, warm start from E026	2	5	3	8463360	0.25	0.51			stopped at 8.5M: round 6 flat (wins 51-54%, entropy ~uniform); a reactive dodge of Suika's drop does not work (scripted tests)
++E029	showcase-stages1to4-knives	2026-11-29	completed	82297b5249	ac514bd6cc72	Showcase: Story stages 1-4 with knife damage weighted 4x (damage_dealt_obj 3), stock 0/0/1, round_lost 3, warm start from E024	2	5	3	14999040	0.48	0.98	1.0	sampled	completed 15M: 60/60 eval; knife share barely moved (stage 1 4->7%, 2 12->11%, 3 25->26%, 4 6->8%); rounds lost fell (stage 2 0.71->0.44)
