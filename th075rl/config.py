@@ -42,6 +42,11 @@ DEFAULTS = {
         # rounds left (0: play the whole stage), for a per-round bundle member
         # (sNrR) that should learn its own cards only.
         "story_end_round": 0,
+        # Training only: after the warm-up (story_starts), P1 stands still until
+        # the boss is in action story_wait_action at a height of at least
+        # story_wait_y (one value per worker, cycled); episodes start there.
+        "story_wait_action": 0,
+        "story_wait_y": [],
     },
     # round_lost = None weighs P1's lost rounds like the opponent's (`round`);
     # damage_dealt = None weighs damage dealt like damage taken (`damage`). Story

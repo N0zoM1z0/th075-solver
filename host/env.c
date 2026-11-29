@@ -74,6 +74,8 @@ static struct {
     const char *trace_state;  // --trace-state FILE: one line per Fighting frame of every battle (diagnostics)
     // (fields below are zero-initialized; keep the positional initializer above in step with the ones before)
     int story_end_round;      // --story-end-round R: an episode is won once the boss has R rounds left (training only)
+    int story_wait_action;    // --story-wait-action A: after the warm-up P1 stands still until the boss is in action A
+    float story_wait_y;       // --story-wait-y Y: ... at height Y or more; episodes start there (training only)
 } opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
@@ -1217,7 +1219,7 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
 // is down to R rounds, and the first attempt that gets there becomes the
 // episode zygote (its parent only waits). An attempt that loses first is
 // discarded.
-static int g_warm_active, g_warm_attempt;
+static int g_warm_active, g_warm_attempt, g_warm_done, g_waited;
 static void warmup_begin(void) {
     const char *err = "";
     if (policy_load(&g_policy, opt.warmup, &err)) FAIL("%s: %s", opt.warmup, err);
@@ -1282,6 +1284,7 @@ static int warmup_frame(int phase, uint32_t f0, uint32_t f1) {
             logf_("story boss hp: %d", opt.story_boss_hp);
         }
         g_warm_active = 0;
+        g_warm_done = 1;
         ep.cur = 0;
         return 0;
     }
@@ -1408,6 +1411,20 @@ static void frame_hook(void) {
             warmup_begin();  // returns in an attempt
         }
         if (g_warm_active) { if (warmup_frame(phase, f0, f1)) return; }
+        if (g_warm_done && opt.story_wait_action && !g_waited && in_battle) {
+            // Training-only: episodes start at a chosen moment of a boss
+            // pattern (e.g. Suika's rise before her drop, action 740) with P1
+            // standing still (no input) since the warm-up ended. Losing the
+            // run meanwhile discards the attempt like a lost warm-up.
+            static uint32_t wait_frames;
+            if (RD8(f0 + F_ROUNDS) <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT || story_stalled(phase)) _exit(75);
+            if (++wait_frames > 20000) FAIL("boss never reached action %d at height %.0f", opt.story_wait_action, opt.story_wait_y);
+            if (phase != PHASE_FIGHTING || !(RD16(f1 + A_ACTION) == opt.story_wait_action && RDF(f1 + A_Y) >= opt.story_wait_y))
+                return;
+            g_waited = 1;
+            logf_("story wait: boss action %d at height %.0f after %u frames; P1 hp %d rounds %d", RD16(f1 + A_ACTION),
+                  RDF(f1 + A_Y), wait_frames, RD16(f0 + F_HEALTH), RD8(f0 + F_ROUNDS));
+        }
         if (in_battle && phase == PHASE_FIGHTING) {
             if (opt.story_stage && opt.story_stock >= 0) {
                 // Training-only: with no stock, losing both rounds ends the
@@ -1572,6 +1589,8 @@ int main(int argc, char **argv) {
         else if (ARG("--story-run")) { opt.mode = MODE_STORY_RUN; opt.story_run = atoi(v); }
         else if (ARG("--story-round")) opt.story_round = atoi(v);
         else if (ARG("--story-end-round")) opt.story_end_round = atoi(v);
+        else if (ARG("--story-wait-action")) opt.story_wait_action = atoi(v);
+        else if (ARG("--story-wait-y")) opt.story_wait_y = atof(v);
         else if (ARG("--warmup-weights")) opt.warmup = v;
         else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
         else if (!strcmp(a, "--trace-damage")) opt.trace_damage = 1;
@@ -1603,6 +1622,7 @@ int main(int argc, char **argv) {
     if (opt.mode == MODE_STORY_RUN && !opt.story_stage) opt.story_stage = 1;
     if (opt.story_round && (!opt.story_stage || !opt.warmup)) { fprintf(stderr, "--story-round needs --story-stage and --warmup-weights\n"); return 2; }
     if (opt.story_end_round && (opt.mode != MODE_ENV || !opt.story_stage)) { fprintf(stderr, "--story-end-round is for Story training episodes\n"); return 2; }
+    if (opt.story_wait_action && !opt.story_round) { fprintf(stderr, "--story-wait-action needs --story-round\n"); return 2; }
     runtime_set_frame_hook(frame_hook);
     if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
     return runtime_run(opt.game_dir);
