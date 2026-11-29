@@ -988,15 +988,24 @@ static struct {
     int lives_at_start, hp_at_start, stock_at_start;
     char log[2048];
 } sr;
-static void story_load_policy(int stage, int opponent) {
+// The bundle's policy for a boss round: policy-stageSS-rRR.bin (stage and
+// boss rounds left), else the stage's, the opponent's, or the default one.
+// Reloaded only when the file changes, so a stage policy plays on across
+// rounds without a per-round member.
+static char g_story_policy_path[1024];
+static void story_load_policy(int stage, int opponent, int boss_rounds) {
     char path[1024];
-    snprintf(path, sizeof path, "%s/policy-stage%02d.bin", opt.bundle, stage);
+    snprintf(path, sizeof path, "%s/policy-stage%02d-r%02d.bin", opt.bundle, stage, boss_rounds);
+    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-stage%02d.bin", opt.bundle, stage);
     if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-opp%02d.bin", opt.bundle, opponent);
     if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-default.bin", opt.bundle);
+    if (!strcmp(path, g_story_policy_path)) return;
     const char *err = "";
     if (g_policy_version != 0xffffffffu) policy_free(&g_policy);
     if (policy_load(&g_policy, path, &err)) FAIL("%s: %s", path, err);
     g_policy_version = 0;
+    snprintf(g_story_policy_path, sizeof g_story_policy_path, "%s", path);
+    logf_("story stage %d, boss rounds %d: policy %s", stage, boss_rounds, strrchr(path, '/') + 1);
 }
 static void story_finish(const char *status) {
     fprintf(stderr, "story %u: %s after %d/7 stages; %s\n", ep.episode, status, sr.stages_cleared, sr.log);
@@ -1019,9 +1028,9 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         ep.cur = 0;
         ep.decisions = 0;
         g_last_action = -1;
-        if (stage >= 1 && stage <= 7) story_load_policy(stage, RD8(G_PLAYER_ID + 1));
     }
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+    if (stage >= 1 && stage <= 7 && phase == PHASE_FIGHTING) story_load_policy(stage, RD8(G_PLAYER_ID + 1), r1);
     if (!sr.stage_over && (r0 <= 0 || r1 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT)) {
         sr.stage_over = 1;
         int win = r1 <= 0 && r0 > 0;

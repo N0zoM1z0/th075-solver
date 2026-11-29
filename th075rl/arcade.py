@@ -40,7 +40,11 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict 
     if default:
         members.append(("policy-default.bin", "default", Path(default)))
     members += [(f"policy-opp{o:02d}.bin", str(o), Path(c)) for o, c in per_opponent.items()]
-    members += [(f"policy-stage{s:02d}.bin", f"s{s}", Path(c)) for s, c in (per_stage or {}).items()]
+    for key, c in (per_stage or {}).items():
+        # "7" (a stage) or "7r1" (a stage and the boss's rounds left)
+        st, _, rounds = str(key).partition("r")
+        name = f"policy-stage{int(st):02d}" + (f"-r{int(rounds):02d}" if rounds else "") + ".bin"
+        members.append((name, f"s{key}", Path(c)))
     loaded = [(name, key, path, *load_checkpoint(path)) for name, key, path in members]
     target = max(ck["model_shape"]["obs_dim"] for *_, ck in loaded)
     manifest = {}
@@ -178,7 +182,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--default", type=Path, help="checkpoint used for opponents without their own policy")
     ap.add_argument("--policy", action="append", default=[], metavar="OPP=CHECKPOINT",
-                    help="per-opponent policy; sN=CHECKPOINT selects Story stage N")
+                    help="per-opponent policy; sN=CHECKPOINT selects Story stage N, sNrR=CHECKPOINT stage N "
+                         "while the boss has R rounds left")
     ap.add_argument("--story", action="store_true", help="complete Story runs from stage 1 instead of Arcade")
     ap.add_argument("--runs", type=int, default=20)
     ap.add_argument("--processes", type=int, default=4)
@@ -192,7 +197,7 @@ def main():
     args = ap.parse_args()
     pairs = [p.split("=", 1) for p in args.policy]
     per = {int(k): Path(v) for k, v in pairs if not k.startswith("s")}
-    per_stage = {int(k[1:]): Path(v) for k, v in pairs if k.startswith("s")}
+    per_stage = {k[1:]: Path(v) for k, v in pairs if k.startswith("s")}
     if not args.default and not per and not per_stage:
         ap.error("give --default and/or --policy")
     args.out.mkdir(parents=True, exist_ok=True)
