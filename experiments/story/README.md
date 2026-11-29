@@ -40,10 +40,20 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 
 | Id | Stage 7 policies | Runs | Cleared | Failures by boss rounds left (6..1) |
 | --- | --- | ---: | ---: | --- |
-| D001 | E017, E020 for the last card | 30 | 0 | 4, 4, 5, 11, 1, 3 |
-| D002 | E021 at 1,200 updates, E020 for the last card | 30 | 0 | 0, 2, 8, 6, 3, 8 |
+| D001 | E017, E020 for the last card | 30 | 2 | 4, 4, 5, 11, 1, 3 |
+| D002 | E021 at 1,200 updates, E020 for the last card | 30 | 3 | 0, 2, 8, 6, 3, 8 |
+| D003 | E021 | 60 | 11 | 3, 7, 10, 9, 3, 17 (3 softlocks) |
+| D004 | E021, E020 for the last card | 60 | 14 | 3, 7, 10, 9, 3, 14 (3 softlocks) |
+| D005 | E021, episode_progress fed as in training | 30 | 6 | 1, 1, 4, 5, 5, 8 |
 
-With six P1 rounds (two plus two stock) neither bundle clears Suika's eight
-rounds; E021's whole-stage training gets 8 of 30 runs to the last card
-against 3 of 30 for E017. A 1CC run reaches stage 7 with two rounds plus
-whatever stock is left (0.4 on average in S004).
+Clears were first counted as failures: a run from the start-stage menu ends
+at a prompt (phase 12, like the continue prompt) after its last stage, and
+the runner took that prompt for a lost run. The counts above come from each
+run's stage result (`cleared_corrected` in the files); the runner now ends
+such runs as cleared. Up to D004 the runner also left `episode_progress` at
+0, which training never shows a policy past a stage's first frame; D005 on
+is fed as in training (frames since the member took over, normalized by its
+own training cap). E021 wins Suika's stage from its start about a fifth of
+the time with six P1 rounds; double-knockout softlocks ended 5% of runs.
+A 1CC run reaches stage 7 with two rounds plus whatever stock is left (0.4
+on average in S004).

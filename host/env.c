@@ -364,6 +364,17 @@ static void put_object_slot(ObsBuilder *b0, int i, const ObjRef *refs, int n, fl
 
 static int g_last_action = -1;
 static uint32_t g_ep_frames;
+// Frames that normalize episode_progress: the episode cap the playing policy
+// was trained with (bundle members carry it in "<member>.frames"), else ours.
+static uint32_t g_obs_max_frames;
+static void member_frames(const char *policy_path) {
+    char p[1100];
+    snprintf(p, sizeof p, "%s.frames", policy_path);
+    FILE *f = fopen(p, "r");
+    unsigned v = 0;
+    if (f) { if (fscanf(f, "%u", &v) != 1) v = 0; fclose(f); }
+    g_obs_max_frames = v;
+}
 static int g_obj_total;  // objects seen at the last observation (diagnostics)
 static void build_obs(float *o, char (*names)[32]) {
     ObsBuilder b = {o, 0, names};
@@ -384,7 +395,8 @@ static void build_obs(float *o, char (*names)[32]) {
     for (int i = 0; i < NOBJ; i++) put_object_slot(&b, i, refs, n, sx, sy, dir);
     put(&b, "dist_x", fabsf(RDF(f1 + A_X) - sx) / 640);
     put(&b, "dist_y", (RDF(f1 + A_Y) - sy) / 240);
-    put(&b, "episode_progress", (float)g_ep_frames / (float)opt.max_episode_frames);
+    put(&b, "episode_progress",
+        fminf((float)g_ep_frames / (float)(g_obs_max_frames ? g_obs_max_frames : (uint32_t)opt.max_episode_frames), 1.0f));
     // Version 3: more object slots, then counts of the opponent's objects with an
     // attack box in an 8x6 grid around P1: 160-pixel columns from -640 to +640
     // along P1's facing, 80-pixel rows from -40 to +440 relative to P1.
@@ -869,7 +881,7 @@ static void playback_frame(int scene, uint32_t owner, int phase, uint32_t f0, ui
 // <bundle>/policy-opp<id>.bin (or policy-default.bin). An Arcade loss ends the
 // run (the game offers no continue); either way the run is saved as a replay.
 static struct {
-    int active, stage, match_over, done_matches, lost, saw_name_entry, post_frames;
+    int active, stage, match_over, done_matches, lost, saw_name_entry, post_frames, fighting;
     uint32_t match_frames;
     char log[2048];
 } arc;
@@ -881,6 +893,7 @@ static void arcade_load_policy(int opponent) {
     if (g_policy_version != 0xffffffffu) policy_free(&g_policy);
     if (policy_load(&g_policy, path, &err)) FAIL("%s: %s", path, err);
     g_policy_version = 0;
+    member_frames(path);
 }
 static void arcade_finish(const char *status) {
     char path[600];
@@ -903,11 +916,16 @@ static void arcade_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint
         arc.stage = stage;
         arc.match_over = 0;
         arc.match_frames = 0;
+        arc.fighting = 0;
+        g_ep_frames = 0;
         ep.cur = 0;
         ep.decisions = 0;
         g_last_action = -1;
         arcade_load_policy(RD8(G_PLAYER_ID + 1));
     }
+    // episode_progress as in training: every frame from the match's first Fighting frame.
+    if (phase == PHASE_FIGHTING) arc.fighting = 1;
+    if (arc.fighting) g_ep_frames++;
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
     if (!arc.match_over && (r0 <= 0 || r1 <= 0)) {
         arc.match_over = 1;
@@ -1006,6 +1024,8 @@ static void story_load_policy(int stage, int opponent, int boss_rounds) {
     if (g_policy_version != 0xffffffffu) policy_free(&g_policy);
     if (policy_load(&g_policy, path, &err)) FAIL("%s: %s", path, err);
     g_policy_version = 0;
+    member_frames(path);
+    g_ep_frames = 0;  // episode_progress restarts with each member, as its training episodes did
     snprintf(g_story_policy_path, sizeof g_story_policy_path, "%s", path);
     char marker[1100];
     snprintf(marker, sizeof marker, "%s.greedy", path);
@@ -1013,13 +1033,17 @@ static void story_load_policy(int stage, int opponent, int boss_rounds) {
     logf_("story stage %d, boss rounds %d: policy %s%s", stage, boss_rounds, strrchr(path, '/') + 1,
           g_member_greedy ? " (greedy)" : "");
 }
+static int g_story_scene, g_story_phase;  // where the run stood when it ended (diagnostics)
 static void story_finish(const char *status) {
+    logf_("story run %u ends: %s at scene %d phase %d stage %d", ep.episode, status, g_story_scene, g_story_phase,
+          RD8(G_STAGE));
     fprintf(stderr, "story %u: %s after %d/7 stages; %s\n", ep.episode, status, sr.stages_cleared, sr.log);
     _exit(0);
 }
 static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint32_t f1) {
     if (sr.stages_cleared >= 8 - opt.story_stage && (scene == SCENE_BATTLE_ENDING || scene == SCENE_CREDITS || ++sr.ending_frames > 30000))
         story_finish("cleared");
+    g_story_scene = scene; g_story_phase = phase;
     int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
     if (!in_battle) { navigate(scene, owner); return; }
     int stage = RD8(G_STAGE);
@@ -1031,11 +1055,13 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         sr.lives_at_start = RD8(f0 + F_ROUNDS);
         sr.hp_at_start = RD16(f0 + F_HEALTH);
         sr.stock_at_start = RD8(G_STORY_STOCK);
+        g_story_policy_path[0] = 0;  // reload at the first Fighting frame: progress restarts per stage
         ep.cur = 0;
         ep.decisions = 0;
         g_last_action = -1;
     }
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+    if (g_story_policy_path[0]) g_ep_frames++;  // every frame once the stage's member plays
     if (stage >= 1 && stage <= 7 && phase == PHASE_FIGHTING) story_load_policy(stage, RD8(G_PLAYER_ID + 1), r1);
     if (!sr.stage_over && (r0 <= 0 || r1 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT)) {
         sr.stage_over = 1;
@@ -1047,6 +1073,10 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
                  sr.stage_frames, sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK), r1);
         if (!win) story_finish("failed");
         sr.stages_cleared++;
+        // A run from the start-stage menu shows a prompt (phase 12, like the
+        // continue prompt) after its last stage instead of the ending: it is
+        // cleared once its stages are won.
+        if (opt.story_stage > 1 && sr.stages_cleared >= 8 - opt.story_stage) story_finish("cleared");
     }
     // Safety net over every battle frame of the stage, not only Fighting ones,
     // and the known softlock (see story_stalled): either ends the run.

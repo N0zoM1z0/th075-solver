@@ -59,6 +59,8 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict 
             manifest.setdefault("binary", str(binary_for_checkpoint(path, ck)))
         model.export(dest / name, 0)
         manifest[key] = str(path)
+        # The episode cap the member was trained with normalizes episode_progress in the runner.
+        (dest / (name + ".frames")).write_text(f"{ck['config']['env']['max_episode_frames']}\n")
         if key in greedy:  # the runner plays this member greedily
             (dest / (name + ".greedy")).touch()
             manifest.setdefault("greedy", []).append(key)

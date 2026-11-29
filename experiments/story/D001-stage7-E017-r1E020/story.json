@@ -681,5 +681,7 @@
     "72000",
     "--out",
     "experiments/story/D001-stage7-E017-r1E020"
-  ]
+  ],
+  "cleared_corrected": 2,
+  "correction": "runs from the start-stage menu end at a prompt (phase 12) after their last stage, which the runner then counted as failed; cleared_corrected counts runs that won stage 7"
 }
