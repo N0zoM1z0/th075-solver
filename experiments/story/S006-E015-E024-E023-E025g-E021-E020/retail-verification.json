@@ -1,106 +1,351 @@
 {
-  "replay": "replays/story-p0-r2.rep",
-  "game": "retail th075.exe under Wine (th075rl.retail)",
-  "stages": [
+  "game": "retail th075.exe v1.11 under Wine (python -m th075rl.retail <replay> --matches 7)",
+  "replays": [
     {
-      "stage": 1,
-      "boss": "Reimu",
-      "run": {
-        "p1_hp": 1607,
-        "p1_rounds": 2
-      },
-      "retail": {
-        "p1_hp": 1607,
-        "p1_rounds": 2,
-        "outcome": "win"
-      },
-      "match": true
+      "replay": "replays/story-p0-r2.rep",
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "host_p1_hp": 1607,
+          "retail_p1_hp": 1607,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "host_p1_hp": 9056,
+          "retail_p1_hp": 9056,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "host_p1_hp": 7120,
+          "retail_p1_hp": 7120,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "host_p1_hp": 5466,
+          "retail_p1_hp": 5466,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "host_p1_hp": 2082,
+          "retail_p1_hp": 2082,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "host_p1_hp": 3525,
+          "retail_p1_hp": 3525,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "host_p1_hp": 2292,
+          "retail_p1_hp": 2292,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        }
+      ]
     },
     {
-      "stage": 2,
-      "boss": "Alice",
-      "run": {
-        "p1_hp": 9056,
-        "p1_rounds": 1
-      },
-      "retail": {
-        "p1_hp": 9056,
-        "p1_rounds": 1,
-        "outcome": "win"
-      },
-      "match": true
+      "replay": "replays/story-p3-r2.rep",
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "host_p1_hp": 5779,
+          "retail_p1_hp": 5779,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "host_p1_hp": 2521,
+          "retail_p1_hp": 2521,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "host_p1_hp": 2494,
+          "retail_p1_hp": 2494,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "host_p1_hp": 6866,
+          "retail_p1_hp": 6866,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "host_p1_hp": 3539,
+          "retail_p1_hp": 3539,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "host_p1_hp": 5086,
+          "retail_p1_hp": 5086,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "host_p1_hp": 7172,
+          "retail_p1_hp": 7172,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        }
+      ]
     },
     {
-      "stage": 3,
-      "boss": "Marisa",
-      "run": {
-        "p1_hp": 7120,
-        "p1_rounds": 1
-      },
-      "retail": {
-        "p1_hp": 7120,
-        "p1_rounds": 1,
-        "outcome": "win"
-      },
-      "match": true
+      "replay": "replays/story-p11-r2.rep",
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "host_p1_hp": 9653,
+          "retail_p1_hp": 9653,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "host_p1_hp": 8350,
+          "retail_p1_hp": 8350,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "host_p1_hp": 4018,
+          "retail_p1_hp": 4018,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "host_p1_hp": 7120,
+          "retail_p1_hp": 7120,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "host_p1_hp": 7682,
+          "retail_p1_hp": 7682,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "host_p1_hp": 3861,
+          "retail_p1_hp": 3861,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "host_p1_hp": 9980,
+          "retail_p1_hp": 9980,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        }
+      ]
     },
     {
-      "stage": 4,
-      "boss": "Youmu",
-      "run": {
-        "p1_hp": 5466,
-        "p1_rounds": 2
-      },
-      "retail": {
-        "p1_hp": 5466,
-        "p1_rounds": 2,
-        "outcome": "win"
-      },
-      "match": true
+      "replay": "replays/story-p12-r3.rep",
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "host_p1_hp": 5790,
+          "retail_p1_hp": 5790,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "host_p1_hp": 4610,
+          "retail_p1_hp": 4610,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "host_p1_hp": 1086,
+          "retail_p1_hp": 1086,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "host_p1_hp": 1661,
+          "retail_p1_hp": 1661,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "host_p1_hp": 4624,
+          "retail_p1_hp": 4624,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "host_p1_hp": 509,
+          "retail_p1_hp": 509,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "host_p1_hp": 1741,
+          "retail_p1_hp": 1741,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        }
+      ]
     },
     {
-      "stage": 5,
-      "boss": "Yuyuko",
-      "run": {
-        "p1_hp": 2082,
-        "p1_rounds": 1
-      },
-      "retail": {
-        "p1_hp": 2082,
-        "p1_rounds": 1,
-        "outcome": "win"
-      },
-      "match": true
-    },
-    {
-      "stage": 6,
-      "boss": "Yukari",
-      "run": {
-        "p1_hp": 3525,
-        "p1_rounds": 2
-      },
-      "retail": {
-        "p1_hp": 3525,
-        "p1_rounds": 2,
-        "outcome": "win"
-      },
-      "match": true
-    },
-    {
-      "stage": 7,
-      "boss": "Suika",
-      "run": {
-        "p1_hp": 2292,
-        "p1_rounds": 1
-      },
-      "retail": {
-        "p1_hp": 2292,
-        "p1_rounds": 1,
-        "outcome": "win"
-      },
-      "match": true
+      "replay": "replays/story-p14-r2.rep",
+      "identical": true,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "host_p1_hp": 5870,
+          "retail_p1_hp": 5870,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "host_p1_hp": 4920,
+          "retail_p1_hp": 4920,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "host_p1_hp": 2517,
+          "retail_p1_hp": 2517,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "host_p1_hp": 944,
+          "retail_p1_hp": 944,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "host_p1_hp": 2607,
+          "retail_p1_hp": 2607,
+          "host_p1_rounds": 2,
+          "retail_p1_rounds": 2,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "host_p1_hp": 5040,
+          "retail_p1_hp": 5040,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "host_p1_hp": 1586,
+          "retail_p1_hp": 1586,
+          "host_p1_rounds": 1,
+          "retail_p1_rounds": 1,
+          "retail_outcome": "win"
+        }
+      ]
     }
   ],
-  "identical": true,
-  "seconds": 1151.2
+  "identical": 5
 }

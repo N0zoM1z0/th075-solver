@@ -80,3 +80,7 @@ frames; the other two desynchronize at stage 4 through Youmu's AI
 consuming a recorded random sample (docs/STORY.md). S005's clear could not
 be replayed: it was played before these runner changes, and with the
 earlier shared heap a run depended on how the host was built.
+
+All five replays that reproduce natively also reproduce on the retail game
+under Wine: every stage won with P1's health and rounds at each stage's end
+identical to the host (`retail-verification.json`).

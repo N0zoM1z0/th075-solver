@@ -58,9 +58,9 @@ Later the same day a complete Lunatic Arcade clear from A006 (ten matches,
 one record each) played back on retail with every match won and P1's
 remaining health identical to the host in all ten
 (`experiments/arcade/A006-E007-plus-suika-lunatic/retail-check.json`).
-On November 29, 2026 a complete Lunatic Story 1CC (S006, run p0-r2; seven
-stages, one replay) played back on retail with every stage won and P1's
-health at each stage's end identical to the host
+On November 29, 2026 five complete Lunatic Story 1CCs from S006 (seven
+stages each, one replay per run) played back on retail with every stage won
+and P1's health and rounds at each stage's end identical to the host
 (`experiments/story/S006-E015-E024-E023-E025g-E021-E020/retail-verification.json`).
 This is evidence, not proof, of frame-exact equivalence; Windows playback has
 not been checked yet.
