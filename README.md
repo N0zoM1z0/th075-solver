@@ -7,6 +7,11 @@ The goal is a policy that clears 1P modes at Lunatic.
 > **Sakuya clears Lunatic Arcade in 50 of 50 runs** (500 of 500 matches, random
 > opponent order) with one shared policy plus a Suika fine-tune, trained with
 > PPO in about 2.2 hours on 16 CPU cores (E002 → E007 → E008). See [Results](#results).
+>
+> **Sakuya clears Lunatic Story without a continue in 7 of 60 runs** (S006)
+> with a bundle of per-stage policies, and the replay of one of those runs
+> plays back identically, stage by stage, on the unmodified game under Wine.
+> See [Story](#story).
 
 The agent is a reactive policy trained with reinforcement learning. It acts
 from the current game state only; it does not search or look ahead.
@@ -75,9 +80,32 @@ keyed by opponent id.
 Replays from the host replay identically on the unmodified executable under
 Wine: three E001 matches and a full ten-match Lunatic Arcade clear from A006
 ended with exactly the host's health in every match (see
-[docs/HOST.md](docs/HOST.md#retail-equivalence)). All training used VS COM;
-Story mode, whose bosses use separate card AI and difficulty-scaled spell
-patterns, is not covered yet.
+[docs/HOST.md](docs/HOST.md#retail-equivalence)).
+
+## Story
+
+Lunatic Story for Sakuya (seven bosses, 37 boss rounds, most of them spell
+cards; [docs/STORY.md](docs/STORY.md)) is cleared without a continue (1CC)
+by a bundle of per-stage policies, Suika's last card with its own member
+([experiments/story/](experiments/story/README.md)):
+
+| Stages | Policy | What it took |
+| --- | --- | --- |
+| 1-2 | E015 | stage-start episodes with lost rounds 3x |
+| 3-4 | E024 | episodes started with no stock (losing both rounds ends them) |
+| 5 | E023 | as E024 |
+| 6 | E025 (greedy) | stock curriculum 0/1/1/2; E016 broke its uncleared card with damage dealt 4x |
+| 7 | E021, E020 for the last card | mid-stage starts at Suika's cards, boss health set to card phases, damage dealt 10x and taken 0.5x |
+
+In S006, 7 of 60 complete runs from stage 1 cleared (11.7%). The replay of
+run p0-r2 played back on the retail game under Wine with every stage won and
+P1's health at each stage's end identical to the host (1607, 9056, 7120,
+5466, 2082, 3525, 2292;
+`experiments/story/S006-E015-E024-E023-E025g-E021-E020/retail-verification.json`).
+Making that possible took a deterministic host (the game's heap in an arena
+of its own), dialogue advanced as playback advances it, and runs whose
+replay the game can play back: Youmu's AI consumes a recorded random sample
+only while recording, which desynchronizes two of the seven clears.
 
 ## Experiments
 

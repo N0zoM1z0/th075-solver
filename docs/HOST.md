@@ -58,8 +58,29 @@ Later the same day a complete Lunatic Arcade clear from A006 (ten matches,
 one record each) played back on retail with every match won and P1's
 remaining health identical to the host in all ten
 (`experiments/arcade/A006-E007-plus-suika-lunatic/retail-check.json`).
+On November 29, 2026 a complete Lunatic Story 1CC (S006, run p0-r2; seven
+stages, one replay) played back on retail with every stage won and P1's
+health at each stage's end identical to the host
+(`experiments/story/S006-E015-E024-E023-E025g-E021-E020/retail-verification.json`).
 This is evidence, not proof, of frame-exact equivalence; Windows playback has
 not been checked yet.
+
+## Determinism
+
+A native run is a function of the seed, the bundle and the game data only:
+
+- The game's heap (HeapAlloc family) is an arena of its own at 0x20000000
+  with a deterministic size-class allocator, and VirtualAlloc without an
+  address allocates in order from 0x60000000. On glibc's heap, shared with
+  the host, block addresses moved with host allocations and binary size,
+  and the game reads some fields of fresh blocks before writing them: the
+  same Story run cleared with one build and lost at stage 4 with another
+  that differed only by code that never ran.
+- The frame hook runs on a stack of its own.
+
+The retail game has its own heap, so a native run and a retail run from the
+same seed are not expected to agree; replays are: they carry the inputs,
+the CPU's decisions and the recorded random samples.
 
 The game's Arcade playback does not stop after the last record: it loads one
 more battle with no input, in which both fighters stand still. Both the host

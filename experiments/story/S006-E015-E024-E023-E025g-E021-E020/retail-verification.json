@@ -1,0 +1,106 @@
+{
+  "replay": "replays/story-p0-r2.rep",
+  "game": "retail th075.exe under Wine (th075rl.retail)",
+  "stages": [
+    {
+      "stage": 1,
+      "boss": "Reimu",
+      "run": {
+        "p1_hp": 1607,
+        "p1_rounds": 2
+      },
+      "retail": {
+        "p1_hp": 1607,
+        "p1_rounds": 2,
+        "outcome": "win"
+      },
+      "match": true
+    },
+    {
+      "stage": 2,
+      "boss": "Alice",
+      "run": {
+        "p1_hp": 9056,
+        "p1_rounds": 1
+      },
+      "retail": {
+        "p1_hp": 9056,
+        "p1_rounds": 1,
+        "outcome": "win"
+      },
+      "match": true
+    },
+    {
+      "stage": 3,
+      "boss": "Marisa",
+      "run": {
+        "p1_hp": 7120,
+        "p1_rounds": 1
+      },
+      "retail": {
+        "p1_hp": 7120,
+        "p1_rounds": 1,
+        "outcome": "win"
+      },
+      "match": true
+    },
+    {
+      "stage": 4,
+      "boss": "Youmu",
+      "run": {
+        "p1_hp": 5466,
+        "p1_rounds": 2
+      },
+      "retail": {
+        "p1_hp": 5466,
+        "p1_rounds": 2,
+        "outcome": "win"
+      },
+      "match": true
+    },
+    {
+      "stage": 5,
+      "boss": "Yuyuko",
+      "run": {
+        "p1_hp": 2082,
+        "p1_rounds": 1
+      },
+      "retail": {
+        "p1_hp": 2082,
+        "p1_rounds": 1,
+        "outcome": "win"
+      },
+      "match": true
+    },
+    {
+      "stage": 6,
+      "boss": "Yukari",
+      "run": {
+        "p1_hp": 3525,
+        "p1_rounds": 2
+      },
+      "retail": {
+        "p1_hp": 3525,
+        "p1_rounds": 2,
+        "outcome": "win"
+      },
+      "match": true
+    },
+    {
+      "stage": 7,
+      "boss": "Suika",
+      "run": {
+        "p1_hp": 2292,
+        "p1_rounds": 1
+      },
+      "retail": {
+        "p1_hp": 2292,
+        "p1_rounds": 1,
+        "outcome": "win"
+      },
+      "match": true
+    }
+  ],
+  "identical": true,
+  "seconds": 1151.2
+}
