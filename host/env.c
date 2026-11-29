@@ -985,7 +985,7 @@ static int story_stalled(int phase) {
 static struct {
     int active, stage, stage_over, stages_cleared, lost, ending_frames;
     uint32_t stage_frames, battle_frames;
-    int lives_at_start, hp_at_start;
+    int lives_at_start, hp_at_start, stock_at_start;
     char log[2048];
 } sr;
 static void story_load_policy(int stage, int opponent) {
@@ -1015,6 +1015,7 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         sr.battle_frames = 0;
         sr.lives_at_start = RD8(f0 + F_ROUNDS);
         sr.hp_at_start = RD16(f0 + F_HEALTH);
+        sr.stock_at_start = RD8(G_STORY_STOCK);
         ep.cur = 0;
         ep.decisions = 0;
         g_last_action = -1;
@@ -1024,19 +1025,20 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
     if (!sr.stage_over && (r0 <= 0 || r1 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT)) {
         sr.stage_over = 1;
         int win = r1 <= 0 && r0 > 0;
-        // stage:boss:result:P1 hp at end:frames:P1 hp at start:P1 rounds at start:P1 rounds at end
-        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:%s:%d:%u:%d:%d:%d",
+        // stage:boss:result:P1 hp at end:frames:P1 hp at start:P1 rounds at start:P1 rounds at end:
+        // stock at start:stock at end
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:%s:%d:%u:%d:%d:%d:%d:%d",
                  sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), win ? "clear" : "fail", RD16(f0 + F_HEALTH),
-                 sr.stage_frames, sr.hp_at_start, sr.lives_at_start, r0);
+                 sr.stage_frames, sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK));
         if (!win) story_finish("failed");
         sr.stages_cleared++;
     }
     // Safety net over every battle frame of the stage, not only Fighting ones,
     // and the known softlock (see story_stalled): either ends the run.
     if (++sr.battle_frames > 3u * (uint32_t)opt.max_episode_frames || story_stalled(phase)) {
-        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:stuck:%d:%u:%d:%d:%d",
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:stuck:%d:%u:%d:%d:%d:%d:%d",
                  sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), RD16(f0 + F_HEALTH), sr.stage_frames,
-                 sr.hp_at_start, sr.lives_at_start, r0);
+                 sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK));
         story_finish("stuck");
     }
     if (sr.stage_over || phase != PHASE_FIGHTING) {
@@ -1049,9 +1051,9 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         return;
     }
     if (++sr.stage_frames > (uint32_t)opt.max_episode_frames) {
-        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:timeout:%d:%u:%d:%d:%d",
+        snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:timeout:%d:%u:%d:%d:%d:%d:%d",
                  sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), RD16(f0 + F_HEALTH), sr.stage_frames,
-                 sr.hp_at_start, sr.lives_at_start, r0);
+                 sr.hp_at_start, sr.lives_at_start, r0, sr.stock_at_start, RD8(G_STORY_STOCK));
         story_finish("timeout");
     }
     int facing = RD8(f0 + A_FACING);

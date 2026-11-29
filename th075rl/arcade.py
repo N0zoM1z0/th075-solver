@@ -86,24 +86,32 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
                     continue
                 stages = []
                 for tok in m.group(4).split():
-                    st, boss, res, hp, frames, hp0, lives0, lives1 = tok.split(":")
-                    stages.append({"stage": int(st), "boss": NAMES[int(boss)], "result": res, "p1_hp_end": int(hp),
-                                   "frames": int(frames), "p1_hp_start": int(hp0), "p1_rounds_start": int(lives0),
-                                   "p1_rounds_end": int(lives1)})
+                    f = tok.split(":")
+                    st, boss, res, hp, frames, hp0, lives0, lives1 = f[:8]
+                    stage = {"stage": int(st), "boss": NAMES[int(boss)], "result": res, "p1_hp_end": int(hp),
+                             "frames": int(frames), "p1_hp_start": int(hp0), "p1_rounds_start": int(lives0),
+                             "p1_rounds_end": int(lives1)}
+                    if len(f) >= 10:  # newer runners also log the Story stock
+                        stage.update(stock_start=int(f[8]), stock_end=int(f[9]))
+                    stages.append(stage)
                 results.append({"process": i, "run": int(m.group(1)), "status": m.group(2),
                                 "stages_cleared": int(m.group(3)), "stages": stages})
     n = len(results)
     reached = collections.Counter()
     failed_at = collections.Counter()
+    stock = collections.defaultdict(list)
     for r in results:
         for s in r["stages"]:
             reached[s["stage"]] += 1
             if s["result"] != "clear":
                 failed_at[s["stage"]] += 1
+            if "stock_start" in s:
+                stock[s["stage"]].append(s["stock_start"])
     return {"runs": n, "cleared": sum(r["status"] == "cleared" for r in results),
             "clear_rate": round(sum(r["status"] == "cleared" for r in results) / n, 4) if n else 0.0,
             "stages_cleared_mean": round(sum(r["stages_cleared"] for r in results) / n, 3) if n else 0.0,
             "runs_reaching_stage": dict(sorted(reached.items())), "failed_at_stage": dict(sorted(failed_at.items())),
+            "stock_at_stage_start_mean": {k: round(sum(v) / len(v), 2) for k, v in sorted(stock.items())},
             "run_list": results}
 
 

@@ -1,0 +1,3692 @@
+{
+  "runs": 50,
+  "cleared": 0,
+  "clear_rate": 0.0,
+  "stages_cleared_mean": 5.46,
+  "runs_reaching_stage": {
+    "1": 50,
+    "2": 50,
+    "3": 50,
+    "4": 50,
+    "5": 50,
+    "6": 49,
+    "7": 24
+  },
+  "failed_at_stage": {
+    "5": 1,
+    "6": 25,
+    "7": 24
+  },
+  "run_list": [
+    {
+      "process": 0,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 6439,
+          "frames": 3069,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 9800,
+          "frames": 3085,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 1971,
+          "frames": 7685,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 244,
+          "frames": 5414,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6299,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 14800,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9194,
+          "frames": 1770,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 736,
+          "frames": 3385,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4192,
+          "frames": 8263,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 394,
+          "frames": 6005,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 119,
+          "frames": 7922,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 12972,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 8570,
+          "frames": 1692,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 3757,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 6494,
+          "frames": 9134,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4355,
+          "frames": 6954,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 446,
+          "frames": 12853,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 8340,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 8868,
+          "frames": 1833,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 1017,
+          "frames": 3313,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4448,
+          "frames": 7351,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 5517,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6890,
+          "frames": 8131,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7574,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 7314,
+          "frames": 4702,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 8431,
+          "frames": 4981,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 5767,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 555,
+          "frames": 5232,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6855,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7151,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9559,
+          "frames": 2023,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 170,
+          "frames": 2654,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7120,
+          "frames": 6001,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6640,
+          "frames": 5507,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 7264,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 6320,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9628,
+          "frames": 1799,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5354,
+          "frames": 3067,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4404,
+          "frames": 6873,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3532,
+          "frames": 6413,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3485,
+          "frames": 8353,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 9333,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 1386,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 2017,
+          "frames": 3285,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 3731,
+          "frames": 5763,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8959,
+          "frames": 6455,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3873,
+          "frames": 8635,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 116,
+          "frames": 15521,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7073,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 5683,
+          "frames": 2889,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5978,
+          "frames": 2216,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 3969,
+          "frames": 6265,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 7952,
+          "frames": 7791,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4052,
+          "frames": 7008,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 4684,
+          "frames": 15082,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 11904,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 3358,
+          "frames": 3591,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 7559,
+          "frames": 2117,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 509,
+          "frames": 6022,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4229,
+          "frames": 5793,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2541,
+          "frames": 6670,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1,
+          "frames": 16574,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 13038,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 1414,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 6716,
+          "frames": 3763,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 654,
+          "frames": 5030,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4525,
+          "frames": 5472,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3069,
+          "frames": 9403,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 5787,
+          "frames": 15711,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 9333,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 8379,
+          "frames": 1987,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 6849,
+          "frames": 2500,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 2236,
+          "frames": 5842,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 103,
+          "frames": 5131,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 793,
+          "frames": 5938,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 4054,
+          "frames": 16080,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 15560,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9078,
+          "frames": 1825,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 7170,
+          "frames": 4255,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 5945,
+          "frames": 5940,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2861,
+          "frames": 4794,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5006,
+          "frames": 6607,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7182,
+          "frames": 13039,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16327,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 8134,
+          "frames": 1859,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 8178,
+          "frames": 3989,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4448,
+          "frames": 7112,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 4561,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3634,
+          "frames": 7620,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16722,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 8557,
+          "frames": 1996,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5370,
+          "frames": 5207,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7120,
+          "frames": 7369,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 9350,
+          "frames": 7227,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2688,
+          "frames": 7357,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 6131,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9100,
+          "frames": 1782,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 723,
+          "frames": 5453,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 1799,
+          "frames": 5662,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 62,
+          "frames": 3919,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2237,
+          "frames": 6551,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 302,
+          "frames": 14060,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 21112,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 1626,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 7521,
+          "frames": 6385,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 3759,
+          "frames": 7929,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3534,
+          "frames": 4987,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 1201,
+          "frames": 10930,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7038,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 1515,
+          "frames": 2804,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 1459,
+          "frames": 3756,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 680,
+          "frames": 5570,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6680,
+          "frames": 7329,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3625,
+          "frames": 6682,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1995,
+          "frames": 14503,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 6991,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 1715,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 9056,
+          "frames": 3695,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7074,
+          "frames": 5393,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 946,
+          "frames": 6091,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6582,
+          "frames": 8051,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 9351,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 5774,
+          "frames": 2112,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5101,
+          "frames": 2257,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7074,
+          "frames": 8177,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 9215,
+          "frames": 5777,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6684,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 10983,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 6059,
+          "frames": 2288,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5399,
+          "frames": 6753,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 3477,
+          "frames": 8744,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 977,
+          "frames": 5671,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6398,
+          "frames": 8636,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 4292,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 4001,
+          "frames": 3382,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 6953,
+          "frames": 3651,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 2175,
+          "frames": 7389,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1736,
+          "frames": 6300,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2626,
+          "frames": 8455,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 13378,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9605,
+          "frames": 1868,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 9704,
+          "frames": 3259,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 244,
+          "frames": 5832,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2087,
+          "frames": 5656,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 8609,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 201,
+          "frames": 13378,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 13006,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 8973,
+          "frames": 1906,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 4839,
+          "frames": 4846,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7227,
+          "frames": 5944,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1829,
+          "frames": 5048,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 700,
+          "frames": 7330,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3202,
+          "frames": 16242,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 15523,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 7392,
+          "frames": 3433,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5530,
+          "frames": 2987,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6645,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1811,
+          "frames": 6133,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5657,
+          "frames": 7739,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 13267,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 5633,
+          "frames": 1954,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 7749,
+          "frames": 4024,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 383,
+          "frames": 8210,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8805,
+          "frames": 6884,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4824,
+          "frames": 6152,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 4126,
+          "frames": 14983,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 8006,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 1993,
+          "frames": 3162,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 1145,
+          "frames": 3514,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7074,
+          "frames": 4889,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4345,
+          "frames": 5041,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6613,
+          "frames": 7933,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 4727,
+          "frames": 18191,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7157,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 8556,
+          "frames": 1498,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 7847,
+          "frames": 1784,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4360,
+          "frames": 5784,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8126,
+          "frames": 5414,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4317,
+          "frames": 7269,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 13169,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 697,
+          "frames": 4951,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 8812,
+          "frames": 3365,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 2818,
+          "frames": 5955,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5804,
+          "frames": 5784,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4990,
+          "frames": 7535,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 13184,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 6598,
+          "frames": 3234,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 3247,
+          "frames": 4949,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4540,
+          "frames": 6144,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1545,
+          "frames": 5134,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3174,
+          "frames": 5377,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1,
+          "frames": 18929,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 14162,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 7397,
+          "frames": 2249,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 2010,
+          "frames": 3871,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7120,
+          "frames": 5862,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3464,
+          "frames": 5497,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 8380,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 8767,
+          "frames": 14983,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 11743,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9433,
+          "frames": 1623,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 7989,
+          "frames": 3713,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 1765,
+          "frames": 6037,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6758,
+          "frames": 6724,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 7869,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 12801,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9700,
+          "frames": 2144,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 9550,
+          "frames": 1290,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 5652,
+          "frames": 5190,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3306,
+          "frames": 5496,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 5944,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 8572,
+          "frames": 13432,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 14569,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 7537,
+          "frames": 1891,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 929,
+          "frames": 4143,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 5237,
+          "frames": 5319,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8151,
+          "frames": 5788,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2090,
+          "frames": 8047,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1803,
+          "frames": 16587,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 8533,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 9063,
+          "frames": 2181,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 1374,
+          "frames": 3401,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7120,
+          "frames": 7544,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 7525,
+          "frames": 6442,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2905,
+          "frames": 7145,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16876,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 8086,
+          "frames": 2069,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 1332,
+          "frames": 3078,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 5844,
+          "frames": 5219,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4440,
+          "frames": 4735,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 1853,
+          "frames": 8448,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 376,
+          "frames": 16088,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 8867,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 7927,
+          "frames": 2251,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5529,
+          "frames": 5573,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 2790,
+          "frames": 6964,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 7938,
+          "frames": 5811,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2458,
+          "frames": 6344,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 8194,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 3270,
+          "frames": 3036,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 1009,
+          "frames": 3601,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 6889,
+          "frames": 6313,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8194,
+          "frames": 8631,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 1290,
+          "frames": 6274,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 5719,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 5646,
+          "frames": 2212,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5019,
+          "frames": 3970,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 5823,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2871,
+          "frames": 6360,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5565,
+          "frames": 8582,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1505,
+          "frames": 15191,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 6744,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 2184,
+          "frames": 3493,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 8129,
+          "frames": 3567,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4484,
+          "frames": 5689,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6576,
+          "frames": 4835,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6953,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 5914,
+          "frames": 17958,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7255,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 6836,
+          "frames": 2065,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 6131,
+          "frames": 3494,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 6023,
+          "frames": 5682,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5591,
+          "frames": 5185,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6379,
+          "frames": 6208,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 690,
+          "frames": 15283,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 8954,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 6564,
+          "frames": 2155,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 7019,
+          "frames": 4777,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4470,
+          "frames": 8541,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3855,
+          "frames": 5739,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2334,
+          "frames": 6858,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 14927,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 6212,
+          "frames": 3258,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 7331,
+          "frames": 4144,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4639,
+          "frames": 7254,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 9350,
+          "frames": 5518,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2653,
+          "frames": 9151,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7999,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 5936,
+          "frames": 3068,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 192,
+          "frames": 3531,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 3803,
+          "frames": 8406,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 4752,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 7489,
+          "frames": 7371,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 8244,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 6115,
+          "frames": 2573,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 8568,
+          "frames": 3623,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 3139,
+          "frames": 6709,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5025,
+          "frames": 4399,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5559,
+          "frames": 8191,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 6558,
+          "frames": 19485,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7519,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 4,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 3668,
+          "frames": 3151,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 5266,
+          "frames": 5821,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4496,
+          "frames": 7391,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 7459,
+          "frames": 6452,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 6590,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 3871,
+          "frames": 3264,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 2137,
+          "frames": 4569,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 4448,
+          "frames": 5000,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 655,
+          "frames": 4950,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 7381,
+          "frames": 6584,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 6148,
+          "frames": 15503,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 7148,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 7738,
+          "frames": 3380,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 6212,
+          "frames": 3679,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 6529,
+          "frames": 5629,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 256,
+          "frames": 5692,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4133,
+          "frames": 6191,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7069,
+          "frames": 14620,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 15505,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 5,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 3826,
+          "frames": 2144,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 694,
+          "frames": 6394,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 7120,
+          "frames": 8690,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4702,
+          "frames": 5847,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4396,
+          "frames": 8086,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 9751,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 6,
+      "stages": [
+        {
+          "stage": 1,
+          "boss": "Reimu",
+          "result": "clear",
+          "p1_hp_end": 6428,
+          "frames": 1744,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 2,
+          "boss": "Alice",
+          "result": "clear",
+          "p1_hp_end": 6638,
+          "frames": 2101,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 3,
+          "boss": "Marisa",
+          "result": "clear",
+          "p1_hp_end": 1153,
+          "frames": 5159,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 5801,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2
+        },
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2328,
+          "frames": 7713,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 250,
+          "frames": 17150,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1
+        },
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 11838,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0
+        }
+      ]
+    }
+  ],
+  "policies": {
+    "binary": "/home/yann/yann/touhou/th075-solver/build/host/th075env",
+    "s1": "runs/E015-story-early-stages-careful/checkpoints/final.pt",
+    "s2": "runs/E015-story-early-stages-careful/checkpoints/final.pt",
+    "s3": "runs/E015-story-early-stages-careful/checkpoints/final.pt",
+    "s4": "runs/E015-story-early-stages-careful/checkpoints/final.pt",
+    "s5": "runs/E019-story-stage5/checkpoints/final.pt",
+    "s6": "runs/E016-story-walls-dealt/checkpoints/final.pt",
+    "s7": "runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt",
+    "obs_dim": 510
+  },
+  "difficulty": 3,
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/arcade.py",
+    "--story",
+    "--policy",
+    "s1=runs/E015-story-early-stages-careful/checkpoints/final.pt",
+    "--policy",
+    "s2=runs/E015-story-early-stages-careful/checkpoints/final.pt",
+    "--policy",
+    "s3=runs/E015-story-early-stages-careful/checkpoints/final.pt",
+    "--policy",
+    "s4=runs/E015-story-early-stages-careful/checkpoints/final.pt",
+    "--policy",
+    "s5=runs/E019-story-stage5/checkpoints/final.pt",
+    "--policy",
+    "s6=runs/E016-story-walls-dealt/checkpoints/final.pt",
+    "--policy",
+    "s7=runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt",
+    "--runs",
+    "50",
+    "--processes",
+    "15",
+    "--difficulty",
+    "3",
+    "--max-match-frames",
+    "72000",
+    "--out",
+    "experiments/story/S003-E015-E019-E016-E020"
+  ]
+}

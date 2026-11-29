@@ -7,12 +7,17 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | --- | --- | ---: | ---: | ---: | --- |
 | S001 | E009 for every stage | 30 | 0 | 3.9 | stage 3: 2, stage 5: 27, stage 6: 1 |
 | S002 | E009 for stages 1-4, E012 for 5-7 | 49 | 0 | 3.9 | stage 3: 3, stage 5: 46 |
+| S003 | E015 for 1-4, E019 for 5, E016 for 6, E020 for 7 | 50 | 0 | 5.5 | stage 5: 1, stage 6: 25, stage 7: 24 |
 
-In S002 one run of 50 stalled in StoryRoundRecovery at stage 3: the runner
-pressed A during knockout screens, which can keep P1's round-ready flag
-unset. The runner now presses A only in dialogue and stops a stage after
-three times the episode frame cap; the stalled run was killed and is not
-counted.
+In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
+found later, is a double knockout (docs/STORY.md); the runner now detects
+it and fails the run. The stalled run was killed and is not counted.
+
+S003 is the first bundle whose members win every stage but the last from
+the stage start (C008, C009); half the runs reached stage 7. Stage 6 (E016:
+98% from its start with two stock, 3.35 rounds lost) failed in 25 of the 49
+runs that reached it: a complete run arrives there with less stock. Runs
+from S004 on also log the stock at the start and end of each stage.
 
 Stage results from the start-stage menu overstate a complete run: there
 every stage starts with two stock, while a real run arrives at stage 5 with
