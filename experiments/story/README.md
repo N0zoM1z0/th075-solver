@@ -13,6 +13,7 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S006 | as S005 with E025 (greedy) for 6; new runner | 60 | **7** | 6.1 | stage 6: 1, stage 7: 52 |
 | S007 | as S006 with E026 for 7 (E020 for its last card) | 60 | **11** | 6.2 | stage 6: 1, stage 7: 48 |
 | S008 | as S007 with E020 greedy for the last card | 60 | **14** | 6.2 | stage 6: 1, stage 7: 45 |
+| S009 | as S008 with E029 for 1-4 | 60 | 7 | 6.0 | stage 6: 2, stage 7: 51 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -136,3 +137,12 @@ last card (failures there 12 against 15). Greedy E026 for the rest of
 stage 7 loses at round 6 almost always (D012: 1 of 60 cleared, 59 failures
 at 6 rounds left). The native playback reproduces 9 of the 14 replays
 (five desynchronize at stage 4).
+
+S009 swaps stages 1-4 to E029 (trained with knife damage weighted 4x; it
+lost fewer rounds than E024 from the stage starts): stock spent on stages
+1-4 per clear 0.0, 0.02, 0.12, 0.35 (S008: 0.0, 0.13, 0.07, 0.40), runs
+reach stage 7 with 1.48 stock (S008: 1.49), and 7 of 60 clear. A change in
+an early stage reshuffles every later stage, so S009 is not paired with
+S008 past stage 4; with the same stock at stage 7 the gap in clears is
+chance (60 runs at ~20%: about +-3). Stock reaching stage 7 is the measure
+for changes to stages 1-6.
