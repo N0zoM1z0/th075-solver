@@ -109,6 +109,10 @@ only while recording, which desynchronizes two of the seven clears.
 
 ## Experiments
 
+For the current state, running jobs and next steps see
+[docs/HANDOFF.md](docs/HANDOFF.md).
+
+
 Runs are numbered and recorded under [experiments/](experiments/README.md);
 `experiments/index.tsv` compares them, `experiments/comparisons/` and
 `experiments/arcade/` hold evaluations of existing checkpoints.
