@@ -113,20 +113,63 @@ static void host_path(const char *win, char *out, size_t n) {
 }
 
 // ---------------------------------------------------------------- heap
-// Windows heaps return 8-byte aligned blocks; HeapSize must return the
-// requested size (the CRT relies on it), so keep the size in a header.
-typedef struct { uint32_t size, magic; } HeapHdr;
-#define HEAP_MAGIC 0x48454150u
+// The game's heap is an arena of its own at a fixed address with a
+// deterministic allocator. On glibc's heap, shared with the host, the game's
+// blocks moved with every host allocation and with the size of the host
+// binary, and the game reads some fields of fresh blocks before writing them
+// (leftover data, free-list pointers among it): the same match played out
+// differently depending on how the host was built. Here a block's address
+// and leftover contents depend only on the game's own allocations.
+// Windows heaps return 8-byte aligned blocks and HeapSize must return the
+// requested size (the CRT relies on it): a header keeps both.
+typedef struct { uint32_t size, cls; } HeapHdr;
+#define HEAP_MAGIC 0x48450000u
+#define GAME_HEAP_BASE 0x20000000u
+#define GAME_HEAP_SIZE 0x40000000u
+#define HEAP_CLASSES 96
+static uint8_t *g_heap_top, *g_heap_end;
+static HeapHdr *g_heap_free[HEAP_CLASSES];  // free blocks per class, linked through their first payload word
+static int heap_class(uint32_t n) {         // classes 0-63: 16..1024 bytes in 16s; 64+: powers of two from 2048
+    if (n <= 1024) return n ? (int)((n + 15) / 16) - 1 : 0;
+    int c = 64; uint32_t cap = 2048;
+    while (cap < n) { cap <<= 1; c++; }
+    return c;
+}
+static uint32_t heap_capacity(int c) { return c < 64 ? (uint32_t)(c + 1) * 16 : 2048u << (c - 64); }
+static void heap_init(void) {
+    void *p = mmap((void *)(uintptr_t)GAME_HEAP_BASE, GAME_HEAP_SIZE, PROT_READ | PROT_WRITE,
+                   MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_FIXED_NOREPLACE, -1, 0);
+    if (p != (void *)(uintptr_t)GAME_HEAP_BASE) DIE("game heap: cannot map %#x bytes at %#x", GAME_HEAP_SIZE, GAME_HEAP_BASE);
+    g_heap_top = p; g_heap_end = (uint8_t *)p + GAME_HEAP_SIZE;
+}
 static void *heap_alloc(DWORD flags, DWORD n) {
-    HeapHdr *h = flags & 8 ? calloc(1, sizeof(HeapHdr) + n) : malloc(sizeof(HeapHdr) + n);
-    if (!h) return 0;
-    h->size = n; h->magic = HEAP_MAGIC;
+    if (!g_heap_top) heap_init();
+    int c = heap_class(n);
+    if (c >= HEAP_CLASSES) return 0;
+    HeapHdr *h = g_heap_free[c];
+    if (h) {
+        g_heap_free[c] = *(HeapHdr **)(h + 1);
+    } else {
+        size_t need = sizeof(HeapHdr) + heap_capacity(c);
+        need = (need + 15) & ~(size_t)15;
+        if ((size_t)(g_heap_end - g_heap_top) < need) return 0;
+        h = (HeapHdr *)g_heap_top; g_heap_top += need;
+    }
+    h->size = n; h->cls = HEAP_MAGIC | (uint32_t)c;
+    if (flags & 8) memset(h + 1, 0, n);
     return h + 1;
 }
 static HeapHdr *heap_hdr(void *p) {
     HeapHdr *h = (HeapHdr *)p - 1;
-    if (h->magic != HEAP_MAGIC) DIE("heap: bad block %p", p);
+    if ((h->cls & 0xffff0000u) != HEAP_MAGIC) DIE("heap: bad block %p", p);
     return h;
+}
+static void heap_free(void *p) {
+    HeapHdr *h = heap_hdr(p);
+    int c = (int)(h->cls & 0xffff);
+    h->cls = 0;  // a second free of the block is caught by heap_hdr
+    *(HeapHdr **)(h + 1) = g_heap_free[c];
+    g_heap_free[c] = h;
 }
 
 WINAPI HANDLE k_HeapCreate(DWORD o, DWORD i, DWORD m) { (void)o; (void)i; (void)m; return new_handle(H_HEAP); }
@@ -134,21 +177,23 @@ WINAPI BOOL k_HeapDestroy(HANDLE h) { (void)h; return 1; }
 static HANDLE g_process_heap;
 WINAPI HANDLE k_GetProcessHeap(void) { return g_process_heap; }
 WINAPI void *k_HeapAlloc(HANDLE h, DWORD f, DWORD n) { (void)h; return heap_alloc(f, n); }
-WINAPI BOOL k_HeapFree(HANDLE h, DWORD f, void *p) { (void)h; (void)f; if (p) { heap_hdr(p)->magic = 0; free((HeapHdr *)p - 1); } return 1; }
+WINAPI BOOL k_HeapFree(HANDLE h, DWORD f, void *p) { (void)h; (void)f; if (p) heap_free(p); return 1; }
 WINAPI void *k_HeapReAlloc(HANDLE h, DWORD f, void *p, DWORD n) {
     (void)h;
     if (!p) return heap_alloc(f, n);
     HeapHdr *old = heap_hdr(p);
     uint32_t oldn = old->size;
-    if (f & 0x10) { // HEAP_REALLOC_IN_PLACE_ONLY
-        if (n <= oldn) { old->size = n; return p; }
-        return 0;
+    if (n <= heap_capacity((int)(old->cls & 0xffff))) {  // fits the block
+        if ((f & 8) && n > oldn) memset((char *)p + oldn, 0, n - oldn);
+        old->size = n;
+        return p;
     }
-    HeapHdr *nh = realloc(old, sizeof(HeapHdr) + n);
-    if (!nh) return 0;
-    if ((f & 8) && n > oldn) memset((char *)(nh + 1) + oldn, 0, n - oldn);
-    nh->size = n;
-    return nh + 1;
+    if (f & 0x10) return 0;  // HEAP_REALLOC_IN_PLACE_ONLY
+    void *q = heap_alloc(f, n);
+    if (!q) return 0;
+    memcpy(q, p, oldn);
+    heap_free(p);
+    return q;
 }
 WINAPI DWORD k_HeapSize(HANDLE h, DWORD f, void *p) { (void)h; (void)f; return heap_hdr(p)->size; }
 
@@ -173,8 +218,12 @@ WINAPI void *k_VirtualAlloc(void *addr, DWORD size, DWORD type, DWORD prot) {
         return addr;
     }
     size = (size + 0xffff) & ~0xffffu;
+    // Without an address, allocate from a fixed region in order (as for the
+    // heap: addresses must not depend on the host's own mappings).
+    static uintptr_t next = 0x60000000u;
+    if (!addr) { addr = (void *)next; next += size; }
     void *p = mmap(addr, size, (type & 0x1000) ? prot_of(prot) : PROT_NONE,
-                   MAP_PRIVATE | MAP_ANONYMOUS | (addr ? MAP_FIXED_NOREPLACE : 0), -1, 0);
+                   MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
     return p == MAP_FAILED ? 0 : p;
 }
 WINAPI BOOL k_VirtualFree(void *addr, DWORD size, DWORD type) {
@@ -937,11 +986,27 @@ WINAPI void u_PostQuitMessage(int c) { fprintf(stderr, "[host] PostQuitMessage(%
 uint32_t g_winmain_ebp;
 static void (*g_frame_hook)(void);
 void runtime_set_frame_hook(void (*hook)(void)) { g_frame_hook = hook; }
+// The hook runs on a stack of its own. On the game's stack, the values it
+// leaves below WinMain's frame (return addresses into the host among them)
+// were read back by the game as uninitialized locals, so that changing
+// env.c, even code that never ran, changed how matches played out (a
+// Story run that cleared with one build lost at stage 4 with another).
+static uint8_t g_hook_stack[4u << 20] __attribute__((aligned(16)));
+static void call_hook_on_own_stack(void (*hook)(void)) {
+    __asm__ volatile(
+        "mov %%esp, %%esi\n\t"
+        "mov %[top], %%esp\n\t"
+        "call *%[fn]\n\t"
+        "mov %%esi, %%esp\n\t"
+        :
+        : [top] "r"(g_hook_stack + sizeof g_hook_stack - 16), [fn] "r"(hook)
+        : "eax", "ecx", "edx", "esi", "memory", "cc");
+}
 __attribute__((used)) WINAPI BOOL u_PeekMessageA(void *msg, HANDLE h, UINT a, UINT b, UINT r) {
     (void)msg; (void)h; (void)a; (void)b; (void)r;
     g_frame++;
     memset(g_keys, 0, sizeof g_keys);
-    if (g_frame_hook) g_frame_hook();
+    if (g_frame_hook) call_hook_on_own_stack(g_frame_hook);
     return 0;
 }
 __attribute__((naked)) void peek_trampoline(void) {

@@ -69,7 +69,9 @@ static struct {
     int trace_damage;         // --trace-damage: log every hit P1 takes in episodes (diagnostics)
     int story_boss_hp;        // --story-boss-hp H: mid-stage starts set the boss's health to H (training only)
     int story_stock;          // --story-stock N: Story episodes start with N stock (training only; -1: as reached)
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1};
+    int story_save_replay;    // --story-save-replay: after a clear, go through the ending and save the replay
+    int run_offset;           // --run-offset K: Story/Arcade runs are numbered from K (to replay one run)
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -1003,7 +1005,7 @@ static int story_stalled(int phase) {
 }
 
 static struct {
-    int active, stage, stage_over, stages_cleared, lost, ending_frames;
+    int active, stage, stage_over, stages_cleared, lost, ending_frames, saw_name_entry;
     uint32_t stage_frames, battle_frames;
     int lives_at_start, hp_at_start, stock_at_start;
     char log[2048];
@@ -1037,11 +1039,23 @@ static int g_story_scene, g_story_phase;  // where the run stood when it ended (
 static void story_finish(const char *status) {
     logf_("story run %u ends: %s at scene %d phase %d stage %d", ep.episode, status, g_story_scene, g_story_phase,
           RD8(G_STAGE));
-    fprintf(stderr, "story %u: %s after %d/7 stages; %s\n", ep.episode, status, sr.stages_cleared, sr.log);
+    char rep[600] = "";
+    if (opt.story_save_replay) newest_replay(rep, sizeof rep);
+    fprintf(stderr, "story %u: %s after %d/7 stages; %s%s%s\n", ep.episode, status, sr.stages_cleared, sr.log,
+            rep[0] ? " -> " : "", rep);
     _exit(0);
 }
 static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint32_t f1) {
-    if (sr.stages_cleared >= 8 - opt.story_stage && (scene == SCENE_BATTLE_ENDING || scene == SCENE_CREDITS || ++sr.ending_frames > 30000))
+    if (sr.stages_cleared >= 8 - opt.story_stage && opt.story_save_replay && opt.story_stage == 1) {
+        // A 1CC (no continue used) offers to save the run's replay after the
+        // staff roll: score name entry (if the score ranks), then replay name
+        // entry; A advances every screen and fills both names.
+        if (scene == SCENE_REPLAY_NAME_ENTRY) sr.saw_name_entry = 1;
+        else if (sr.saw_name_entry) story_finish("cleared");
+        if (++sr.ending_frames > 400000) story_finish("cleared (no replay saved)");
+        if (scene != SCENE_BATTLE || phase != PHASE_FIGHTING) { tap(DIK_A); return; }
+    } else if (sr.stages_cleared >= 8 - opt.story_stage &&
+               (scene == SCENE_BATTLE_ENDING || scene == SCENE_CREDITS || ++sr.ending_frames > 30000))
         story_finish("cleared");
     g_story_scene = scene; g_story_phase = phase;
     int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
@@ -1214,7 +1228,7 @@ static void frame_hook(void) {
         if (!sr.active) {
             if (scene != SCENE_TITLE || !owner) { if (g_frame > 20000) FAIL("no title screen"); tap(DIK_A); return; }
             prctl(PR_SET_PDEATHSIG, SIGKILL);
-            for (int i = 0; i < opt.story_run; i++) {
+            for (int i = opt.run_offset; i < opt.run_offset + opt.story_run; i++) {
                 pid_t pid = fork();
                 if (pid == 0) {
                     memset(&ep, 0, sizeof ep);
@@ -1434,6 +1448,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--trace-damage")) opt.trace_damage = 1;
         else if (ARG("--story-boss-hp")) opt.story_boss_hp = atoi(v);
         else if (ARG("--story-stock")) opt.story_stock = atoi(v);
+        else if (!strcmp(a, "--story-save-replay")) opt.story_save_replay = 1;
+        else if (ARG("--run-offset")) opt.run_offset = atoi(v);
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
