@@ -1,0 +1,35 @@
+# Yukari's stage (Story stage 6) with less stock: in complete runs it spends
+# 0.75 stock per clear (S006-S008), the most of stages 1-6. E025 trained it
+# with stock 0/1/1/2; here two thirds of the workers start with none (the
+# 0/0/1 split that cut stages 3-5, E023 and E024). Damage dealt 4x as E025;
+# warm start from E025.
+name = "story-stage6-stock0"
+purpose = "Story stage 6 from the start with stock 0/0/1, damage dealt 4x, warm start from E025"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [6]
+story_stock = [0, 0, 1]
+max_episode_frames = 36000
+n_envs = 15
+seed = 281
+
+[reward]
+damage_dealt = 4.0
+
+[init]
+checkpoint = "runs/E025-story-stage6-stock/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

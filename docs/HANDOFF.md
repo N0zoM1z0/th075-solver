@@ -1,4 +1,4 @@
-# Handoff (November 29, 2026, 16:30 UTC)
+# Handoff (November 29, 2026, updated 17:30 UTC)
 
 State of the project for the next agent: what is done, what is running, how
 to work here, what was learned the hard way, and what to do next.
@@ -11,11 +11,11 @@ with Sakuya, by reinforcement learning (PPO), not by search at play time.
 | Mode | Status | Evidence |
 | --- | --- | --- |
 | Arcade, Lunatic | done: 50/50 runs (A006) | full ten-match clear verified on retail under Wine (docs/HOST.md) |
-| Story, Lunatic | first clears: 7/60 complete runs without a continue (S006, 11.7%) | 5 of the 7 replays play back identically on retail under Wine (`experiments/story/S006-*/retail-verification.json`); the other 2 hit the game's own replay desync (below) |
+| Story, Lunatic | 14/60 complete runs without a continue (S008, 23.3%; S006 7/60, S007 11/60) | S006: 5 of 7 replays identical on retail under Wine (`experiments/story/S006-*/retail-verification.json`); S007: 2 checked, both identical; S008: 9 of 14 reproduce natively, retail checks running (`runs/retail-S008.log`) |
 
-Open owner request (latest message before the handoff): **more varied,
-nicer-looking play** — the replays are mostly close-range fighting and
-Sakuya's knives are hardly used. See "Next steps", item 3.
+Open owner request: **more varied, nicer-looking play** — the replays are
+mostly close-range fighting and Sakuya's knives are hardly used. Damage
+by source is now measured (protocol 4); see "Next steps", item 3.
 
 ## Owner's conventions (follow them)
 
@@ -53,7 +53,7 @@ Sakuya's knives are hardly used. See "Next steps", item 3.
   (native replay check), `retail.py` (Wine replay check), `export.py`.
 - Memory notes (for Claude): `~/.claude/projects/-home-yann-yann-touhou-th075-solver/memory/`.
 
-## The current best Story bundle (S006)
+## The current best Story bundle (S008)
 
 ```
 .venv/bin/python -m th075rl.arcade --story --save-replays \
@@ -63,38 +63,42 @@ Sakuya's knives are hardly used. See "Next steps", item 3.
   --policy s4=runs/E024-story-stages34-stock0/checkpoints/final.pt \
   --policy s5=runs/E023-story-stage5-stock0/checkpoints/final.pt \
   --policy s6=runs/E025-story-stage6-stock/checkpoints/final.pt --greedy-for s6 \
-  --policy s7=runs/E021-story-stage7-whole/checkpoints/final.pt \
-  --policy s7r1=runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt \
+  --policy s7=runs/E026-story-stage7-stock/checkpoints/final.pt \
+  --policy s7r1=runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt --greedy-for s7r1 \
   --runs 60 --processes 15 --difficulty 3 --max-match-frames 72000 \
   --out experiments/story/S00N-...
 ```
 
-Stock spent per cleared stage in S006: 0.0, 0.13, 0.07, 0.40, 0.18, 0.75,
-1.86 (stages 1-7). Runs reach stage 7 with 1.49 stock; 52 of the 53 failures
-are at stage 7. Members sample by default; stage 6 plays greedily (E025:
-greedy 100% / 2.07 rounds lost vs sampled 2.53), stage 7 samples (E021: 13%
-sampled vs 2% greedy from its start).
+Stock spent per cleared stage (S007/S008): 0.0, 0.13, 0.07, 0.40, 0.18,
+0.75, 1.73 (stages 1-7). Runs reach stage 7 with 1.49 stock; 45 of S008's
+46 failures are at stage 7, by boss rounds left (6..1): 8, 2, 7, 13, 3, 12.
+Members sample by default; stage 6 and Suika's last card play greedily,
+the rest of stage 7 must sample (E026 greedy: 1/60 from the stage start).
+A complete S run takes under a minute on 15 processes, a D run of stage 7
+about 15 seconds: evaluations are cheap, but compare only runs made with
+the same `--processes` (a run's seed depends on its process), and 60 runs
+separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 ## Running at handoff time
 
-- **E027** (`configs/story_stage7_cards_stock0.toml`): Suika's cards from
-  each card with 0 or 1 stock after refill, from E026; started 16:04, 3,906
-  updates, ETA about 17:30-18:00. At update 1,090 it had **not improved**
-  over E026 and some starts regressed (last card with no stock 52% -> 35%).
-  Check with `python -m th075rl.starts runs/E027-story-stage7-cards-stock0`
-  and by stock (see the snippet in `experiments/E026-*/by_stock.txt` and
-  how it was produced in this file's "Analysis snippets"). Use it only if a
-  D run shows it beats E026. Write `experiments/E027-*/notes.md` either way.
-- **queue29** (`runs/queue29.log`): after E027's queue finishes it runs
-  **S007** = S006's bundle with **E026** for stage 7 (E026: 28% sampled from
-  the stage start with two stock, E021: 13%), 60 runs, `--save-replays`,
-  into `experiments/story/S007-E015-E024-E023-E025g-E026-E020`. Afterwards:
-  add S007 to `experiments/story/README.md`, run
-  `python -m th075rl.storyplay experiments/story/S007-...` (native replay
-  check), then `python -m th075rl.retail <replay> --matches 7 --timeout 4000`
-  for the replays that reproduce (about 20 minutes each, one core).
-- Monitor with `tail -f runs/E027-story-stage7-cards-stock0/train.log` and
-  `runs/queue28.log`, `runs/queue29.log`.
+- **E030** (`configs/showcase_stages1to4_knives_only.toml`, queue34):
+  stages 1-4 with body damage not rewarded and knife damage 6 per 10,000
+  HP, from E024 (style test, second try after E029). Watch the object
+  share in `runs/E030-*/train.log` ("(N% objects)") and per stage in
+  `episodes.jsonl` (`dmg_dealt_obj`); write its notes either way.
+- **queue35**: then **S009** = S008 with E029 for stages 1-4 (E029 lost
+  fewer rounds than E024 in training), into `experiments/story/S009-*`.
+  Compare with S008 (same seeds): stock spent per stage, clears.
+- **queue36**: then **E031** (`configs/story_stage6_stock0.toml`): stage 6
+  with stock 0/0/1 from E025, to cut stage 6's 0.75 stock per clear.
+  Check with a C or S run (greedy and sampled) before using it.
+- **Retail checks** (`runs/retail-S008.sh`, log `runs/retail-S008.log`):
+  S008's nine natively identical replays one after another (~22 min each,
+  one core) after S007's story-p5-r1 check ends. Each writes
+  `experiments/story/S008-*/retail-<run>.log` (its last line is the JSON
+  result); compare every stage's P1 health with `native-playback.json` and
+  write `retail-verification.json` like S006's. S007: p0-r1 and p3-r1 are
+  identical on retail (logs in S007's directory), p5-r1 running.
 
 ## Toolbox added for Story (all training-only unless stated)
 
@@ -125,6 +129,22 @@ sampled vs 2% greedy from its start).
   likely source, boss state every 30 frames), `--trace-state FILE` (per
   Fighting frame state + `FILE.phases` with phase changes;
   `TH075_TRACE_OBJ=stage:frame:count` also dumps the boss's objects).
+- `env.story_end_round = R` (`--story-end-round`): a training episode is
+  won once the boss is down to R rounds left, for per-round members (E028).
+- Protocol 4 (`host/protocol.h`): the message carries `dmg_dealt_obj`, the
+  boss damage that P1's objects (knives, projectiles) dealt. An actor hit
+  this frame when its collisionResult (+0x7C) is Hit (1) or ConditionalHit
+  (7) and its last-pass snapshot (+0xA8) is None; checked on every damage
+  frame of a trace. `reward.damage_dealt_obj` adds weight to it; episodes
+  record it and the training log shows the share. The observation is
+  unchanged (510), protocol 3 binaries keep their layout.
+- `th075rl.arcade --trace-damage` passes the flag to Story runs and keeps
+  `worker-<i>.log` in `--out`; trace lines carry the boss's rounds left and
+  who hit ("by body", "by obj 808"). `scripts/trace_summary.py` sums a
+  trace by boss rounds left.
+- `TH075_TEST_DODGE=ACTION` (`TH075_TEST_DODGE_Y`): the Story runner plays
+  that action when Suika's drop (action 741) starts or passes that height,
+  a diagnostic for scripted counters.
 
 ## Lessons learned (each cost hours)
 
@@ -162,41 +182,41 @@ sampled vs 2% greedy from its start).
     `scripts/run_queue.sh` in place while a queue runs (write a new file and
     rename it over). `rm -rf $VAR/...` is blocked by a safety check; use new
     directory names or `"${VAR:?}"`.
+11. A Story run's seeds depend on its process index: S/D runs are paired
+    only with the same `--processes`. Same seeds and members give the same
+    run up to where a member differs, which makes paired comparisons cheap.
+12. Suika's round 6 (D006, E028 notes): she rises off screen ~270 frames,
+    reappears 604 px above P1's x and lands 23 frames later, hitting P1 up
+    to ~143 px aside and ~220 px up. No reaction at the drop start avoids
+    it (scripted dash, jumps, throws, 623A: 55-75% of drops still hit). It
+    costs 22,900 HP per run (a third of stage 7's budget) and a round-6-only
+    member (E028) stayed near uniform (entropy 4.1 of 4.2).
+13. `236236D`, the most chosen action (40%), is only a forward dash for
+    Sakuya (selftest: 1 4 1 4 200 207), as are `66` and `236D` without a
+    declared spell. `8C`/`9C`/`7C` from the ground only jump.
+14. Knife damage weighted 4x a body hit (E029) barely changes the style:
+    the bonus is small next to a lost round. See E030.
 
 ## Next steps (in order)
 
-1. **Raise the Story 1CC rate; the problem is stage 7.** From E027's
-   per-card data with two P1 rounds (no stock): from 6 rounds left P1 clears
-   0.6 boss rounds on average (round 6 is Suika's card that leaves the screen
-   for ~180 frames and drops onto P1's position: actions 740/741, 2,500 HP),
-   from 3 rounds left 0.9 (the rock card, action 780). Ideas: a per-round
-   member for rounds 6-5 (`s7r6`, `s7r5`) trained on those starts with stock
-   0/1; `--trace-damage` on round 6 to see what hits P1; longer training.
-   Also stage 6 (0.75 stock per clear) and stage 4 (0.40) with more stock-0
-   training. Evaluate every candidate with D runs (`--start-stage 7`) and
-   then a 60-run S run with `--save-replays`.
+1. **Raise the Story 1CC rate; the problem is still stage 7.** S008: 14/60.
+   Where stage 7's HP goes (D006, per run): round 6 22.9k, last card 17k,
+   rocks (3 left) 11k, the rest 2.5-7k each, against ~50k a complete run
+   brings. Round 6 needs anticipation (lesson 12): episodes that start just
+   before a drop, or a reward for being clear of her landing spot when she
+   lands, are untried. Also: S009 (E029 for 1-4) and E031 (stage 6 stock
+   0/0/1) to bring more stock to stage 7.
 2. Verify new clears: `storyplay` (native) then `retail` (Wine), record
-   `retail-verification.json` like S006's.
-3. **Style request (knives, more varied moves)** — analysis so far:
-   - Move mix of the bundle members (top actions of training episodes):
-     knife actions (`xC`) are 0-1% of decisions everywhere; the most chosen
-     action is `236236D` (23-38%), then dashes `66`/`44`, high jumps and
-     `22D` (spell declaration, command 103 -> action 795).
-   - `236236D` parses as command 113, for which no case was found in
-     Sakuya's action dispatch (`_reference/th075/src/characters/sakuya/
-     CharacterActionDispatch.cpp`): it probably acts as a long motion ending
-     in a forward D dash. Confirm with `--selftest` / by logging P1's actions.
-   - Knife throws are Sakuya actions 400-405 (5C 400, 6C 401, 2C 402, air C
-     405 ...), they need spirit > 0. Some 4xx actions did deal damage on
-     Suika's last card (trace at E017: 409, 404, 415 among the top damage).
-   - Proposed plan: attribute boss damage to P1-owned objects (knives,
-     projectiles: compare P1 objects' `collisionResult` (+0x7C) frame to
-     frame, or `remainingHits` +0x80) versus P1's body; add a reward weight
-     for projectile damage and possibly a small bonus for move diversity;
-     fine-tune a separate **showcase** bundle (do not degrade the 1CC
-     members), check its win rate stage by stage, and give the owner a few
-     cleared replays. Optionally restrict or drop `236236D` in the showcase
-     action set (`host/env.c`, `add_motion`) if it is just a dash.
+   `retail-verification.json` like S006's (S007/S008 pending, see above).
+3. **Style request (knives, more varied moves)**: S007's bundle deals 0%,
+   15%, 15%, 2%, 13%, 3% and 50% of its damage with objects on stages 1-7
+   (D009). E029 (knives 4x) moved it little; E030 rewards knives only. If
+   that works, train stage 5 and 6 showcase members the same way (dealt
+   weights there are 4: scale the knife weight to match), build a showcase
+   bundle with the 1CC stage-7 members (already 50% knives), check clears
+   with an S run and give the owner a few cleared replays. If it does not,
+   consider dropping the redundant dash `236236D` in a showcase action set
+   or lowering body damage further.
 4. Keep the docs current: `experiments/story/README.md`, `README.md`
    results, `docs/ROADMAP.md`, memory notes.
 
