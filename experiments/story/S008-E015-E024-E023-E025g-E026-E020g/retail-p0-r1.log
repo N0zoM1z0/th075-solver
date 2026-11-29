@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/yann/yann/touhou/th075-solver/th075rl/retail.py", line 186, in <module>
+    main()
+  File "/home/yann/yann/touhou/th075-solver/th075rl/retail.py", line 179, in main
+    res = play(args.replay.resolve(), prefix=args.prefix.resolve(), display=args.display, timeout=args.timeout,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yann/yann/touhou/th075-solver/th075rl/retail.py", line 97, in play
+    raise RuntimeError("the game did not finish initializing")
+RuntimeError: the game did not finish initializing
