@@ -985,9 +985,11 @@ static void warmup_begin(void) {
     const char *err = "";
     if (policy_load(&g_policy, opt.warmup, &err)) FAIL("%s: %s", opt.warmup, err);
     g_policy_version = 0xfffffff0u;  // not a rollout version: rollouts reload theirs
-    for (g_warm_attempt = 0; g_warm_attempt < 200; g_warm_attempt++) {
+    prctl(PR_SET_PDEATHSIG, SIGKILL);
+    for (g_warm_attempt = 0; g_warm_attempt < 500; g_warm_attempt++) {
         pid_t pid = fork();
         if (pid == 0) {
+            prctl(PR_SET_PDEATHSIG, SIGKILL);  // die with the worker even before serving episodes
             uint32_t seed = mix32(opt.seed ^ 0x77617272u, opt.worker, g_warm_attempt);
             if (crt_holdrand_ptr()) *crt_holdrand_ptr() = seed;
             g_rng[0] = ((uint64_t)seed << 32) | mix32(seed, 1, 2);

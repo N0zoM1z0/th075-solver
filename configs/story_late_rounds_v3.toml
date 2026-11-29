@@ -1,13 +1,15 @@
 # Late-round curriculum for the hard Lunatic Story stages: most workers start
 # mid-stage, at a boss round reached by playing the stage with the warm-up
-# policy (the init checkpoint); a few start at the stage start.
+# policy (the init checkpoint); a few start at the stage start. Suika's last
+# round is not used yet: the E010 policy reaches it in about one attempt in a
+# hundred (the first try of this config timed out waiting for it).
 name = "story-late-rounds-v3"
-purpose = "Stages 5-7 with mid-stage starts on the last boss rounds (Suika rounds 4-1, Yukari 2-1, Yuyuko 1), warm start from E010"
+purpose = "Stages 5-7 with mid-stage starts on the late boss rounds (Suika 4-2, Yukari 2-1, Yuyuko 1), warm start from E010"
 
 [env]
 character = 2
 difficulty = 3
-story_starts = [[5, 0], [5, 1], [5, 1], [6, 0], [6, 2], [6, 1], [7, 0], [7, 0], [7, 4], [7, 3], [7, 3], [7, 2], [7, 2], [7, 1], [7, 1]]
+story_starts = [[5, 0], [5, 1], [5, 1], [6, 0], [6, 2], [6, 1], [7, 0], [7, 0], [7, 4], [7, 4], [7, 3], [7, 3], [7, 3], [7, 2], [7, 2]]
 max_episode_frames = 36000
 n_envs = 15
 seed = 81

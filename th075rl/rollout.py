@@ -154,7 +154,7 @@ class RolloutPool:
                     **self._story_args(i, story_stages, story_starts, warmup_weights)))
             # Mid-stage starts play part of a stage before the first episode.
             if story_starts:
-                startup_timeout = max(startup_timeout, 1800.0)
+                startup_timeout = max(startup_timeout, 3600.0)
             with deadline(startup_timeout, "worker startup"):
                 hellos = [w.read_hello() for w in self.workers]
                 for w in self.workers:
