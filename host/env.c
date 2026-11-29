@@ -459,10 +459,33 @@ static struct {
     int pos;
     int16_t hp[2], spirit[2];
     int8_t rounds[2], stock;
-    float dealt, taken, sp_drained, sp_lost;
+    float dealt, taken, sp_drained, sp_lost, dealt_obj;
     int rw, rl;
     int primed;
 } ep;
+
+// An actor (fighter or object) hit this frame when its collisionResult is Hit
+// or ConditionalHit while the snapshot of the last collision pass is still
+// None: the game lets an actor hit only with that snapshot clear
+// (BattleScene::ResolveAttackHitboxes), and the hit sets collisionResult.
+static int fresh_hit(uint32_t a) {
+    int cr = (int)RDU32(a + A_COLLISION);
+    return (cr == 1 || cr == 7) && RDU32(a + A_SAVED_COLLISION) == 0;
+}
+// Share of this frame's damage to the boss that P1's objects (knives, spell
+// projectiles) dealt rather than P1's body: 1 when only objects hit, 0.5 when
+// both did, 0 otherwise.
+static float object_hit_share(uint32_t f0, char *who, size_t whosz) {
+    ObjRef refs[256];
+    int n = collect_objects(f0, 1, 0, 0, refs, 0, 256), objs = 0, body = fresh_hit(f0), w = 0;
+    if (who) { who[0] = 0; if (body) w = snprintf(who, whosz, "body"); }
+    for (int i = 0; i < n; i++) {
+        if (!fresh_hit(refs[i].obj)) continue;
+        objs++;
+        if (who && w < (int)whosz - 16) w += snprintf(who + w, whosz - w, "%sobj %d", w ? " " : "", RD16(refs[i].obj + A_ACTION));
+    }
+    return objs ? (body ? 0.5f : 1.0f) : 0.0f;
+}
 
 // --trace-damage: one line per health loss of P1 within a round: damage, P1
 // action before and after, boss action, and the nearest opponent object with
@@ -494,10 +517,14 @@ static void trace_damage(uint32_t f0, uint32_t f1) {
     static int last_brounds = -1;
     int16_t bhp = RD16(f1 + F_HEALTH);
     int brounds = RD8(f1 + F_ROUNDS);
-    if (last_bhp >= 0 && brounds == last_brounds && bhp < last_bhp)
-        logf_("dealt %d: P1 action %d at (%.0f,%.0f), boss action %d at (%.0f,%.0f), boss hp %d rounds %d",
+    if (last_bhp >= 0 && brounds == last_brounds && bhp < last_bhp) {
+        // Which of P1's actors hit (as counted for dmg_dealt_obj).
+        char who[256];
+        object_hit_share(f0, who, sizeof who);
+        logf_("dealt %d: P1 action %d at (%.0f,%.0f), boss action %d at (%.0f,%.0f), boss hp %d rounds %d | by %s",
               last_bhp - bhp, RD16(f0 + A_ACTION), RDF(f0 + A_X), RDF(f0 + A_Y), RD16(f1 + A_ACTION),
-              RDF(f1 + A_X), RDF(f1 + A_Y), bhp, brounds);
+              RDF(f1 + A_X), RDF(f1 + A_Y), bhp, brounds, who[0] ? who : "unknown");
+    }
     last_bhp = bhp; last_brounds = brounds;
     // Every 30 frames: the boss's state and whether it can be hit at all.
     if (g_frame % 30 == 0) {
@@ -515,7 +542,12 @@ static void account(uint32_t f0, uint32_t f1) {
         int16_t hp = RD16(f[s] + F_HEALTH), sp = RD16(f[s] + F_SPIRIT);
         int8_t r = RD8(f[s] + F_ROUNDS);
         if (ep.primed) {
-            if (hp < ep.hp[s]) { if (s) ep.dealt += ep.hp[s] - hp; else ep.taken += ep.hp[s] - hp; }
+            if (hp < ep.hp[s]) {
+                if (s) {
+                    ep.dealt += ep.hp[s] - hp;
+                    ep.dealt_obj += (ep.hp[s] - hp) * object_hit_share(f0, 0, 0);
+                } else ep.taken += ep.hp[s] - hp;
+            }
             if (sp < ep.spirit[s]) { if (s) ep.sp_drained += ep.spirit[s] - sp; else ep.sp_lost += ep.spirit[s] - sp; }
             if (r < ep.rounds[s]) { if (s) ep.rw += ep.rounds[s] - r; else ep.rl += ep.rounds[s] - r; }
         }
@@ -540,8 +572,9 @@ static void fill_msg(EnvMsg *mp, int done, int truncated, int outcome) {
     m.p1_rounds = RD8(f0 + F_ROUNDS); m.p2_rounds = RD8(f1 + F_ROUNDS);
     m.p1_hp = RD16(f0 + F_HEALTH); m.p2_hp = RD16(f1 + F_HEALTH);
     m.dmg_dealt = ep.dealt; m.dmg_taken = ep.taken; m.spirit_drained = ep.sp_drained; m.spirit_lost = ep.sp_lost;
+    m.dmg_dealt_obj = ep.dealt_obj;
     build_obs(m.obs, 0);
-    ep.dealt = ep.taken = ep.sp_drained = ep.sp_lost = 0;
+    ep.dealt = ep.taken = ep.sp_drained = ep.sp_lost = ep.dealt_obj = 0;
     ep.rw = ep.rl = 0;
     *mp = m;
 }
@@ -1134,6 +1167,33 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         ep.pos = 0;
         ep.decisions++;
         g_last_action = a;
+    }
+    // Diagnostic (TH075_TEST_DODGE=ACTION, e.g. 66 or hj9): when Suika's drop
+    // (action 741) starts, play that action toward the screen centre once.
+    static const char *dodge = (const char *)1;
+    static int dodge_fwd = -1, dodge_back = -1, dodging;
+    if (dodge == (const char *)1) {
+        dodge = getenv("TH075_TEST_DODGE");
+        if (dodge) {
+            char back[16];
+            snprintf(back, sizeof back, "%s", dodge);
+            for (char *c = back; *c; c++) if (*c == '6') *c = '4'; else if (*c == '9') *c = '7';
+            for (int i = 0; i < g_nactions; i++) {
+                if (!strcmp(g_actions[i].name, dodge)) dodge_fwd = i;
+                if (!strcmp(g_actions[i].name, back)) dodge_back = i;
+            }
+            if (dodge_fwd < 0 || dodge_back < 0) FAIL("TH075_TEST_DODGE: no action %s / %s", dodge, back);
+        }
+    }
+    if (dodge) {
+        int drop = RD16(f1 + A_ACTION) == 741 && RD16(f1 + A_ANIM_STAGE) == 0 && RDF(f1 + A_Y) > 500;
+        if (drop && !dodging) {
+            int a = (640.0f - RDF(f0 + A_X)) * facing > 0 ? dodge_fwd : dodge_back;
+            ep.cur = &g_actions[a];
+            ep.pos = 0;
+            logf_("test dodge: %s at P1 x %.0f action %d", g_actions[a].name, RDF(f0 + A_X), RD16(f0 + A_ACTION));
+        }
+        dodging = drop;
     }
     emit_frame(ep.cur->f[ep.pos++], facing);
 }

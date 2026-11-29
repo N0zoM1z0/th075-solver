@@ -81,10 +81,13 @@ enum {  // src/battle/BattlePhase.hpp
 #define A_ANIM_FRAME 0x64
 #define A_FACING 0x66                  // signed char, +1 right
 #define A_FRAME_INFO 0x74              // FighterFrameInfo*
+#define A_COLLISION 0x7C               // int collisionResult: 1 Hit, 2 Blocked, 7 ConditionalHit (src/battle/Actor.hpp)
+#define A_HITS_LEFT 0x80               // short remainingHits
 #define A_HITSTOP 0x82
 #define A_HIT_INVULN 0x84
 #define A_THROW_INVULN 0x86
 #define A_GRAZE 0x88
+#define A_SAVED_COLLISION 0xA8         // collisionResult as of the last collision pass; an actor hits only while it is 0
 
 // ---- Fighter (src/battle/Fighter.hpp)
 #define F_PLAYER_SIDE 0x2CC

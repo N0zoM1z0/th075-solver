@@ -22,10 +22,11 @@
 #include <stdint.h>
 
 #define PROTO_MAGIC 0x35373054u  // "T075"
-#define PROTO_VERSION 3
+#define PROTO_VERSION 4
 // Version 3 appends 14 more object slots, a hostile-bullet density grid and
 // P1's Story stock to the 279 entries of version 2, leaving every earlier
-// entry in place.
+// entry in place. Version 4 keeps that observation and adds dmg_dealt_obj to
+// the message header.
 #define OBS_DIM 510
 #define OBS_INTS 4               // obs[0..3] carry small integer ids (see env.c)
 
@@ -67,6 +68,7 @@ typedef struct {
     float dmg_taken;          // P1 HP lost during this interval
     float spirit_drained;     // opponent spirit lost during this interval
     float spirit_lost;        // P1 spirit lost during this interval
+    float dmg_dealt_obj;      // part of dmg_dealt hit by P1's objects (knives, projectiles), not its body
     float obs[OBS_DIM];
 } EnvMsg;
 

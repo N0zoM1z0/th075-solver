@@ -31,11 +31,16 @@ class RewardWeights:
     match: float = 2.0        # match win (+) or loss (-)
     spirit: float = 0.1       # per 1000 opponent spirit drained
     spirit_lost: float = 0.0  # per 1000 own spirit lost (guarding)
+    # Extra weight per 10000 HP that P1's objects (knives, projectiles) dealt,
+    # on top of damage_dealt (protocol 4 workers; older ones report none).
+    damage_dealt_obj: float = 0.0
 
     def batch(self, m) -> np.ndarray:
         """Rewards for a structured array of ENV_MSG records."""
         dealt_w = self.damage if self.damage_dealt is None else self.damage_dealt
         r = (dealt_w * m["dmg_dealt"] - self.damage * m["dmg_taken"]) / 10000.0
+        if self.damage_dealt_obj and "dmg_dealt_obj" in m.dtype.names:
+            r += self.damage_dealt_obj * m["dmg_dealt_obj"] / 10000.0
         lost_w = self.round if self.round_lost is None else self.round_lost
         r += self.round * m["rounds_won"].astype(np.float32) - lost_w * m["rounds_lost"]
         r += self.spirit * m["spirit_drained"] / 1000.0

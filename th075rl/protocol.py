@@ -1,9 +1,10 @@
 """Wire format shared with host/protocol.h.
 
-The layout is packed little-endian. Only the observation length differs
-between protocol versions (2: 279, 3: 510), so a ``Layout`` is built for the
-version a given worker binary reports with ``--describe``; that lets runs
-recorded with an older binary be evaluated with their own binary.
+The layout is packed little-endian. Protocol versions differ in the
+observation length (2: 279, 3 and 4: 510) and in the header (4 adds
+``dmg_dealt_obj``), so a ``Layout`` is built for the version a given worker
+binary reports with ``--describe``; that lets runs recorded with an older
+binary be evaluated with their own binary.
 """
 import json
 import struct
@@ -14,10 +15,10 @@ from pathlib import Path
 import numpy as np
 
 PROTO_MAGIC = 0x35373054
-PROTO_VERSION = 3   # this source tree's worker
+PROTO_VERSION = 4   # this source tree's worker
 OBS_DIM = 510
 OBS_INTS = 4
-OBS_DIMS = {2: 279, 3: 510}
+OBS_DIMS = {2: 279, 3: 510, 4: 510}
 
 MSG_HELLO = 1
 MSG_STEP = 2
@@ -52,7 +53,8 @@ class Layout:
 
     @property
     def env_msg(self):
-        return np.dtype(_HEADER + [("obs", "<f4", (self.obs_dim,))])
+        extra = [("dmg_dealt_obj", "<f4")] if self.version >= 4 else []
+        return np.dtype(_HEADER + extra + [("obs", "<f4", (self.obs_dim,))])
 
     @property
     def rollout_rec(self):

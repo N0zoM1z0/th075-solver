@@ -46,9 +46,10 @@ DEFAULTS = {
     # round_lost = None weighs P1's lost rounds like the opponent's (`round`);
     # damage_dealt = None weighs damage dealt like damage taken (`damage`). Story
     # boss rounds are short (2,500-10,000 HP) against P1's 20,000 HP of rounds,
-    # which is what an asymmetric damage weight is for.
+    # which is what an asymmetric damage weight is for. damage_dealt_obj adds
+    # weight to the part of damage dealt that P1's objects (knives) hit.
     "reward": {"damage": 1.0, "damage_dealt": None, "round": 1.0, "round_lost": None, "match": 2.0,
-               "spirit": 0.1, "spirit_lost": 0.0},
+               "spirit": 0.1, "spirit_lost": 0.0, "damage_dealt_obj": 0.0},
     "model": {"hidden": 256, "layers": 2, "emb_action": 16, "emb_last": 8, "emb_opp": 4},
     # Warm start: copy network weights from a checkpoint (path relative to the
     # repository); "" trains from scratch. The architecture must match.

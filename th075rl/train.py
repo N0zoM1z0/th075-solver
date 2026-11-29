@@ -61,7 +61,7 @@ def plot(run_dir: Path, rows):
 
 def write_curve(run_dir: Path, rows, max_rows=400):
     keys = ["update", "decisions", "wall_s", "episodes", "win_rate_100", "loss_rate_100", "timeout_rate_100",
-            "reward_100", "dmg_dealt_100", "dmg_taken_100", "rounds_won_100", "entropy", "approx_kl", "clip_frac",
+            "reward_100", "dmg_dealt_100", "dmg_taken_100", "obj_share_100", "rounds_won_100", "entropy", "approx_kl", "clip_frac",
             "value_loss", "explained_variance", "decisions_per_s", "lr"]
     step = max(1, len(rows) // max_rows)
     with open(run_dir / "curve.csv", "w") as f:
@@ -209,6 +209,9 @@ def main():
                 "reward_100": round(float(np.mean([e["reward"] for e in recent])), 4) if recent else 0,
                 "dmg_dealt_100": round(float(np.mean([e["dmg_dealt"] for e in recent])), 1) if recent else 0,
                 "dmg_taken_100": round(float(np.mean([e["dmg_taken"] for e in recent])), 1) if recent else 0,
+                # Share of damage dealt by P1's objects (knives), protocol 4 workers.
+                "obj_share_100": round(sum(e.get("dmg_dealt_obj", 0) for e in recent)
+                                       / max(1.0, sum(e["dmg_dealt"] for e in recent)), 3) if recent else 0,
                 "rounds_won_100": round(float(np.mean([e["rounds_won"] for e in recent])), 3) if recent else 0,
                 **{k2: round(v, 5) for k2, v in st.items()},
                 "logp_drift": batch["logp_drift"], "collect_s": round(t1 - t0, 2), "update_s": round(t2 - t1, 2),
@@ -221,7 +224,8 @@ def main():
             if update % 5 == 0 or update == 1:
                 run.log(f"upd {update}/{n_updates} dec {decisions/1e6:.2f}M | win {row['win_rate_100']:.2f} "
                         f"loss {row['loss_rate_100']:.2f} to {row['timeout_rate_100']:.2f} | dealt "
-                        f"{row['dmg_dealt_100']:.0f} taken {row['dmg_taken_100']:.0f} | ent {st['entropy']:.2f} "
+                        f"{row['dmg_dealt_100']:.0f} ({row['obj_share_100']:.0%} objects) taken "
+                        f"{row['dmg_taken_100']:.0f} | ent {st['entropy']:.2f} "
                         f"kl {st['approx_kl']:.3f} ev {st['explained_variance']:.2f} | {row['decisions_per_s']:.0f} dec/s "
                         f"collect {row['collect_s']:.1f}s upd {row['update_s']:.1f}s | mem {mem_gb:.0f}G")
             if update % res["checkpoint_every_updates"] == 0:

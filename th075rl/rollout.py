@@ -137,7 +137,7 @@ class EpisodeTracker:
     actions: np.ndarray = None
 
     def __post_init__(self):
-        self.sums = np.zeros(5)
+        self.sums = np.zeros(6)
         self.actions = np.zeros(self.n_actions, np.int64)
 
 
@@ -209,11 +209,13 @@ class RolloutPool:
         t = self.trackers[i]
         m = recs["msg"]
         r = self.reward.batch(m)
+        has_obj = "dmg_dealt_obj" in m.dtype.names
         infos = []
         for j in range(len(recs)):
             e = m[j]
             t.reward += float(r[j])
-            t.sums += (e["dmg_dealt"], e["dmg_taken"], e["spirit_drained"], e["rounds_won"], e["rounds_lost"])
+            t.sums += (e["dmg_dealt"], e["dmg_taken"], e["spirit_drained"], e["rounds_won"], e["rounds_lost"],
+                       e["dmg_dealt_obj"] if has_obj else 0.0)
             a = int(recs["action"][j])
             if a >= 0:
                 t.actions[a] += 1
@@ -227,6 +229,7 @@ class RolloutPool:
                     "frames": int(e["episode_frames"]), "decisions": int(e["decision"]),
                     "reward": round(t.reward, 4), "dmg_dealt": float(t.sums[0]), "dmg_taken": float(t.sums[1]),
                     "spirit_drained": float(t.sums[2]), "rounds_won": int(t.sums[3]), "rounds_lost": int(t.sums[4]),
+                    **({"dmg_dealt_obj": float(t.sums[5])} if has_obj else {}),
                     "p1_hp": int(e["p1_hp"]), "p2_hp": int(e["p2_hp"]),
                     "top_actions": [[int(k), int(t.actions[k])] for k in top if t.actions[k]],
                 })
