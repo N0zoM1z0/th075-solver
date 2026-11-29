@@ -70,9 +70,11 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict 
 
 def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed: int = 5_000_011,
               max_stage_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None,
-              start_stage: int = 1, save_replays_to: Path = None):
+              start_stage: int = 1, save_replays_to: Path = None, worker_args=(), log_dir: Path = None):
     """Complete Story runs from stage 1 (1CC: the first continue prompt ends a run). With start_stage > 1
-    runs start there from the start-stage menu (stock two, no continues): a diagnostic, not a 1CC."""
+    runs start there from the start-stage menu (stock two, no continues): a diagnostic, not a 1CC.
+    ``worker_args`` are appended to every worker's command line (e.g. --trace-damage); with ``log_dir``
+    each process's log is kept there as worker-<i>.log."""
     binary = Path(binary or ROOT / "build/host/th075env").resolve()
     game_dir = game_dir or ROOT / "_reference/game/th075"
     score_dat = score_dat or game_dir / "全开档/score.dat"
@@ -91,10 +93,14 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
                 args += ["--story-stage", str(start_stage), "--story-unlock"]
             if save_replays_to:
                 args.append("--story-save-replay")
+            args += list(worker_args)
             procs.append((i, subprocess.Popen(args, cwd=stage, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                                               text=True)))
         for i, p in procs:
             _, err = p.communicate()
+            if log_dir:
+                log_dir.mkdir(parents=True, exist_ok=True)
+                (log_dir / f"worker-{i}.log").write_text(err)
             for line in err.splitlines():
                 m = STORY_LINE.match(line.strip())
                 if not m:
@@ -219,6 +225,8 @@ def main():
                     help="Story: save the replay of every cleared run into --out/replays")
     ap.add_argument("--start-stage", type=int, default=1,
                     help="Story runs start at this stage from the start-stage menu (diagnostic, not a 1CC)")
+    ap.add_argument("--trace-damage", action="store_true",
+                    help="Story: workers log every hit taken and dealt; logs go to --out/worker-<i>.log")
     ap.add_argument("--runs", type=int, default=20)
     ap.add_argument("--processes", type=int, default=4)
     ap.add_argument("--difficulty", type=int, required=True)
@@ -250,7 +258,9 @@ def main():
         if args.story:
             res = run_story(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
                             max_stage_frames=args.max_match_frames, binary=binary, start_stage=args.start_stage,
-                            save_replays_to=args.out / "replays" if args.save_replays else None)
+                            save_replays_to=args.out / "replays" if args.save_replays else None,
+                            worker_args=["--trace-damage"] if args.trace_damage else [],
+                            log_dir=args.out if args.trace_damage else None)
             res["start_stage"] = args.start_stage
         else:
             res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,

@@ -38,6 +38,10 @@ DEFAULTS = {
         # Training only: Story stock at the start of every episode, cycled over
         # the workers like story_starts ([] keeps the stock as reached).
         "story_stock": [],
+        # Training only: an episode is won once the boss is down to this many
+        # rounds left (0: play the whole stage), for a per-round bundle member
+        # (sNrR) that should learn its own cards only.
+        "story_end_round": 0,
     },
     # round_lost = None weighs P1's lost rounds like the opponent's (`round`);
     # damage_dealt = None weighs damage dealt like damage taken (`damage`). Story

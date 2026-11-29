@@ -72,6 +72,8 @@ static struct {
     int story_save_replay;    // --story-save-replay: after a clear, go through the ending and save the replay
     int run_offset;           // --run-offset K: Story/Arcade runs are numbered from K (to replay one run)
     const char *trace_state;  // --trace-state FILE: one line per Fighting frame of every battle (diagnostics)
+    // (fields below are zero-initialized; keep the positional initializer above in step with the ones before)
+    int story_end_round;      // --story-end-round R: an episode is won once the boss has R rounds left (training only)
 } opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
@@ -481,9 +483,10 @@ static void trace_damage(uint32_t f0, uint32_t f1) {
             if (refs[i].dist < 100.0f * 100.0f) near++;
             if (best < 0 || refs[i].dist < refs[best].dist) best = i;
         }
-        logf_("damage %d: P1 action %d -> %d at (%.0f,%.0f), boss action %d dist %.0f, nearest object %d at %.0f, %d within 100",
+        logf_("damage %d: P1 action %d -> %d at (%.0f,%.0f), boss action %d dist %.0f, nearest object %d at %.0f, %d within 100, boss rounds %d",
               last_hp - hp, last_act, RD16(f0 + A_ACTION), sx, sy, RD16(f1 + A_ACTION), fabsf(RDF(f1 + A_X) - sx),
-              best >= 0 ? RD16(refs[best].obj + A_ACTION) : -1, best >= 0 ? sqrtf(refs[best].dist) : -1.0f, near);
+              best >= 0 ? RD16(refs[best].obj + A_ACTION) : -1, best >= 0 ? sqrtf(refs[best].dist) : -1.0f, near,
+              RD8(f1 + F_ROUNDS));
     }
     last_hp = hp; last_rounds = rounds; last_act = RD16(f0 + A_ACTION);
     // Damage P1 deals, with where the boss was.
@@ -492,17 +495,17 @@ static void trace_damage(uint32_t f0, uint32_t f1) {
     int16_t bhp = RD16(f1 + F_HEALTH);
     int brounds = RD8(f1 + F_ROUNDS);
     if (last_bhp >= 0 && brounds == last_brounds && bhp < last_bhp)
-        logf_("dealt %d: P1 action %d at (%.0f,%.0f), boss action %d at (%.0f,%.0f), boss hp %d",
+        logf_("dealt %d: P1 action %d at (%.0f,%.0f), boss action %d at (%.0f,%.0f), boss hp %d rounds %d",
               last_bhp - bhp, RD16(f0 + A_ACTION), RDF(f0 + A_X), RDF(f0 + A_Y), RD16(f1 + A_ACTION),
-              RDF(f1 + A_X), RDF(f1 + A_Y), bhp);
+              RDF(f1 + A_X), RDF(f1 + A_Y), bhp, brounds);
     last_bhp = bhp; last_brounds = brounds;
     // Every 30 frames: the boss's state and whether it can be hit at all.
     if (g_frame % 30 == 0) {
         uint32_t fi = RDU32(f1 + A_FRAME_INFO);
-        logf_("state: boss action %d stage %d at (%.0f,%.0f) hurt boxes %d hp %d invuln %d | P1 action %d at (%.0f,%.0f) hp %d",
+        logf_("state: boss action %d stage %d at (%.0f,%.0f) hurt boxes %d hp %d rounds %d invuln %d | P1 action %d at (%.0f,%.0f) hp %d rounds %d",
               RD16(f1 + A_ACTION), RD16(f1 + A_ANIM_STAGE), RDF(f1 + A_X), RDF(f1 + A_Y),
-              fi ? vec_count(fi + FI_HURT_BOXES, 16) : -1, bhp, RD16(f1 + A_HIT_INVULN), RD16(f0 + A_ACTION),
-              RDF(f0 + A_X), RDF(f0 + A_Y), hp);
+              fi ? vec_count(fi + FI_HURT_BOXES, 16) : -1, bhp, brounds, RD16(f1 + A_HIT_INVULN), RD16(f0 + A_ACTION),
+              RDF(f0 + A_X), RDF(f0 + A_Y), hp, rounds);
     }
 }
 
@@ -1080,6 +1083,7 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
     }
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
     if (g_story_policy_path[0]) g_ep_frames++;  // every frame once the stage's member plays
+    if (opt.trace_damage && phase == PHASE_FIGHTING) trace_damage(f0, f1);
     if (stage >= 1 && stage <= 7 && phase == PHASE_FIGHTING) story_load_policy(stage, RD8(G_PLAYER_ID + 1), r1);
     if (!sr.stage_over && (r0 <= 0 || r1 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT)) {
         sr.stage_over = 1;
@@ -1383,8 +1387,11 @@ static void frame_hook(void) {
     account(f0, f1);
     if (opt.trace_damage) trace_damage(f0, f1);
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
-    if (r0 <= 0 || r1 <= 0 || phase == PHASE_VS_MATCH_KO) {
-        int outcome = (r0 <= 0 && r1 <= 0) ? OUTCOME_DRAW : r1 <= 0 ? OUTCOME_WIN : r0 <= 0 ? OUTCOME_LOSS : OUTCOME_DRAW;
+    // A per-round bundle member trains on its boss rounds only: the episode is
+    // won once the boss is down to --story-end-round rounds.
+    int end_round = opt.story_stage && opt.story_end_round && r1 <= opt.story_end_round && r0 > 0;
+    if (r0 <= 0 || r1 <= 0 || end_round || phase == PHASE_VS_MATCH_KO) {
+        int outcome = (r0 <= 0 && r1 <= 0) ? OUTCOME_DRAW : (r1 <= 0 || end_round) ? OUTCOME_WIN : r0 <= 0 ? OUTCOME_LOSS : OUTCOME_DRAW;
         if (opt.mode == MODE_DEMO) {
             snprintf(g_demo_result, sizeof g_demo_result, "%s, P1 hp %d rounds %d, CPU hp %d rounds %d, %u frames, %u decisions",
                      outcome == OUTCOME_WIN ? "win" : outcome == OUTCOME_LOSS ? "loss" : "draw", RD16(f0 + F_HEALTH), r0,
@@ -1492,6 +1499,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "--story-unlock")) opt.story_unlock = 1;
         else if (ARG("--story-run")) { opt.mode = MODE_STORY_RUN; opt.story_run = atoi(v); }
         else if (ARG("--story-round")) opt.story_round = atoi(v);
+        else if (ARG("--story-end-round")) opt.story_end_round = atoi(v);
         else if (ARG("--warmup-weights")) opt.warmup = v;
         else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
         else if (!strcmp(a, "--trace-damage")) opt.trace_damage = 1;
@@ -1522,6 +1530,7 @@ int main(int argc, char **argv) {
     // a 1CC (the menu sets the stock to two and allows no continues).
     if (opt.mode == MODE_STORY_RUN && !opt.story_stage) opt.story_stage = 1;
     if (opt.story_round && (!opt.story_stage || !opt.warmup)) { fprintf(stderr, "--story-round needs --story-stage and --warmup-weights\n"); return 2; }
+    if (opt.story_end_round && (opt.mode != MODE_ENV || !opt.story_stage)) { fprintf(stderr, "--story-end-round is for Story training episodes\n"); return 2; }
     runtime_set_frame_hook(frame_hook);
     if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
     return runtime_run(opt.game_dir);
