@@ -1,0 +1,60 @@
+# Candidates for the stage bundle of a complete Lunatic Story run.
+name = "C008-story-candidates-per-stage"
+purpose = "E015 on stages 1-4, E013 on 5-7, E016 on 6-7: whole stages from the start, 60 greedy episodes each"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["greedy"]
+
+[[entry]]
+label = "E015 final, stage 1"
+run = "story-early-stages-careful"
+checkpoint = "final"
+story_stage = 1
+
+[[entry]]
+label = "E015 final, stage 2"
+run = "story-early-stages-careful"
+checkpoint = "final"
+story_stage = 2
+
+[[entry]]
+label = "E015 final, stage 3"
+run = "story-early-stages-careful"
+checkpoint = "final"
+story_stage = 3
+
+[[entry]]
+label = "E015 final, stage 4"
+run = "story-early-stages-careful"
+checkpoint = "final"
+story_stage = 4
+
+[[entry]]
+label = "E013 final, stage 5"
+run = "story-late-rounds-refill"
+checkpoint = "final"
+story_stage = 5
+
+[[entry]]
+label = "E013 final, stage 6"
+run = "story-late-rounds-refill"
+checkpoint = "final"
+story_stage = 6
+
+[[entry]]
+label = "E013 final, stage 7"
+run = "story-late-rounds-refill"
+checkpoint = "final"
+story_stage = 7
+
+[[entry]]
+label = "E016 final, stage 6"
+run = "story-walls-dealt"
+checkpoint = "final"
+story_stage = 6
+
+[[entry]]
+label = "E016 final, stage 7"
+run = "story-walls-dealt"
+checkpoint = "final"
+story_stage = 7
