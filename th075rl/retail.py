@@ -87,7 +87,8 @@ def play(replay: Path, *, prefix: Path, display: str, timeout: float, log=print,
                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
             t0 = time.time()
             log_path = stage / "log.txt"
-            while time.time() - t0 < 120:
+            # About two minutes on an idle host; a loaded one takes longer.
+            while time.time() - t0 < 300:
                 if log_path.exists() and log_path.read_bytes().count(b"...OK") >= 8:
                     break
                 if game.poll() is not None:
@@ -96,7 +97,7 @@ def play(replay: Path, *, prefix: Path, display: str, timeout: float, log=print,
             else:
                 raise RuntimeError("the game did not finish initializing")
             pid = None
-            while pid is None and time.time() - t0 < 130:
+            while pid is None and time.time() - t0 < 310:
                 pid = find_pid()
                 time.sleep(0.2)
             mem = Mem(pid)
