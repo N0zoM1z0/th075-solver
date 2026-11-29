@@ -38,6 +38,16 @@ with the difficulty. The boss uses `ChooseCardAction`
   start-stage menu has none, and its stock is set to two at that stage.
 - At the start of every stage P1 has full health (10,000) and two rounds,
   whether the stage was reached by play or chosen in the start-stage menu.
+- Softlock: after a lost round the game waits in StoryRoundRecovery until
+  both fighters set their round-ready flag (`+0x3CF`). P1 sets it only in
+  action 0x63, entered from a knockdown (0x60/0x61). When the hit that cost
+  P1 the round leaves P1 standing instead (a killing hit goes to the attack's
+  `airHitAction` or action 70, and P1's health is restored in the same
+  frame), the flag is never set and the battle stops for good. This is the
+  game's own logic and happens in the retail build too. It was seen in about
+  one complete run in fifty (S002) and in E016's warm-ups. The environment
+  detects it (more than 600 frames in StoryRoundRecovery): a warm-up attempt
+  is discarded, a training episode is truncated, and a complete run fails.
 
 ## Environment
 

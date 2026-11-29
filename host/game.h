@@ -67,6 +67,7 @@ static inline uint32_t progress_highest_story_stage(int character, int difficult
 enum {  // src/battle/BattlePhase.hpp
     PHASE_ROUND_INTRO = 0, PHASE_FIGHTING = 1, PHASE_VS_ROUND_KO = 2, PHASE_VS_MATCH_KO = 3,
     PHASE_VS_ROUND_RECOVERY = 4, PHASE_VICTORY_QUOTE = 5, PHASE_LEAVE_BATTLE = 6, PHASE_STORY_DIALOGUE = 7,
+    PHASE_STORY_ROUND_RECOVERY = 9,
     PHASE_STORY_CONTINUE_PROMPT = 12,
 };
 

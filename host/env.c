@@ -903,6 +903,18 @@ static void arcade_frame(int scene, uint32_t owner, int phase, uint32_t f0, uint
 // that stage (<bundle>/policy-stage<s>.bin, else policy-opp<id>.bin, else
 // policy-default.bin), advance dialogue and result screens with A, and stop at
 // the first continue prompt (a 1CC failure) or when the ending starts.
+// StoryRoundRecovery (src/battle/BattleStateMachine.cpp) waits for both
+// fighters' round-ready flag (+0x3CF). P1 sets it only in action 0x63, which
+// it enters from a knockdown (0x60/0x61); when the hit that cost P1 a round
+// leaves P1 standing instead (P1's health is restored in the same frame), the
+// flag is never set and the game waits forever, in the retail build as well.
+// A normal recovery lasts at most 160 frames.
+static uint32_t g_recovery_frames;
+static int story_stalled(int phase) {
+    if (phase != PHASE_STORY_ROUND_RECOVERY) { g_recovery_frames = 0; return 0; }
+    return ++g_recovery_frames > 600;
+}
+
 static struct {
     int active, stage, stage_over, stages_cleared, lost, ending_frames;
     uint32_t stage_frames, battle_frames;
@@ -952,8 +964,9 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
         if (!win) story_finish("failed");
         sr.stages_cleared++;
     }
-    // Safety net over every battle frame of the stage, not only Fighting ones.
-    if (++sr.battle_frames > 3u * (uint32_t)opt.max_episode_frames) {
+    // Safety net over every battle frame of the stage, not only Fighting ones,
+    // and the known softlock (see story_stalled): either ends the run.
+    if (++sr.battle_frames > 3u * (uint32_t)opt.max_episode_frames || story_stalled(phase)) {
         snprintf(sr.log + strlen(sr.log), sizeof sr.log - strlen(sr.log), "%s%d:%d:stuck:%d:%u:%d:%d:%d",
                  sr.stages_cleared ? " " : "", stage, RD8(G_PLAYER_ID + 1), RD16(f0 + F_HEALTH), sr.stage_frames,
                  sr.hp_at_start, sr.lives_at_start, r0);
@@ -1020,6 +1033,10 @@ static void warmup_begin(void) {
 static int warmup_frame(int phase, uint32_t f0, uint32_t f1) {
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
     if (r0 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT) _exit(75);
+    if (story_stalled(phase)) {
+        logf_("warm-up attempt %d stalled in StoryRoundRecovery (P1 rounds %d, boss rounds %d)", g_warm_attempt, r0, r1);
+        _exit(75);
+    }
     if (r1 <= opt.story_round && phase == PHASE_FIGHTING) {
         logf_("warm-up attempt %d reached boss round %d at frame %llu: P1 hp %d rounds %d stock %d", g_warm_attempt, r1,
               (unsigned long long)g_frame, RD16(f0 + F_HEALTH), r0, RD8(G_STORY_STOCK));
@@ -1174,7 +1191,10 @@ static void frame_hook(void) {
         else send_step(1, 0, outcome);
         _exit(0);
     }
-    if ((int)g_ep_frames >= opt.max_episode_frames) {
+    int stalled = story_stalled(phase);
+    if (stalled) logf_("episode %u stalled in StoryRoundRecovery after %u frames (P1 rounds %d, boss rounds %d): truncated",
+                       ep.episode, g_ep_frames, r0, r1);
+    if ((int)g_ep_frames >= opt.max_episode_frames || stalled) {
         if (opt.mode == MODE_DEMO) {
             fprintf(stderr, "demo %u: timeout after %u frames (P1 hp %d rounds %d, CPU hp %d rounds %d), no replay\n", ep.episode,
                     g_ep_frames, RD16(f0 + F_HEALTH), r0, RD16(f1 + F_HEALTH), r1);
