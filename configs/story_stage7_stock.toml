@@ -1,0 +1,37 @@
+# Suika's stage with the stock a complete run brings: in S006 runs reached
+# stage 7 with 1.49 stock on average and 52 of the 53 failures were there.
+# Nine workers play the stage from the start with 0, 1 or 2 stock; six start
+# at her later cards (refill) with two. Reward as in E021 (dealt 10x, taken
+# 0.5x), which this starts from.
+name = "story-stage7-stock"
+purpose = "Story stage 7 from the start with stock 0-2 (nine workers) and from its later cards, dealt 10x taken 0.5x, warm start from E021"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 0], [7, 0], [7, 0], [7, 0], [7, 0], [7, 0], [7, 0], [7, 0], [7, 0], [7, 6], [7, 4], [7, 3], [7, 3], [7, 2], [7, 1]]
+story_stock = [1, 2, 1, 2, 1, 2, 0, 1, 2, 2, 2, 2, 2, 2, 2]
+story_refill = true
+max_episode_frames = 54000
+n_envs = 15
+seed = 211
+
+[reward]
+damage = 0.5
+damage_dealt = 10.0
+
+[init]
+checkpoint = "runs/E021-story-stage7-whole/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 30_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
