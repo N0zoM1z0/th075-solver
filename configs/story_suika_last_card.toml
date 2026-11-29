@@ -1,0 +1,35 @@
+# Suika's last card (10,000 HP, stage 7, one round left) changes with her
+# health (actions 790/791/792/... below 7,500, 5,000, ...). Whole-card
+# episodes rarely reach the later phases (E017 at 3.8M decisions: P1 spent
+# its rounds around 4,500 HP), so most workers start the card with her
+# health set to a phase boundary (training only). Damage dealt 4x, refill.
+name = "story-suika-last-card"
+purpose = "Story stage 7: Suika's last card from its start and from each health phase (7499/4999/2499), plus the card before and the stage start; from E017"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 0], [7, 2], [7, 2], [7, 1], [7, 1], [7, 1], [7, 1, 7499], [7, 1, 7499], [7, 1, 7499], [7, 1, 4999], [7, 1, 4999], [7, 1, 4999], [7, 1, 2499], [7, 1, 2499], [7, 1, 2499]]
+story_refill = true
+max_episode_frames = 36000
+n_envs = 15
+seed = 141
+
+[reward]
+damage_dealt = 4.0
+
+[init]
+checkpoint = "runs/E017-story-stage7-late/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 30_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

@@ -28,7 +28,7 @@ def _eval_stages(env: dict) -> list:
     always plays whole stages."""
     if env.get("story_stages"):
         return env["story_stages"]
-    return sorted({stage for stage, _ in env.get("story_starts", [])})
+    return sorted({start[0] for start in env.get("story_starts", [])})
 
 
 def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy: bool, seed_offset: int,

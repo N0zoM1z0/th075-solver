@@ -24,10 +24,11 @@ class RolloutWorker:
                  weights_dir: Path, capacity: int, *, layout: P.Layout, worker: int, character: int, opponent: int,
                  difficulty: int,
                  decision_frames: int, max_episode_frames: int, seed: int, boot_ms: int, obs_names_path=None,
-                 story_stage: int = 0, story_round: int = 0, warmup_weights: Path = None, story_refill: bool = False):
+                 story_stage: int = 0, story_round: int = 0, warmup_weights: Path = None, story_refill: bool = False,
+                 story_boss_hp: int = 0):
         self.worker, self.opponent, self.capacity = worker, opponent, capacity
         self.layout = layout
-        self.story_stage, self.story_round = story_stage, story_round
+        self.story_stage, self.story_round, self.story_boss_hp = story_stage, story_round, story_boss_hp
         stage = stage_worker(game_dir, score_dat, work_dir / f"env-{worker:02d}", difficulty)
         self.shm_path = shm_path
         with open(shm_path, "wb") as f:
@@ -47,6 +48,8 @@ class RolloutWorker:
             self.args += ["--story-round", str(story_round), "--warmup-weights", str(Path(warmup_weights).resolve())]
             if story_refill:
                 self.args.append("--story-refill")
+            if story_boss_hp:
+                self.args += ["--story-boss-hp", str(story_boss_hp)]
         env = dict(os.environ)
         if obs_names_path:
             env["TH075_OBS_NAMES"] = str(obs_names_path)
@@ -170,8 +173,13 @@ class RolloutPool:
     @staticmethod
     def _story_args(i, stages, starts, warmup, refill):
         if starts:
-            stage, rounds_left = starts[i % len(starts)]
-            return {"story_stage": stage, "story_round": rounds_left, "warmup_weights": warmup, "story_refill": refill}
+            start = starts[i % len(starts)]
+            stage, rounds_left = start[0], start[1]
+            boss_hp = start[2] if len(start) > 2 else 0
+            if boss_hp and not rounds_left:
+                raise ValueError(f"story start {start}: a boss health needs a mid-stage start")
+            return {"story_stage": stage, "story_round": rounds_left, "warmup_weights": warmup, "story_refill": refill,
+                    "story_boss_hp": boss_hp}
         return {"story_stage": stages[i % len(stages)] if stages else 0}
 
     def collect(self, version: int, greedy: bool = False, steps: int = None):
@@ -206,6 +214,7 @@ class RolloutPool:
                 infos.append({
                     "worker": i, "episode": int(e["episode"]), "opponent": int(e["opponent"]),
                     "story_stage": self.workers[i].story_stage, "story_round": self.workers[i].story_round,
+                    "story_boss_hp": self.workers[i].story_boss_hp,
                     "seed": int(e["episode_seed"]), "outcome": P.OUTCOME_NAMES[int(e["outcome"])],
                     "frames": int(e["episode_frames"]), "decisions": int(e["decision"]),
                     "reward": round(t.reward, 4), "dmg_dealt": float(t.sums[0]), "dmg_taken": float(t.sums[1]),

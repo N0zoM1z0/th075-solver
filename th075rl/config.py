@@ -29,6 +29,8 @@ DEFAULTS = {
         # Mid-stage starts: [stage, boss rounds left] pairs (0 = the stage start)
         # for workers to cycle through instead of story_stages. Each worker plays
         # the stage with the warm-up policy (the init checkpoint) up to that round.
+        # An optional third entry sets the boss's health there (training only),
+        # to start the later phases of a card.
         "story_starts": [],
         # Training only: mid-stage starts give P1 full health and two rounds
         # (as after a flawless earlier part of the stage); stock stays as reached.

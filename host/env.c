@@ -67,7 +67,8 @@ static struct {
     const char *warmup;       // --warmup-weights FILE: policy that plays the stage up to that round
     int story_refill;         // --story-refill: mid-stage starts give P1 full health and two rounds (training only)
     int trace_damage;         // --trace-damage: log every hit P1 takes in episodes (diagnostics)
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int story_boss_hp;        // --story-boss-hp H: mid-stage starts set the boss's health to H (training only)
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -448,7 +449,8 @@ static struct {
 // --trace-damage: one line per health loss of P1 within a round: damage, P1
 // action before and after, boss action, and the nearest opponent object with
 // an attack box (its action is the effect id) with its distance, plus the
-// number of such objects within 100 pixels.
+// number of such objects within 100 pixels; and one line per health loss of
+// the boss with P1's action and both positions.
 static void trace_damage(uint32_t f0, uint32_t f1) {
     static int16_t last_hp = -1, last_act;
     static int last_rounds = -1;
@@ -468,6 +470,16 @@ static void trace_damage(uint32_t f0, uint32_t f1) {
               best >= 0 ? RD16(refs[best].obj + A_ACTION) : -1, best >= 0 ? sqrtf(refs[best].dist) : -1.0f, near);
     }
     last_hp = hp; last_rounds = rounds; last_act = RD16(f0 + A_ACTION);
+    // Damage P1 deals, with where the boss was.
+    static int16_t last_bhp = -1;
+    static int last_brounds = -1;
+    int16_t bhp = RD16(f1 + F_HEALTH);
+    int brounds = RD8(f1 + F_ROUNDS);
+    if (last_bhp >= 0 && brounds == last_brounds && bhp < last_bhp)
+        logf_("dealt %d: P1 action %d at (%.0f,%.0f), boss action %d at (%.0f,%.0f), boss hp %d",
+              last_bhp - bhp, RD16(f0 + A_ACTION), RDF(f0 + A_X), RDF(f0 + A_Y), RD16(f1 + A_ACTION),
+              RDF(f1 + A_X), RDF(f1 + A_Y), bhp);
+    last_bhp = bhp; last_brounds = brounds;
 }
 
 static void account(uint32_t f0, uint32_t f1) {
@@ -1109,6 +1121,13 @@ static int warmup_frame(int phase, uint32_t f0, uint32_t f1) {
             *(volatile int8_t *)(uintptr_t)(f0 + F_ROUNDS) = 2;
             logf_("story refill: P1 hp 10000 rounds 2 stock %d", RD8(G_STORY_STOCK));
         }
+        if (opt.story_boss_hp > 0) {
+            // Training-only: start the round's later phases (boss cards change
+            // with the boss's health) without dealing the damage first.
+            *(volatile int16_t *)(uintptr_t)(f1 + F_HEALTH) = (int16_t)opt.story_boss_hp;
+            *(volatile int16_t *)(uintptr_t)(f1 + F_RECOVERABLE) = (int16_t)opt.story_boss_hp;
+            logf_("story boss hp: %d", opt.story_boss_hp);
+        }
         g_warm_active = 0;
         ep.cur = 0;
         return 0;
@@ -1351,6 +1370,7 @@ int main(int argc, char **argv) {
         else if (ARG("--warmup-weights")) opt.warmup = v;
         else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
         else if (!strcmp(a, "--trace-damage")) opt.trace_damage = 1;
+        else if (ARG("--story-boss-hp")) opt.story_boss_hp = atoi(v);
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }

@@ -15,13 +15,13 @@ def summarize(run_dir: Path, window: int):
     groups = collections.defaultdict(list)
     for line in open(Path(run_dir) / "episodes.jsonl"):
         e = json.loads(line)
-        start = (e.get("story_stage", 0), e.get("story_round", 0))
+        start = (e.get("story_stage", 0), e.get("story_round", 0), e.get("story_boss_hp", 0))
         groups[(start, (e["update"] - 1) // window)].append(e)
     rows = []
     for (start, w), eps in sorted(groups.items()):
         frames = [e["frames"] for e in eps]
         rows.append({
-            "stage": start[0], "rounds_left": start[1],
+            "stage": start[0], "rounds_left": start[1], "boss_hp": start[2],
             "updates": f"{w * window + 1}-{(w + 1) * window}",
             "episodes": len(eps),
             "wins": sum(e["outcome"] == "win" for e in eps),
@@ -38,9 +38,9 @@ def main():
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--window", type=int, default=250, help="updates per row")
     args = ap.parse_args()
-    print("stage left updates     episodes  win%  boss rounds  P1 lost  dealt/kf  taken/kf")
+    print("stage left boss_hp updates     episodes  win%  boss rounds  P1 lost  dealt/kf  taken/kf")
     for r in summarize(args.run_dir, args.window):
-        print(f"{r['stage']:5} {r['rounds_left']:4} {r['updates']:>10} {r['episodes']:9} {100 * r['wins'] / r['episodes']:5.0f}"
+        print(f"{r['stage']:5} {r['rounds_left']:4} {r['boss_hp'] or '':>7} {r['updates']:>10} {r['episodes']:9} {100 * r['wins'] / r['episodes']:5.0f}"
               f" {r['boss_rounds']:12.2f} {r['p1_rounds_lost']:8.2f} {r['dealt_per_kf']:9.0f} {r['taken_per_kf']:9.0f}")
 
 
