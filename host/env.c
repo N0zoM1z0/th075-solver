@@ -71,7 +71,8 @@ static struct {
     int story_stock;          // --story-stock N: Story episodes start with N stock (training only; -1: as reached)
     int story_save_replay;    // --story-save-replay: after a clear, go through the ending and save the replay
     int run_offset;           // --run-offset K: Story/Arcade runs are numbered from K (to replay one run)
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0};
+    const char *trace_state;  // --trace-state FILE: one line per Fighting frame of every battle (diagnostics)
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -643,6 +644,9 @@ static int read_action(void) {
 }
 
 // ---------------------------------------------------------------- menus
+#ifndef DIK_LCONTROL
+#define DIK_LCONTROL 0x1D
+#endif
 static void tap(int dik) { if (g_frame % 8 < 2) g_keys[dik] = 0x80; }
 static void navigate(int scene, uint32_t owner) {
     if (scene == SCENE_TITLE && owner) {
@@ -1103,10 +1107,14 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
     if (sr.stage_over || phase != PHASE_FIGHTING) {
         if (phase == PHASE_STORY_CONTINUE_PROMPT) story_finish("failed");
         ep.cur = 0;
-        // Advance dialogue only. Input during knockout and recovery screens is
-        // left neutral, as in training: A pressed there can keep P1's
-        // round-ready flag from being set, which stalls StoryRoundRecovery.
-        if (phase == PHASE_STORY_DIALOGUE) tap(DIK_A);
+        // Dialogue: hold Ctrl, which lets the game advance it one step per frame
+        // (FighterActionProcess: g_InputCanCancel). A replay does not record
+        // dialogue input and its playback advances dialogue the same way, so
+        // the run and its playback spend the same frames there; with A taps
+        // the stage 6 intro ran 115 frames longer than in playback, which
+        // turned Yukari's orbiting card (its angle grows every frame) and
+        // desynchronized the replay. Other screens get no input, as in training.
+        if (phase == PHASE_STORY_DIALOGUE) g_keys[DIK_LCONTROL] = 0x80;
         return;
     }
     if (++sr.stage_frames > (uint32_t)opt.max_episode_frames) {
@@ -1222,6 +1230,47 @@ static void frame_hook(void) {
     int in_battle = scene == SCENE_BATTLE && owner && f0 && f1;
     int phase = in_battle ? RD8(owner + BATTLE_PHASE) : -1;
     if (in_battle) track_actions(f0, f1);
+    if (opt.trace_state && in_battle) {
+        // Phase changes with their frame, to compare dialogue lengths.
+        static FILE *pf; static int last_phase = -2, last_st = -1; static uint64_t since;
+        if (!pf) { char p[1100]; snprintf(p, sizeof p, "%s.phases", opt.trace_state); pf = fopen(p, "w"); }
+        int st = RD8(G_STAGE);
+        if (phase != last_phase || st != last_st) {
+            if (pf) fprintf(pf, "stage %d phase %d -> %d after %llu frames (mode %d)\n", last_st, last_phase, phase,
+                            (unsigned long long)(g_frame - since), RD8(G_REPLAY_MODE));
+            last_phase = phase; last_st = st; since = g_frame;
+        }
+    }
+    if (opt.trace_state && in_battle && phase == PHASE_FIGHTING) {
+        // Compare a run with the playback of its replay: per Fighting frame of
+        // each battle, both fighters and the CRT rand state.
+        static FILE *tf;
+        static int last_stage = -1;
+        static uint32_t n;
+        if (!tf) tf = fopen(opt.trace_state, "w");
+        int st = RD8(G_STAGE);
+        if (st != last_stage) { last_stage = st; n = 0; }
+        uint32_t *hr = crt_holdrand_ptr();
+        // TH075_TRACE_OBJ=stage:frame:count also lists the boss's objects in that window.
+        static int ow_stage = -1, ow_from, ow_n;
+        if (ow_stage == -1) { const char *e = getenv("TH075_TRACE_OBJ"); ow_stage = 0; if (e) sscanf(e, "%d:%d:%d", &ow_stage, &ow_from, &ow_n); }
+        if (tf && st == ow_stage && (int)n >= ow_from && (int)n < ow_from + ow_n) {
+            ObjRef refs[256];
+            int k = collect_objects(f1, 0, 0, 0, refs, 0, 256);
+            for (int i = 0; i < k; i++) {
+                uint32_t o = refs[i].obj;
+                fprintf(tf, "  obj %d act %d stg %d frm %d at %.2f %.2f hit %d coll %d hits %d mult %.3f %.3f %.3f\n", i,
+                        RD16(o + A_ACTION), RD16(o + A_ANIM_STAGE), RD16(o + A_ANIM_FRAME), RDF(o + A_X), RDF(o + A_Y),
+                        refs[i].hit, (int)RDU32(o + 0x7C), RD16(o + 0x80), RDF(o + 0x9C), RDF(o + 0xA0), RDF(o + 0xA4));
+            }
+        }
+        if (tf && n == 0) fprintf(tf, "  stage %d first Fighting frame at host frame %llu, boss +0xF12 %d\n", st,
+                                  (unsigned long long)g_frame, RD16(f1 + 0xF12));
+        if (tf) fprintf(tf, "%d %u | %d %d %.2f %.2f %d %d | %d %d %.2f %.2f %d %d | %08x\n", st, n++,
+                        RD16(f0 + A_ACTION), RD16(f0 + A_ANIM_STAGE), RDF(f0 + A_X), RDF(f0 + A_Y), RD16(f0 + F_HEALTH),
+                        RD8(f0 + F_ROUNDS), RD16(f1 + A_ACTION), RD16(f1 + A_ANIM_STAGE), RDF(f1 + A_X), RDF(f1 + A_Y),
+                        RD16(f1 + F_HEALTH), RD8(f1 + F_ROUNDS), hr ? *hr : 0);
+    }
 
     if (opt.mode == MODE_PLAYBACK) { playback_frame(scene, owner, phase, f0, f1); return; }
     if (opt.mode == MODE_STORY_RUN) {
@@ -1450,6 +1499,7 @@ int main(int argc, char **argv) {
         else if (ARG("--story-stock")) opt.story_stock = atoi(v);
         else if (!strcmp(a, "--story-save-replay")) opt.story_save_replay = 1;
         else if (ARG("--run-offset")) opt.run_offset = atoi(v);
+        else if (ARG("--trace-state")) opt.trace_state = v;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
