@@ -1,0 +1,35 @@
+# Yuyuko's stage with little or no stock: in complete runs (S004) it took
+# 0.72 stock per clear. Two thirds of the workers start with no stock (losing
+# both rounds ends the episode, as spending a stock costs a 1CC), one third
+# with one. Warm start from E019, which wins the stage from the start always
+# (C009).
+name = "story-stage5-stock0"
+purpose = "Story stage 5 from the start with stock 0 (two thirds) or 1, damage dealt 4x, warm start from E019"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [5]
+story_stock = [0, 0, 1]
+max_episode_frames = 36000
+n_envs = 15
+seed = 181
+
+[reward]
+damage_dealt = 4.0
+
+[init]
+checkpoint = "runs/E019-story-stage5/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
