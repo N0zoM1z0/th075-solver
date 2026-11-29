@@ -127,8 +127,14 @@ def play(replay: Path, *, prefix: Path, display: str, timeout: float, log=print,
             # A replay holds one record per match (several for Arcade). Record each
             # match when a side runs out of rounds; the next match starts when both
             # sides have rounds again. Stop after the last match or on timeout.
-            matches, in_match, ended_at = [], True, None
+            matches, in_match, ended_at, last_press = [], True, None, 0.0
             while time.time() - t1 < timeout:
+                # Between matches, A advances result screens (Story stages pass
+                # through one); playback ignores keys during battle, and dialogue
+                # advances one step per frame either way.
+                if not in_match and time.time() - last_press > 3.0:
+                    press(env, KEY_A)
+                    last_press = time.time()
                 f0, f1 = mem.u32(G_FIGHTERS), mem.u32(G_FIGHTERS + 4)
                 if f0 and f1:
                     r0, r1 = mem.i8(f0 + F_ROUNDS), mem.i8(f1 + F_ROUNDS)
@@ -144,7 +150,7 @@ def play(replay: Path, *, prefix: Path, display: str, timeout: float, log=print,
                             break
                     elif not in_match and r0 > 0 and r1 > 0 and mem.i8(G_REPLAY_MODE) in (2, 4):
                         in_match = True
-                if not in_match and time.time() - ended_at > 45:
+                if not in_match and time.time() - ended_at > 180:
                     break  # no further match: the replay is over
                 time.sleep(0.1)
             else:
