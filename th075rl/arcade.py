@@ -94,13 +94,20 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
             if save_replays_to:
                 args.append("--story-save-replay")
             args += list(worker_args)
-            procs.append((i, subprocess.Popen(args, cwd=stage, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-                                              text=True)))
+            # With log_dir the log goes straight to a file: a trace fills a pipe
+            # long before the processes read last would be drained.
+            if log_dir:
+                log_dir.mkdir(parents=True, exist_ok=True)
+                sink = open(log_dir / f"worker-{i}.log", "w")
+            else:
+                sink = subprocess.PIPE
+            procs.append((i, subprocess.Popen(args, cwd=stage, stdout=subprocess.DEVNULL, stderr=sink, text=True)))
+            if log_dir:
+                sink.close()
         for i, p in procs:
             _, err = p.communicate()
             if log_dir:
-                log_dir.mkdir(parents=True, exist_ok=True)
-                (log_dir / f"worker-{i}.log").write_text(err)
+                err = (log_dir / f"worker-{i}.log").read_text()
             for line in err.splitlines():
                 m = STORY_LINE.match(line.strip())
                 if not m:
