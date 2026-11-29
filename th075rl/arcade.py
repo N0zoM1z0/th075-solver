@@ -19,6 +19,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from . import protocol as P
 from .export import binary_for_checkpoint, load_checkpoint
 from .model import ActorCritic
 from .runlog import ROOT
@@ -177,6 +178,9 @@ def main():
     ap.add_argument("--max-match-frames", type=int, default=36000)
     ap.add_argument("--keep-replays", type=int, default=3, help="replays to copy into --out")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--binary", type=Path,
+                    help="worker binary (default: the current build when its observation matches the bundle, "
+                         "else a member's run copy)")
     args = ap.parse_args()
     pairs = [p.split("=", 1) for p in args.policy]
     per = {int(k): Path(v) for k, v in pairs if not k.startswith("s")}
@@ -186,7 +190,16 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="th075bundle-") as tmp:
         manifest = build_bundle(args.default, per, Path(tmp), per_stage)
-        binary = Path(manifest["binary"])
+        # The current build carries the latest runner fixes; a member's run copy
+        # is only needed when the build's observation no longer matches.
+        build = ROOT / "build/host/th075env"
+        if args.binary:
+            binary = args.binary
+        elif build.exists() and P.describe(build)["obs_dim"] == manifest["obs_dim"]:
+            binary = build
+        else:
+            binary = Path(manifest["binary"])
+        manifest["binary"] = str(binary)
         if args.story:
             res = run_story(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
                             max_stage_frames=args.max_match_frames, binary=binary)
