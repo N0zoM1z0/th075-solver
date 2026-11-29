@@ -1,0 +1,20 @@
+# The stage 5 and stage 7 specialists, whole stages from the stage start.
+name = "C009-story-stage5-stage7"
+purpose = "E019 on stage 5 and E020 on stage 7: whole stages from the start, 60 greedy episodes each"
+episodes_per_worker = 4
+seed_offset = 1_000_003
+modes = ["greedy"]
+# A whole stage 7 can outlast the training cap of 36,000 frames.
+max_episode_frames = 72000
+
+[[entry]]
+label = "E019 final, stage 5"
+run = "story-stage5"
+checkpoint = "final"
+story_stage = 5
+
+[[entry]]
+label = "E020 final, stage 7"
+run = "story-suika-last-card-aggressive"
+checkpoint = "final"
+story_stage = 7
