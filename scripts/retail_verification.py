@@ -12,6 +12,7 @@ import json
 import sys
 from pathlib import Path
 
+
 def main(run_dir: Path):
     story = json.loads((run_dir / "story.json").read_text())
     by_replay = {r["replay"]: r for r in story["run_list"] if r.get("replay")}
