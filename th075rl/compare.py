@@ -30,6 +30,7 @@ from pathlib import Path
 import torch
 
 from .evaluate import evaluate
+from .export import binary_for_checkpoint
 from .model import ActorCritic
 from .runlog import EXPERIMENTS, RUNS
 
@@ -83,7 +84,8 @@ def main():
                 r = evaluate(model, ck["config"], episodes_per_worker=spec.get("episodes_per_worker", 4),
                              greedy=mode == "greedy", seed_offset=spec.get("seed_offset", 1_000_003),
                              work_dir=Path(tmp), opponents=[entry.get("opponent", 0)], shm_prefix="th075rl-cmp",
-                             difficulty=difficulty, story_stages=[stage] if stage else [])
+                             difficulty=difficulty, story_stages=[stage] if stage else [],
+                             binary=binary_for_checkpoint(ck_path, ck))
             opponent = r["episode_list"][0]["opponent"] if r["episode_list"] else entry.get("opponent", 0)
             row = {"label": entry["label"], "run": run.name, "checkpoint": str(ck_path.relative_to(RUNS)),
                    "checkpoint_decisions": ck["decisions"], "opponent": opponent, "story_stage": stage, "mode": mode,

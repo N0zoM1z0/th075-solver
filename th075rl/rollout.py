@@ -21,16 +21,18 @@ from .vecenv import RewardWeights, WorkerError, deadline
 
 class RolloutWorker:
     def __init__(self, binary: Path, game_dir: Path, score_dat: Path, work_dir: Path, shm_path: Path,
-                 weights_dir: Path, capacity: int, *, worker: int, character: int, opponent: int, difficulty: int,
+                 weights_dir: Path, capacity: int, *, layout: P.Layout, worker: int, character: int, opponent: int,
+                 difficulty: int,
                  decision_frames: int, max_episode_frames: int, seed: int, boot_ms: int, obs_names_path=None,
                  story_stage: int = 0):
         self.worker, self.opponent, self.capacity = worker, opponent, capacity
+        self.layout = layout
         self.story_stage = story_stage
         stage = stage_worker(game_dir, score_dat, work_dir / f"env-{worker:02d}", difficulty)
         self.shm_path = shm_path
         with open(shm_path, "wb") as f:
-            f.truncate(capacity * P.ROLLOUT_REC.itemsize)
-        self.recs = np.memmap(shm_path, dtype=P.ROLLOUT_REC, mode="r+", shape=(capacity,))
+            f.truncate(capacity * layout.rollout_rec.itemsize)
+        self.recs = np.memmap(shm_path, dtype=layout.rollout_rec, mode="r+", shape=(capacity,))
         act_r, act_w = os.pipe()
         obs_r, obs_w = os.pipe()
         self.args = [str(Path(binary).resolve()), "--game", str(stage), "--fd-in", str(act_r), "--fd-out", str(obs_w),
@@ -62,10 +64,11 @@ class RolloutWorker:
         return buf
 
     def read_hello(self):
-        m = np.frombuffer(self._read(P.ENV_MSG_SIZE), dtype=P.ENV_MSG, count=1)[0]
-        if m["magic"] != P.PROTO_MAGIC or m["type"] != P.MSG_HELLO or m["version"] != P.PROTO_VERSION:
+        dt = self.layout.env_msg
+        m = np.frombuffer(self._read(dt.itemsize), dtype=dt, count=1)[0]
+        if m["magic"] != P.PROTO_MAGIC or m["type"] != P.MSG_HELLO or m["version"] != self.layout.version:
             raise WorkerError(f"worker {self.worker}: bad HELLO")
-        if m["msg_size"] != P.ENV_MSG_SIZE or m["obs_dim"] != P.OBS_DIM:
+        if m["msg_size"] != dt.itemsize or m["obs_dim"] != self.layout.obs_dim:
             raise WorkerError(f"worker {self.worker}: protocol mismatch")
         return m
 
@@ -135,13 +138,14 @@ class RolloutPool:
         self.n, self.steps, self.reward = n_envs, steps, reward
         self.collect_timeout = collect_timeout
         self.obs_names_path = work_dir / "obs_names.txt"
+        self.layout = P.layout_for(binary)
         capacity = 2 * steps + 8
         self.workers = []
         try:
             for i in range(n_envs):
                 self.workers.append(RolloutWorker(
                     binary, game_dir, score_dat, work_dir, Path(f"/dev/shm/{shm_prefix}-{i:02d}"), weights_dir,
-                    capacity, worker=i, character=character, opponent=opponents[i % len(opponents)],
+                    capacity, layout=self.layout, worker=i, character=character, opponent=opponents[i % len(opponents)],
                     difficulty=difficulty, decision_frames=decision_frames, max_episode_frames=max_episode_frames,
                     seed=seed, boot_ms=boot_ms_base + 7919 * i + 1000 * seed,
                     obs_names_path=self.obs_names_path if i == 0 else None,

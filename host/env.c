@@ -177,7 +177,12 @@ static void emit_frame(Frame fr, int facing) {
 // The CPU AI's private decision state is deliberately not observed.
 static const uint32_t k_frame_flags[] = {0x1, 0x2, 0x4, 0x10, 0x20, 0x40, 0x80, 0x100, 0x800, 0x1000, 0x2000, 0x4000, 0x100000};
 static const uint32_t k_attack_flags[] = {0x1, 0x2, 0x4, 0x8, 0x10, 0x20, 0x80, 0x100, 0x400, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000};
-#define NOBJ 10
+#define NOBJ 10        // object slots in the version-2 part of the observation
+#define NOBJ_EXTRA 14  // further slots appended in version 3
+#define GRID_W 8       // hostile-bullet density grid around P1 (version 3)
+#define GRID_H 6
+#define GRID_CELL_X 160.0f  // the grid spans the whole 1280-pixel stage width around P1
+#define GRID_CELL_Y 80.0f
 
 typedef struct { float *o; int n; char (*names)[32]; } ObsBuilder;
 static void put(ObsBuilder *b, const char *name, float v) {
@@ -322,6 +327,35 @@ static int cmp_obj(const void *a, const void *b) {
     if (p->hit != q->hit) return q->hit - p->hit;
     return p->dist < q->dist ? -1 : p->dist > q->dist;
 }
+static void put_object_slot(ObsBuilder *b0, int i, const ObjRef *refs, int n, float sx, float sy, int dir) {
+    ObsBuilder *bp = b0;
+    {
+        char p[16], nm[32];
+        snprintf(p, sizeof p, "obj%d", i);
+#define PUTO(field, value) do { snprintf(nm, sizeof nm, "%s_%s", p, field); put(bp, nm, value); } while (0)
+        if (i < n) {
+            uint32_t ob = refs[i].obj, fi = RDU32(ob + A_FRAME_INFO);
+            int facing = RD8(ob + A_FACING);
+            Box hit;
+            boxes(ob, fi, FI_HIT_BOXES, sx, sy, dir, &hit);
+            PUTO("present", 1);
+            PUTO("mine", refs[i].self);
+            PUTO("dx", (RDF(ob + A_X) - sx) * dir / 640);
+            PUTO("dy", (RDF(ob + A_Y) - sy) / 240);
+            PUTO("vx", facing * RDF(ob + A_VX) * dir / 10);
+            PUTO("vy", RDF(ob + A_VY) / 10);
+            PUTO("has_hit", hit.n > 0);
+            put_box(bp, p, &hit);
+            PUTO("damage", fi ? RD16(fi + FI_DAMAGE) / 1000.0f : 0);
+            PUTO("hits_left", clampf(RD16(ob + 0x80) / 5.0f, -1, 2));
+        } else {
+            static const char *fields[] = {"present", "mine", "dx", "dy", "vx", "vy", "has_hit", "l", "t", "r", "b", "damage", "hits_left"};
+            for (int k = 0; k < 13; k++) PUTO(fields[k], 0);
+        }
+#undef PUTO
+    }
+}
+
 static int g_last_action = -1;
 static uint32_t g_ep_frames;
 static int g_obj_total;  // objects seen at the last observation (diagnostics)
@@ -341,34 +375,26 @@ static void build_obs(float *o, char (*names)[32]) {
     n = collect_objects(f1, 0, sx, sy, refs, n, 256);
     g_obj_total = n;
     qsort(refs, n, sizeof refs[0], cmp_obj);
-    for (int i = 0; i < NOBJ; i++) {
-        char p[16], nm[32];
-        snprintf(p, sizeof p, "obj%d", i);
-#define PUTO(field, value) do { snprintf(nm, sizeof nm, "%s_%s", p, field); put(&b, nm, value); } while (0)
-        if (i < n) {
-            uint32_t ob = refs[i].obj, fi = RDU32(ob + A_FRAME_INFO);
-            int facing = RD8(ob + A_FACING);
-            Box hit;
-            boxes(ob, fi, FI_HIT_BOXES, sx, sy, dir, &hit);
-            PUTO("present", 1);
-            PUTO("mine", refs[i].self);
-            PUTO("dx", (RDF(ob + A_X) - sx) * dir / 640);
-            PUTO("dy", (RDF(ob + A_Y) - sy) / 240);
-            PUTO("vx", facing * RDF(ob + A_VX) * dir / 10);
-            PUTO("vy", RDF(ob + A_VY) / 10);
-            PUTO("has_hit", hit.n > 0);
-            put_box(&b, p, &hit);
-            PUTO("damage", fi ? RD16(fi + FI_DAMAGE) / 1000.0f : 0);
-            PUTO("hits_left", clampf(RD16(ob + 0x80) / 5.0f, -1, 2));
-        } else {
-            static const char *fields[] = {"present", "mine", "dx", "dy", "vx", "vy", "has_hit", "l", "t", "r", "b", "damage", "hits_left"};
-            for (int k = 0; k < 13; k++) PUTO(fields[k], 0);
-        }
-#undef PUTO
-    }
+    for (int i = 0; i < NOBJ; i++) put_object_slot(&b, i, refs, n, sx, sy, dir);
     put(&b, "dist_x", fabsf(RDF(f1 + A_X) - sx) / 640);
     put(&b, "dist_y", (RDF(f1 + A_Y) - sy) / 240);
     put(&b, "episode_progress", (float)g_ep_frames / (float)opt.max_episode_frames);
+    // Version 3: more object slots, then counts of the opponent's objects with an
+    // attack box in an 8x6 grid around P1: 160-pixel columns from -640 to +640
+    // along P1's facing, 80-pixel rows from -40 to +440 relative to P1.
+    for (int i = NOBJ; i < NOBJ + NOBJ_EXTRA; i++) put_object_slot(&b, i, refs, n, sx, sy, dir);
+    float grid[GRID_W * GRID_H] = {0};
+    for (int i = 0; i < n; i++) {
+        if (refs[i].self || !refs[i].hit) continue;
+        float rx = (RDF(refs[i].obj + A_X) - sx) * dir, ry = RDF(refs[i].obj + A_Y) - sy;
+        int gx = (int)floorf((rx + GRID_W * GRID_CELL_X / 2) / GRID_CELL_X), gy = (int)floorf((ry + 40.0f) / GRID_CELL_Y);
+        if (gx >= 0 && gx < GRID_W && gy >= 0 && gy < GRID_H) grid[gy * GRID_W + gx] += 1;
+    }
+    for (int k = 0; k < GRID_W * GRID_H; k++) {
+        char nm[32];
+        snprintf(nm, sizeof nm, "grid_%d_%d", k % GRID_W, k / GRID_W);
+        put(&b, nm, fminf(grid[k], 8.0f) / 4.0f);
+    }
     if (b.n != OBS_DIM) FAIL("observation has %d entries, protocol.h says %d", b.n, OBS_DIM);
 }
 
@@ -1096,8 +1122,8 @@ static void write_obs_names(void) {
     fclose(f);
 }
 static void describe(void) {
-    printf("{\n  \"protocol_version\": %d,\n  \"obs_dim\": %d,\n  \"obs_ints\": %d,\n  \"msg_size\": %zu,\n", PROTO_VERSION, OBS_DIM,
-           OBS_INTS, sizeof(EnvMsg));
+    printf("{\n  \"protocol_version\": %d,\n  \"obs_dim\": %d,\n  \"obs_ints\": %d,\n  \"msg_size\": %zu,\n  \"rollout_rec_size\": %zu,\n",
+           PROTO_VERSION, OBS_DIM, OBS_INTS, sizeof(EnvMsg), sizeof(RolloutRec));
     printf("  \"decision_frames\": %d,\n  \"actions\": [\n", opt.decision_frames);
     for (int i = 0; i < g_nactions; i++) {
         printf("    {\"index\": %d, \"name\": \"%s\", \"expect_cmd\": %d, \"frames\": \"", i, g_actions[i].name, g_actions[i].expect_cmd);

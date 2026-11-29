@@ -68,6 +68,31 @@ class ActorCritic(nn.Module):
         return logits, self.v_head(g).squeeze(-1)
 
     @torch.no_grad()
+    def load_compatible(self, state: dict, shape: dict) -> bool:
+        """Load weights trained with an equal shape, or with an observation that
+        is a prefix of this model's (newer protocol versions only append
+        entries). Inputs the old network did not have start with zero weight,
+        so the expanded network computes exactly what the old one did.
+        Returns True when the observation was expanded."""
+        if shape == self.shape:
+            self.load_state_dict(state)
+            return False
+        same = {k: v for k, v in shape.items() if k != "obs_dim"} == {k: v for k, v in self.shape.items() if k != "obs_dim"}
+        if not same or shape["obs_dim"] > self.shape["obs_dim"]:
+            raise ValueError(f"cannot load a network of shape {shape} into {self.shape}")
+        old_f = shape["obs_dim"] - shape["obs_ints"]
+        new_f = self.shape["obs_dim"] - self.shape["obs_ints"]
+        state = dict(state)
+        for key in ("pi.0.weight", "v.0.weight"):
+            w = state[key]
+            grown = torch.zeros(w.shape[0], w.shape[1] + new_f - old_f, dtype=w.dtype)
+            grown[:, :old_f] = w[:, :old_f]
+            grown[:, new_f:] = w[:, old_f:]
+            state[key] = grown
+        self.load_state_dict(state)
+        return True
+
+    @torch.no_grad()
     def export(self, path: Path, version: int):
         """Write the actor in host/policy.h format 1 (matrices input-major)."""
         s = self.shape

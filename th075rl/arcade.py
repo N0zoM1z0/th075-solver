@@ -19,7 +19,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from .export import load_checkpoint
+from .export import binary_for_checkpoint, load_checkpoint
 from .runlog import ROOT
 from .stage import stage_worker
 
@@ -32,18 +32,27 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict 
     """Export checkpoints into <dest>/policy-default.bin, policy-oppNN.bin and policy-stageNN.bin."""
     dest.mkdir(parents=True, exist_ok=True)
     manifest = {}
+    dims = set()
     if default:
-        model, _ = load_checkpoint(default)
+        model, ck = load_checkpoint(default)
         model.export(dest / "policy-default.bin", 0)
         manifest["default"] = str(default)
+        manifest["binary"] = str(binary_for_checkpoint(default, ck))
+        dims.add(ck["model_shape"]["obs_dim"])
     for opp, ck in per_opponent.items():
-        model, _ = load_checkpoint(ck)
+        model, c = load_checkpoint(ck)
         model.export(dest / f"policy-opp{opp:02d}.bin", 0)
         manifest[str(opp)] = str(ck)
+        manifest.setdefault("binary", str(binary_for_checkpoint(ck, c)))
+        dims.add(c["model_shape"]["obs_dim"])
     for stage, ck in (per_stage or {}).items():
-        model, _ = load_checkpoint(ck)
+        model, c = load_checkpoint(ck)
         model.export(dest / f"policy-stage{stage:02d}.bin", 0)
         manifest[f"s{stage}"] = str(ck)
+        manifest.setdefault("binary", str(binary_for_checkpoint(ck, c)))
+        dims.add(c["model_shape"]["obs_dim"])
+    if len(dims) > 1:
+        raise ValueError(f"a bundle needs one observation layout, got {sorted(dims)}")
     return manifest
 
 
@@ -175,13 +184,14 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="th075bundle-") as tmp:
         manifest = build_bundle(args.default, per, Path(tmp), per_stage)
+        binary = Path(manifest["binary"])
         if args.story:
             res = run_story(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
-                            max_stage_frames=args.max_match_frames)
+                            max_stage_frames=args.max_match_frames, binary=binary)
         else:
             res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
                              out_dir=args.out / "replays", max_match_frames=args.max_match_frames,
-                             keep_replays=args.keep_replays)
+                             keep_replays=args.keep_replays, binary=binary)
     res["policies"] = manifest
     res["difficulty"] = args.difficulty
     res["command"] = sys.argv

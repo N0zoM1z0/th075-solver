@@ -99,11 +99,13 @@ def main():
     cfg = ck["config"]
     model = ActorCritic(**ck["model_shape"])
     model.load_state_dict(ck["model"])
+    from .export import binary_for_checkpoint
+    binary = binary_for_checkpoint(args.checkpoint, ck)
     opponents = [int(x) for x in args.opponents.split(",")] if args.opponents else None
     with tempfile.TemporaryDirectory(prefix="th075eval-") as tmp:
         res = evaluate(model, cfg, episodes_per_worker=args.episodes_per_worker, greedy=args.greedy,
                        seed_offset=args.seed_offset, work_dir=Path(tmp), n_envs=args.n_envs, opponents=opponents,
-                       difficulty=args.difficulty)
+                       difficulty=args.difficulty, binary=binary)
     res["checkpoint"] = str(args.checkpoint)
     text = json.dumps({k: v for k, v in res.items() if k != "episode_list"}, indent=2)
     print(text)

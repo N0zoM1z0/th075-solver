@@ -1,16 +1,23 @@
 """Wire format shared with host/protocol.h.
 
-The layout is packed little-endian; ``EnvWorker`` validates it against the
-HELLO message every worker sends before its first episode.
+The layout is packed little-endian. Only the observation length differs
+between protocol versions (2: 279, 3: 509), so a ``Layout`` is built for the
+version a given worker binary reports with ``--describe``; that lets runs
+recorded with an older binary be evaluated with their own binary.
 """
+import json
 import struct
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
 PROTO_MAGIC = 0x35373054
-PROTO_VERSION = 2
-OBS_DIM = 279
+PROTO_VERSION = 3   # this source tree's worker
+OBS_DIM = 509
 OBS_INTS = 4
+OBS_DIMS = {2: 279, 3: 509}
 
 MSG_HELLO = 1
 MSG_STEP = 2
@@ -25,7 +32,7 @@ OUTCOME_TIMEOUT = 4
 OUTCOME_ABORT = 5
 OUTCOME_NAMES = {0: "none", 1: "win", 2: "loss", 3: "draw", 4: "timeout", 5: "abort"}
 
-ENV_MSG = np.dtype([
+_HEADER = [
     ("magic", "<u4"), ("type", "<u2"), ("version", "<u2"),
     ("msg_size", "<u4"), ("obs_dim", "<u4"), ("n_actions", "<u4"),
     ("seq", "<u4"), ("episode", "<u4"), ("decision", "<u4"),
@@ -35,13 +42,43 @@ ENV_MSG = np.dtype([
     ("p1_hp", "<i2"), ("p2_hp", "<i2"),
     ("dmg_dealt", "<f4"), ("dmg_taken", "<f4"),
     ("spirit_drained", "<f4"), ("spirit_lost", "<f4"),
-    ("obs", "<f4", (OBS_DIM,)),
-])
-ENV_MSG_SIZE = ENV_MSG.itemsize
+]
 
-ROLLOUT_REC = np.dtype([
-    ("msg", ENV_MSG), ("action", "<i4"), ("logp", "<f4"), ("weights_version", "<u4"), ("reserved", "<u4"),
-])
+
+@dataclass(frozen=True)
+class Layout:
+    version: int
+    obs_dim: int
+
+    @property
+    def env_msg(self):
+        return np.dtype(_HEADER + [("obs", "<f4", (self.obs_dim,))])
+
+    @property
+    def rollout_rec(self):
+        return np.dtype([("msg", self.env_msg), ("action", "<i4"), ("logp", "<f4"),
+                         ("weights_version", "<u4"), ("reserved", "<u4")])
+
+
+def describe(binary: Path) -> dict:
+    out = subprocess.run([str(binary), "--describe"], capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+def layout_for(binary: Path) -> Layout:
+    """Layout of a worker binary, checked against the sizes it reports."""
+    d = describe(binary)
+    layout = Layout(d["protocol_version"], d["obs_dim"])
+    if layout.env_msg.itemsize != d["msg_size"] or ("rollout_rec_size" in d and
+                                                    layout.rollout_rec.itemsize != d["rollout_rec_size"]):
+        raise RuntimeError(f"{binary}: message layout does not match this trainer")
+    return layout
+
+
+CURRENT = Layout(PROTO_VERSION, OBS_DIM)
+ENV_MSG = CURRENT.env_msg
+ENV_MSG_SIZE = ENV_MSG.itemsize
+ROLLOUT_REC = CURRENT.rollout_rec
 
 _ACT = struct.Struct("<IIi")
 CMD = struct.Struct("<IIIIII")   # magic, type, weights_version, steps, greedy, reserved
