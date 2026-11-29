@@ -480,6 +480,14 @@ static void trace_damage(uint32_t f0, uint32_t f1) {
               last_bhp - bhp, RD16(f0 + A_ACTION), RDF(f0 + A_X), RDF(f0 + A_Y), RD16(f1 + A_ACTION),
               RDF(f1 + A_X), RDF(f1 + A_Y), bhp);
     last_bhp = bhp; last_brounds = brounds;
+    // Every 30 frames: the boss's state and whether it can be hit at all.
+    if (g_frame % 30 == 0) {
+        uint32_t fi = RDU32(f1 + A_FRAME_INFO);
+        logf_("state: boss action %d stage %d at (%.0f,%.0f) hurt boxes %d hp %d invuln %d | P1 action %d at (%.0f,%.0f) hp %d",
+              RD16(f1 + A_ACTION), RD16(f1 + A_ANIM_STAGE), RDF(f1 + A_X), RDF(f1 + A_Y),
+              fi ? vec_count(fi + FI_HURT_BOXES, 16) : -1, bhp, RD16(f1 + A_HIT_INVULN), RD16(f0 + A_ACTION),
+              RDF(f0 + A_X), RDF(f0 + A_Y), hp);
+    }
 }
 
 static void account(uint32_t f0, uint32_t f1) {
