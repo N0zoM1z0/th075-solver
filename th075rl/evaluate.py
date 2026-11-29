@@ -33,7 +33,7 @@ def _eval_stages(env: dict) -> list:
 
 def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy: bool, seed_offset: int,
              work_dir: Path, n_envs: int = None, opponents=None, difficulty=None, shm_prefix="th075rl-eval",
-             binary: Path = None, story_stages=None):
+             binary: Path = None, story_stages=None, max_episode_frames: int = None):
     env = cfg["env"]
     work_dir.mkdir(parents=True, exist_ok=True)
     weights = work_dir / "weights"
@@ -45,7 +45,7 @@ def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy:
         work_dir=work_dir, weights_dir=weights, shm_prefix=shm_prefix, n_envs=n, steps=2048,
         character=env["character"], opponents=opponents or env["opponents"],
         difficulty=env["difficulty"] if difficulty is None else difficulty,
-        decision_frames=env["decision_frames"], max_episode_frames=env["max_episode_frames"],
+        decision_frames=env["decision_frames"], max_episode_frames=max_episode_frames or env["max_episode_frames"],
         seed=env["seed"] + seed_offset, reward=RewardWeights(**cfg["reward"]),
         story_stages=_eval_stages(env) if story_stages is None else story_stages)
     per_worker = collections.defaultdict(list)

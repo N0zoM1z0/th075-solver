@@ -14,6 +14,7 @@ an opponent:
     checkpoint = "final"                # or "decisions<=5333333" (latest checkpoint at or below)
     opponent = 4
     # difficulty = 3                    # optional, here or at the top; default: the run's own
+    # max_episode_frames = 72000        # optional, here or at the top; default: the run's own
 
 Results go to experiments/comparisons/<name>/ (spec, results.json, results.md).
 
@@ -85,7 +86,8 @@ def main():
                              greedy=mode == "greedy", seed_offset=spec.get("seed_offset", 1_000_003),
                              work_dir=Path(tmp), opponents=[entry.get("opponent", 0)], shm_prefix="th075rl-cmp",
                              difficulty=difficulty, story_stages=[stage] if stage else [],
-                             binary=binary_for_checkpoint(ck_path, ck))
+                             binary=binary_for_checkpoint(ck_path, ck),
+                             max_episode_frames=entry.get("max_episode_frames", spec.get("max_episode_frames")))
             opponent = r["episode_list"][0]["opponent"] if r["episode_list"] else entry.get("opponent", 0)
             row = {"label": entry["label"], "run": run.name, "checkpoint": str(ck_path.relative_to(RUNS)),
                    "checkpoint_decisions": ck["decisions"], "opponent": opponent, "story_stage": stage, "mode": mode,
