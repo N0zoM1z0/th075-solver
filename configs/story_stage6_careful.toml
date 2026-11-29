@@ -1,0 +1,35 @@
+# Yukari's stage played to keep stock: in complete runs (S004) it took 1.4
+# stock per clear and ended 19 of 29 runs that reached it, arriving with 1.0
+# stock on average. Whole stages from the start only (no refill); a lost
+# round costs three times a won boss round (as in E015), damage dealt 4x (as
+# in E016, which this starts from).
+name = "story-stage6-careful"
+purpose = "Story stage 6 (Yukari) from the start, round_lost 3, damage dealt 4x, warm start from E016"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [6]
+max_episode_frames = 36000
+n_envs = 15
+seed = 171
+
+[reward]
+damage_dealt = 4.0
+round_lost = 3.0
+
+[init]
+checkpoint = "runs/E016-story-walls-dealt/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

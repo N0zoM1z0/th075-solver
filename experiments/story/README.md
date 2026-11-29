@@ -8,6 +8,7 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S001 | E009 for every stage | 30 | 0 | 3.9 | stage 3: 2, stage 5: 27, stage 6: 1 |
 | S002 | E009 for stages 1-4, E012 for 5-7 | 49 | 0 | 3.9 | stage 3: 3, stage 5: 46 |
 | S003 | E015 for 1-4, E019 for 5, E016 for 6, E020 for 7 | 50 | 0 | 5.5 | stage 5: 1, stage 6: 25, stage 7: 24 |
+| S004 | as S003, stock logged | 30 | 0 | 5.2 | stage 3: 1, stage 6: 19, stage 7: 10 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -23,3 +24,10 @@ Stage results from the start-stage menu overstate a complete run: there
 every stage starts with two stock, while a real run arrives at stage 5 with
 whatever stock stages 1-4 left (S002: stage 5 lost in all 46 runs that
 reached it, against 42% for E012 from the stage start in C007).
+
+S004 (same bundle as S003, 30 runs on one process, so a different sample)
+logs stock: runs start with 2 and gain 1 in a dialogue before stage 4. The
+mean stock spent per cleared stage was 0.0, 0.07, 0.66, 0.55, 0.72 and 1.4
+for stages 1-6, so runs reached stage 6 with 1.03 stock and stage 7 with
+0.40. Stage 6 ended 19 of 29 runs (18 of them with 0 or 1 stock at its
+start); all 10 that reached stage 7 lost there.
