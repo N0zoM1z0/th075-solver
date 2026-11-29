@@ -11,7 +11,7 @@ one or two attempts.
 ## Result
 
 Stopped after 8.1M decisions (0.31 h) to train the last card's phases
-(E019). Every start now ends at the last card (`starts.txt`): from two
+(E018). Every start now ends at the last card (`starts.txt`): from two
 rounds left the card before it is cleared 96% of the time, from three
 rounds left both cards before it about 1.7 times in 2. The last card
 (10,000 HP, Suika fixed at the center at y 183) was never cleared; damage
