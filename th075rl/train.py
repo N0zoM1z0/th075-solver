@@ -113,7 +113,8 @@ def main():
         work_dir=run.dir / "workers", weights_dir=run.dir / "weights", shm_prefix=f"th075rl-{run.id}",
         n_envs=env["n_envs"], steps=pcfg["rollout_steps"], character=env["character"], opponents=env["opponents"],
         difficulty=env["difficulty"], decision_frames=env["decision_frames"],
-        max_episode_frames=env["max_episode_frames"], seed=env["seed"], reward=reward)
+        max_episode_frames=env["max_episode_frames"], seed=env["seed"], reward=reward,
+        story_stages=env["story_stages"])
     obs_names = (run.dir / "workers" / "obs_names.txt").read_text().split()
     model = ActorCritic(P.OBS_DIM, P.OBS_INTS, pool.n_actions, **cfg["model"])
     shape = model.shape

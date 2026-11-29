@@ -23,6 +23,9 @@ DEFAULTS = {
         "max_episode_frames": 10800,
         "n_envs": 15,
         "seed": 1,
+        # Story training: episodes are these Story stages (workers cycle through
+        # the list) instead of VS COM matches against `opponents`.
+        "story_stages": [],
     },
     "reward": {"damage": 1.0, "round": 1.0, "match": 2.0, "spirit": 0.1, "spirit_lost": 0.0},
     "model": {"hidden": 256, "layers": 2, "emb_action": 16, "emb_last": 8, "emb_opp": 4},

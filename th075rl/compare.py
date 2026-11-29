@@ -79,12 +79,14 @@ def main():
         for mode in spec.get("modes", ["sampled"]):
             with tempfile.TemporaryDirectory(prefix="th075cmp-") as tmp:
                 difficulty = entry.get("difficulty", spec.get("difficulty"))
+                stage = entry.get("story_stage", 0)
                 r = evaluate(model, ck["config"], episodes_per_worker=spec.get("episodes_per_worker", 4),
                              greedy=mode == "greedy", seed_offset=spec.get("seed_offset", 1_000_003),
-                             work_dir=Path(tmp), opponents=[entry["opponent"]], shm_prefix="th075rl-cmp",
-                             difficulty=difficulty)
+                             work_dir=Path(tmp), opponents=[entry.get("opponent", 0)], shm_prefix="th075rl-cmp",
+                             difficulty=difficulty, story_stages=[stage] if stage else [])
+            opponent = r["episode_list"][0]["opponent"] if r["episode_list"] else entry.get("opponent", 0)
             row = {"label": entry["label"], "run": run.name, "checkpoint": str(ck_path.relative_to(RUNS)),
-                   "checkpoint_decisions": ck["decisions"], "opponent": entry["opponent"], "mode": mode,
+                   "checkpoint_decisions": ck["decisions"], "opponent": opponent, "story_stage": stage, "mode": mode,
                    "difficulty": ck["config"]["env"]["difficulty"] if difficulty is None else difficulty,
                    **{k: r[k] for k in ("episodes", "outcomes", "win_rate", "win_rate_ci95", "rounds_lost_mean",
                                         "dmg_dealt_mean", "dmg_taken_mean", "frames_mean")}}
@@ -94,11 +96,11 @@ def main():
     (out / "results.json").write_text(json.dumps({"name": spec["name"], "purpose": spec.get("purpose", ""),
                                                   "rows": rows}, indent=2) + "\n")
     lines = [f"# {spec['name']}", "", spec.get("purpose", ""), "",
-             "| Entry | Opponent | Difficulty | Policy | Checkpoint decisions | Win rate (95% CI) | Rounds lost | HP taken | Frames |",
-             "| --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: |"]
+             "| Entry | Opponent | Story stage | Difficulty | Policy | Checkpoint decisions | Win rate (95% CI) | Rounds lost | HP taken | Frames |",
+             "| --- | --- | ---: | --- | --- | ---: | --- | ---: | ---: | ---: |"]
     for r in rows:
         lo, hi = r["win_rate_ci95"]
-        lines.append(f"| {r['label']} | {NAMES[r['opponent']]} | {DIFF[r['difficulty']]} | {r['mode']} | "
+        lines.append(f"| {r['label']} | {NAMES[r['opponent']]} | {r['story_stage'] or '-'} | {DIFF[r['difficulty']]} | {r['mode']} | "
                      f"{r['checkpoint_decisions']:,} | "
                      f"{r['win_rate']:.2f} [{lo:.2f}, {hi:.2f}] | {r['rounds_lost_mean']:.2f} | "
                      f"{r['dmg_taken_mean']:.0f} | {r['frames_mean']:.0f} |")

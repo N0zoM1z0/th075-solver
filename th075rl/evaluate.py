@@ -25,7 +25,7 @@ from .vecenv import RewardWeights
 
 def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy: bool, seed_offset: int,
              work_dir: Path, n_envs: int = None, opponents=None, difficulty=None, shm_prefix="th075rl-eval",
-             binary: Path = None):
+             binary: Path = None, story_stages=None):
     env = cfg["env"]
     work_dir.mkdir(parents=True, exist_ok=True)
     weights = work_dir / "weights"
@@ -38,7 +38,8 @@ def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy:
         character=env["character"], opponents=opponents or env["opponents"],
         difficulty=env["difficulty"] if difficulty is None else difficulty,
         decision_frames=env["decision_frames"], max_episode_frames=env["max_episode_frames"],
-        seed=env["seed"] + seed_offset, reward=RewardWeights(**cfg["reward"]))
+        seed=env["seed"] + seed_offset, reward=RewardWeights(**cfg["reward"]),
+        story_stages=env.get("story_stages", []) if story_stages is None else story_stages)
     per_worker = collections.defaultdict(list)
     try:
         while min(len(per_worker[i]) for i in range(n)) < episodes_per_worker:
@@ -71,11 +72,16 @@ def summarize(episodes, **meta):
             "dmg_taken_mean": round(float(np.mean([e["dmg_taken"] for e in eps])), 1) if k else 0,
             "frames_mean": round(float(np.mean([e["frames"] for e in eps])), 1) if k else 0,
         }
-    by_opp = collections.defaultdict(list)
+    by_opp, by_stage = collections.defaultdict(list), collections.defaultdict(list)
     for e in episodes:
         by_opp[e["opponent"]].append(e)
-    return {**meta, **stats(episodes), "by_opponent": {str(k): stats(v) for k, v in sorted(by_opp.items())},
-            "episode_list": episodes}
+        if e.get("story_stage"):
+            by_stage[e["story_stage"]].append(e)
+    out = {**meta, **stats(episodes), "by_opponent": {str(k): stats(v) for k, v in sorted(by_opp.items())}}
+    if by_stage:
+        out["by_story_stage"] = {str(k): stats(v) for k, v in sorted(by_stage.items())}
+    out["episode_list"] = episodes
+    return out
 
 
 def main():
