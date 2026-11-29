@@ -1,0 +1,29 @@
+# The three Lunatic Story stages E009 had not learned (Yuyuko, Yukari, Suika),
+# five workers each, with the protocol-3 observation (24 object slots and a
+# bullet-density grid) warm-started from E009 by lossless expansion.
+name = "story-hard-stages-v3"
+purpose = "Story stages 5-7 (Yuyuko, Yukari, Suika) at Lunatic with observation v3, warm start from E009"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [5, 6, 7]
+max_episode_frames = 36000
+n_envs = 15
+seed = 71
+
+[init]
+checkpoint = "runs/E009-story-lunatic-from-e007/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 40_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

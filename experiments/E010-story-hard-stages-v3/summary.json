@@ -1,0 +1,176 @@
+{
+  "id": "E010",
+  "name": "story-hard-stages-v3",
+  "date": "2026-11-29",
+  "status": "stopped: signal 15",
+  "git_commit": "7636e38cef",
+  "config_digest": "863536ce31a5",
+  "purpose": "Story stages 5-7 (Yuyuko, Yukari, Suika) at Lunatic with observation v3, warm start from E009",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 3,
+  "decisions": 4577280,
+  "updates": 596,
+  "wall_hours": 0.37,
+  "train_win_rate_last": 0.29,
+  "eval_win_rate": "",
+  "eval_mode": "",
+  "eval": {
+    "baseline": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 48,
+        "win": 11,
+        "timeout": 1
+      },
+      "win_rate": 0.1833,
+      "win_rate_ci95": [
+        0.1056,
+        0.2992
+      ],
+      "rounds_won_mean": 5.517,
+      "rounds_lost_mean": 5.7,
+      "dmg_dealt_mean": 27683.1,
+      "dmg_taken_mean": 65211.9,
+      "frames_mean": 19030.1,
+      "by_opponent": {
+        "7": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 17,
+            "win": 3
+          },
+          "win_rate": 0.15,
+          "win_rate_ci95": [
+            0.0524,
+            0.3604
+          ],
+          "rounds_won_mean": 5.15,
+          "rounds_lost_mean": 5.75,
+          "dmg_dealt_mean": 25803.7,
+          "dmg_taken_mean": 65216.9,
+          "frames_mean": 16658.5
+        },
+        "8": {
+          "episodes": 20,
+          "outcomes": {
+            "win": 8,
+            "loss": 12
+          },
+          "win_rate": 0.4,
+          "win_rate_ci95": [
+            0.2188,
+            0.6134
+          ],
+          "rounds_won_mean": 6.4,
+          "rounds_lost_mean": 5.5,
+          "dmg_dealt_mean": 33064.2,
+          "dmg_taken_mean": 63989.8,
+          "frames_mean": 18052.9
+        },
+        "9": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 19,
+            "timeout": 1
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.1611
+          ],
+          "rounds_won_mean": 5.0,
+          "rounds_lost_mean": 5.85,
+          "dmg_dealt_mean": 24181.5,
+          "dmg_taken_mean": 66429.0,
+          "frames_mean": 22378.9
+        }
+      },
+      "by_story_stage": {
+        "5": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 17,
+            "win": 3
+          },
+          "win_rate": 0.15,
+          "win_rate_ci95": [
+            0.0524,
+            0.3604
+          ],
+          "rounds_won_mean": 5.15,
+          "rounds_lost_mean": 5.75,
+          "dmg_dealt_mean": 25803.7,
+          "dmg_taken_mean": 65216.9,
+          "frames_mean": 16658.5
+        },
+        "6": {
+          "episodes": 20,
+          "outcomes": {
+            "win": 8,
+            "loss": 12
+          },
+          "win_rate": 0.4,
+          "win_rate_ci95": [
+            0.2188,
+            0.6134
+          ],
+          "rounds_won_mean": 6.4,
+          "rounds_lost_mean": 5.5,
+          "dmg_dealt_mean": 33064.2,
+          "dmg_taken_mean": 63989.8,
+          "frames_mean": 18052.9
+        },
+        "7": {
+          "episodes": 20,
+          "outcomes": {
+            "loss": 19,
+            "timeout": 1
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.1611
+          ],
+          "rounds_won_mean": 5.0,
+          "rounds_lost_mean": 5.85,
+          "dmg_dealt_mean": 24181.5,
+          "dmg_taken_mean": 66429.0,
+          "frames_mean": 22378.9
+        }
+      }
+    }
+  },
+  "demo": [],
+  "final_metrics": {
+    "update": 596,
+    "decisions": 4577280,
+    "episodes": 2,
+    "lr": 0.0002692,
+    "win_rate_100": 0.29,
+    "loss_rate_100": 0.7,
+    "timeout_rate_100": 0.01,
+    "reward_100": -3.6603,
+    "dmg_dealt_100": 27440.2,
+    "dmg_taken_100": 62337.0,
+    "rounds_won_100": 5.48,
+    "policy_loss": -0.01339,
+    "value_loss": 0.00864,
+    "entropy": 3.01325,
+    "approx_kl": 0.00985,
+    "clip_frac": 0.04596,
+    "epochs_run": 4,
+    "explained_variance": 0.86298,
+    "logp_drift": 2.5272369384765625e-05,
+    "collect_s": 2.82,
+    "update_s": 0.45,
+    "decisions_per_s": 2727.2,
+    "mem_available_gb": 219.5,
+    "trainer_rss_gb": 0.77,
+    "workers_rss_mb": 345.9,
+    "wall_s": 1339.0
+  }
+}

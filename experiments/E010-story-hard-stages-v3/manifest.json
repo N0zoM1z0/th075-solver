@@ -1,0 +1,42 @@
+{
+  "id": "E010",
+  "name": "story-hard-stages-v3",
+  "started": "2026-11-29 03:54:50 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/story_hard_stages_v3.toml"
+  ],
+  "git_commit": "7636e38cefebfeac3ba478ead5724c9466fde488",
+  "git_dirty": true,
+  "config_digest": "863536ce31a5",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "55.86",
+    "57.42",
+    "57.61"
+  ],
+  "mem_available_gb_at_start": 201.4,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "2439e22c76ac3f0a84f2542abcff8062c4eb9e2b962e4ef16486bd655571ff40"
+}
