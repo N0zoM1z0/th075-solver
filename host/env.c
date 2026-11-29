@@ -1084,6 +1084,18 @@ static int warmup_frame(int phase, uint32_t f0, uint32_t f1) {
         logf_("warm-up attempt %d stalled in StoryRoundRecovery (P1 rounds %d, boss rounds %d)", g_warm_attempt, r0, r1);
         _exit(75);
     }
+    // With --story-refill the warm-up also refills P1 whenever the boss loses
+    // a round, so that rounds behind several hard cards can be reached; the
+    // boss's state is still the one reached by play.
+    static int warm_r1 = -1;
+    if (opt.story_refill && phase == PHASE_FIGHTING) {
+        if (warm_r1 >= 0 && r1 < warm_r1) {
+            *(volatile int16_t *)(uintptr_t)(f0 + F_HEALTH) = 10000;
+            *(volatile int16_t *)(uintptr_t)(f0 + F_RECOVERABLE) = 10000;
+            *(volatile int8_t *)(uintptr_t)(f0 + F_ROUNDS) = 2;
+        }
+        warm_r1 = r1;
+    }
     if (r1 <= opt.story_round && phase == PHASE_FIGHTING) {
         logf_("warm-up attempt %d reached boss round %d at frame %llu: P1 hp %d rounds %d stock %d", g_warm_attempt, r1,
               (unsigned long long)g_frame, RD16(f0 + F_HEALTH), r0, RD8(G_STORY_STOCK));
