@@ -31,3 +31,19 @@ mean stock spent per cleared stage was 0.0, 0.07, 0.66, 0.55, 0.72 and 1.4
 for stages 1-6, so runs reached stage 6 with 1.03 stock and stage 7 with
 0.40. Stage 6 ended 19 of 29 runs (18 of them with 0 or 1 stock at its
 start); all 10 that reached stage 7 lost there.
+
+## Stage diagnostics (D series)
+
+Runs that start at a later stage from the start-stage menu (`--start-stage
+S`): stock two, no continues, not a 1CC. They compare bundle members for the
+last stages; `failed_with_boss_rounds_left` shows where runs end.
+
+| Id | Stage 7 policies | Runs | Cleared | Failures by boss rounds left (6..1) |
+| --- | --- | ---: | ---: | --- |
+| D001 | E017, E020 for the last card | 30 | 0 | 4, 4, 5, 11, 1, 3 |
+| D002 | E021 at 1,200 updates, E020 for the last card | 30 | 0 | 0, 2, 8, 6, 3, 8 |
+
+With six P1 rounds (two plus two stock) neither bundle clears Suika's eight
+rounds; E021's whole-stage training gets 8 of 30 runs to the last card
+against 3 of 30 for E017. A 1CC run reaches stage 7 with two rounds plus
+whatever stock is left (0.4 on average in S004).
