@@ -20,6 +20,7 @@ import tempfile
 from pathlib import Path
 
 from .export import binary_for_checkpoint, load_checkpoint
+from .model import ActorCritic
 from .runlog import ROOT
 from .stage import stage_worker
 
@@ -29,30 +30,31 @@ STORY_LINE = re.compile(r"^story (\d+): (\w+) after (\d+)/7 stages; (.*)$")
 
 
 def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict = None) -> dict:
-    """Export checkpoints into <dest>/policy-default.bin, policy-oppNN.bin and policy-stageNN.bin."""
+    """Export checkpoints into <dest>/policy-default.bin, policy-oppNN.bin and
+    policy-stageNN.bin. Members with a shorter (older-protocol) observation are
+    expanded to the longest one first; expansion does not change what a
+    network computes (ActorCritic.load_compatible)."""
     dest.mkdir(parents=True, exist_ok=True)
-    manifest = {}
-    dims = set()
+    members = []  # (file name, manifest key, checkpoint path)
     if default:
-        model, ck = load_checkpoint(default)
-        model.export(dest / "policy-default.bin", 0)
-        manifest["default"] = str(default)
-        manifest["binary"] = str(binary_for_checkpoint(default, ck))
-        dims.add(ck["model_shape"]["obs_dim"])
-    for opp, ck in per_opponent.items():
-        model, c = load_checkpoint(ck)
-        model.export(dest / f"policy-opp{opp:02d}.bin", 0)
-        manifest[str(opp)] = str(ck)
-        manifest.setdefault("binary", str(binary_for_checkpoint(ck, c)))
-        dims.add(c["model_shape"]["obs_dim"])
-    for stage, ck in (per_stage or {}).items():
-        model, c = load_checkpoint(ck)
-        model.export(dest / f"policy-stage{stage:02d}.bin", 0)
-        manifest[f"s{stage}"] = str(ck)
-        manifest.setdefault("binary", str(binary_for_checkpoint(ck, c)))
-        dims.add(c["model_shape"]["obs_dim"])
-    if len(dims) > 1:
-        raise ValueError(f"a bundle needs one observation layout, got {sorted(dims)}")
+        members.append(("policy-default.bin", "default", Path(default)))
+    members += [(f"policy-opp{o:02d}.bin", str(o), Path(c)) for o, c in per_opponent.items()]
+    members += [(f"policy-stage{s:02d}.bin", f"s{s}", Path(c)) for s, c in (per_stage or {}).items()]
+    loaded = [(name, key, path, *load_checkpoint(path)) for name, key, path in members]
+    target = max(ck["model_shape"]["obs_dim"] for *_, ck in loaded)
+    manifest = {}
+    for name, key, path, model, ck in loaded:
+        shape = ck["model_shape"]
+        if shape["obs_dim"] != target:
+            grown = ActorCritic(**{**shape, "obs_dim": target})
+            grown.load_compatible(model.state_dict(), shape)
+            model = grown
+            manifest[f"{key}_expanded_from"] = shape["obs_dim"]
+        else:
+            manifest.setdefault("binary", str(binary_for_checkpoint(path, ck)))
+        model.export(dest / name, 0)
+        manifest[key] = str(path)
+    manifest["obs_dim"] = target
     return manifest
 
 
