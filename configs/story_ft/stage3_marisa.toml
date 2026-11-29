@@ -1,0 +1,28 @@
+# Lunatic Story fine-tune of the Story generalist (E009) on stage 3 (Marisa).
+name = "story-ft-stage3-marisa"
+purpose = "Fine-tune the Story generalist E009 on Lunatic Story stage 3 (Marisa)"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [3]
+max_episode_frames = 36000
+n_envs = 15
+seed = 63
+
+[init]
+checkpoint = "runs/E009-story-lunatic-from-e007/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 20_000_000
+lr = 1e-4
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
