@@ -1,0 +1,45 @@
+# Story mode
+
+Facts from the reconstruction and from runs in the native host, for Sakuya
+at Lunatic (November 29, 2026).
+
+## Structure
+
+| Stage | Boss | Boss rounds |
+| ---: | --- | ---: |
+| 1 | Reimu | 3 |
+| 2 | Alice | 3 |
+| 3 | Marisa | 5 |
+| 4 | Youmu | 5 |
+| 5 | Yuyuko | 6 |
+| 6 | Yukari | 7 |
+| 7 | Suika | 8 |
+
+Each stage is a sequence of boss rounds set up by the P1 fighter's
+`ConfigureStage` (`src/characters/CharacterSpecialFamily.cpp` for Sakuya):
+4,000–7,500 HP each, most of them spell cards whose identity and bonus scale
+with the difficulty. The boss uses `ChooseCardAction`
+(`src/characters/CharacterAICardPolicy.inc`) instead of the VS/Arcade AI.
+
+- A boss round ends only when the boss's health reaches zero. In Story the
+  CPU's spell timer does not run down (`Fighter::UpdateCounters`): only the
+  spell bonus decays, so outlasting a card is not possible.
+- The boss always has full spell power (900) and does not regenerate.
+- P1 has two rounds per stage. Losing one restores P1's health; P1's health
+  is not restored when the boss loses a round, so damage taken carries over
+  the boss's rounds.
+- Losing both rounds opens the continue prompt; a continue restarts the
+  stage. A run without continues is a 1CC.
+- At the start of every stage P1 has full health (10,000) and two rounds,
+  whether the stage was reached by play or chosen in the start-stage menu.
+
+## Environment
+
+- `--story-stage S` starts episodes at stage S through the select screen's
+  start-stage menu, opened with the Pause key. The menu only offers stages
+  already reached on the save; `--story-unlock` raises P1's highest Story stage
+  in memory and is used only to place training episodes. Every Story
+  evaluation (`--story-run`, `th075rl.arcade --story`) starts at stage 1 on an
+  unmodified save.
+- An episode is one stage: it ends when the boss has no rounds left (win) or
+  P1 has lost both rounds (loss), or after `max_episode_frames`.
