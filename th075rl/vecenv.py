@@ -25,6 +25,7 @@ from .stage import stage_worker
 @dataclass
 class RewardWeights:
     damage: float = 1.0       # per 10000 HP, dealt minus taken
+    damage_dealt: float = None  # per 10000 HP dealt, when it should differ from `damage`
     round: float = 1.0        # per opponent round won
     round_lost: float = None  # per P1 round lost (Story: including stock spent); default: `round`
     match: float = 2.0        # match win (+) or loss (-)
@@ -33,7 +34,8 @@ class RewardWeights:
 
     def batch(self, m) -> np.ndarray:
         """Rewards for a structured array of ENV_MSG records."""
-        r = self.damage * (m["dmg_dealt"] - m["dmg_taken"]) / 10000.0
+        dealt_w = self.damage if self.damage_dealt is None else self.damage_dealt
+        r = (dealt_w * m["dmg_dealt"] - self.damage * m["dmg_taken"]) / 10000.0
         lost_w = self.round if self.round_lost is None else self.round_lost
         r += self.round * m["rounds_won"].astype(np.float32) - lost_w * m["rounds_lost"]
         r += self.spirit * m["spirit_drained"] / 1000.0

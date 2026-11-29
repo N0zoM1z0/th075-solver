@@ -34,8 +34,12 @@ DEFAULTS = {
         # (as after a flawless earlier part of the stage); stock stays as reached.
         "story_refill": False,
     },
-    # round_lost = None weighs P1's lost rounds like the opponent's (`round`).
-    "reward": {"damage": 1.0, "round": 1.0, "round_lost": None, "match": 2.0, "spirit": 0.1, "spirit_lost": 0.0},
+    # round_lost = None weighs P1's lost rounds like the opponent's (`round`);
+    # damage_dealt = None weighs damage dealt like damage taken (`damage`). Story
+    # boss rounds are short (2,500-10,000 HP) against P1's 20,000 HP of rounds,
+    # which is what an asymmetric damage weight is for.
+    "reward": {"damage": 1.0, "damage_dealt": None, "round": 1.0, "round_lost": None, "match": 2.0,
+               "spirit": 0.1, "spirit_lost": 0.0},
     "model": {"hidden": 256, "layers": 2, "emb_action": 16, "emb_last": 8, "emb_opp": 4},
     # Warm start: copy network weights from a checkpoint (path relative to the
     # repository); "" trains from scratch. The architecture must match.

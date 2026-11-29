@@ -1,0 +1,35 @@
+# The two Story cards no policy has cleared: Yukari's with two rounds left
+# (stage 6) and Suika's with three left (stage 7). Under the symmetric damage
+# reward E013 learned to take less damage on them and deal less as well, while
+# winning a 5,000-HP card against 20,000 HP of P1 rounds needs a dealt/taken
+# ratio above 0.25 (E013: about 0.1). Damage dealt counts four times here.
+name = "story-walls-dealt"
+purpose = "Story cards Yukari 2-left and Suika 3-left (plus neighbours) with damage dealt weighted 4x, refill, warm start from E013"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[6, 0], [6, 2], [6, 2], [6, 2], [6, 2], [6, 1], [7, 0], [7, 4], [7, 4], [7, 3], [7, 3], [7, 3], [7, 3], [7, 3], [7, 2]]
+story_refill = true
+max_episode_frames = 36000
+n_envs = 15
+seed = 111
+
+[reward]
+damage_dealt = 4.0
+
+[init]
+checkpoint = "runs/E013-story-late-rounds-refill/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 20_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
