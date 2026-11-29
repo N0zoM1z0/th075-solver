@@ -1,0 +1,37 @@
+# Showcase (style) member for Story stage 5 (Yuyuko), as E030 did for stages
+# 1-4: body damage is not rewarded (it still wins rounds) and damage dealt
+# by P1's objects (knives) is. P1's objects deal 13% of the damage here in
+# the 1CC bundle (D009). The 1CC member (E023) weighs damage dealt 4x, which
+# this stage needed against hiding, so the knife weight is 16 (E030: 6 with
+# a 1x base). Stock 0/0/1; warm start from E023.
+name = "showcase-stage5-knives-only"
+purpose = "Showcase: Story stage 5 rewarding only knife damage (damage_dealt 0, damage_dealt_obj 16), stock 0/0/1, warm start from E023"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [5]
+story_stock = [0, 0, 1]
+max_episode_frames = 36000
+n_envs = 15
+seed = 291
+
+[reward]
+damage_dealt = 0.0
+damage_dealt_obj = 16.0
+
+[init]
+checkpoint = "runs/E023-story-stage5-stock0/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
