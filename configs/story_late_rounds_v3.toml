@@ -1,0 +1,29 @@
+# Late-round curriculum for the hard Lunatic Story stages: most workers start
+# mid-stage, at a boss round reached by playing the stage with the warm-up
+# policy (the init checkpoint); a few start at the stage start.
+name = "story-late-rounds-v3"
+purpose = "Stages 5-7 with mid-stage starts on the last boss rounds (Suika rounds 4-1, Yukari 2-1, Yuyuko 1), warm start from E010"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[5, 0], [5, 1], [5, 1], [6, 0], [6, 2], [6, 1], [7, 0], [7, 0], [7, 4], [7, 3], [7, 3], [7, 2], [7, 2], [7, 1], [7, 1]]
+max_episode_frames = 36000
+n_envs = 15
+seed = 81
+
+[init]
+checkpoint = "runs/E010-story-hard-stages-v3/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 40_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
