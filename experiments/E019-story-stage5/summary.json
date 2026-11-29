@@ -1,0 +1,107 @@
+{
+  "id": "E019",
+  "name": "story-stage5",
+  "date": "2026-11-29",
+  "status": "stopped: signal 15",
+  "git_commit": "31d9358dbf",
+  "config_digest": "3143e52c27d5",
+  "purpose": "Story stage 5 (Yuyuko) from the start and from each card, damage dealt 4x, refill, warm start from E012",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 3,
+  "decisions": 11558400,
+  "updates": 1505,
+  "wall_hours": 0.91,
+  "train_win_rate_last": 1.0,
+  "eval_win_rate": "",
+  "eval_mode": "",
+  "eval": {
+    "baseline": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "loss": 51,
+        "win": 9
+      },
+      "win_rate": 0.15,
+      "win_rate_ci95": [
+        0.081,
+        0.2611
+      ],
+      "rounds_won_mean": 4.383,
+      "rounds_lost_mean": 5.767,
+      "dmg_dealt_mean": 22629.5,
+      "dmg_taken_mean": 66270.0,
+      "frames_mean": 20091.1,
+      "by_opponent": {
+        "7": {
+          "episodes": 60,
+          "outcomes": {
+            "loss": 51,
+            "win": 9
+          },
+          "win_rate": 0.15,
+          "win_rate_ci95": [
+            0.081,
+            0.2611
+          ],
+          "rounds_won_mean": 4.383,
+          "rounds_lost_mean": 5.767,
+          "dmg_dealt_mean": 22629.5,
+          "dmg_taken_mean": 66270.0,
+          "frames_mean": 20091.1
+        }
+      },
+      "by_story_stage": {
+        "5": {
+          "episodes": 60,
+          "outcomes": {
+            "loss": 51,
+            "win": 9
+          },
+          "win_rate": 0.15,
+          "win_rate_ci95": [
+            0.081,
+            0.2611
+          ],
+          "rounds_won_mean": 4.383,
+          "rounds_lost_mean": 5.767,
+          "dmg_dealt_mean": 22629.5,
+          "dmg_taken_mean": 66270.0,
+          "frames_mean": 20091.1
+        }
+      }
+    }
+  },
+  "demo": [],
+  "final_metrics": {
+    "update": 1505,
+    "decisions": 11558400,
+    "episodes": 10,
+    "lr": 0.0001441,
+    "win_rate_100": 1.0,
+    "loss_rate_100": 0.0,
+    "timeout_rate_100": 0.0,
+    "reward_100": 6.0962,
+    "dmg_dealt_100": 8452.6,
+    "dmg_taken_100": 10053.8,
+    "rounds_won_100": 2.19,
+    "policy_loss": -0.0078,
+    "value_loss": 0.02396,
+    "entropy": 1.9373,
+    "approx_kl": 0.00319,
+    "clip_frac": 0.03668,
+    "epochs_run": 4,
+    "explained_variance": 0.85521,
+    "logp_drift": 2.09808349609375e-05,
+    "collect_s": 1.7,
+    "update_s": 0.25,
+    "decisions_per_s": 4512.9,
+    "mem_available_gb": 227.0,
+    "trainer_rss_gb": 0.82,
+    "workers_rss_mb": 370.4,
+    "wall_s": 3264.7
+  }
+}
