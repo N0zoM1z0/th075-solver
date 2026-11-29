@@ -23,6 +23,14 @@ from .runlog import ROOT
 from .vecenv import RewardWeights
 
 
+def _eval_stages(env: dict) -> list:
+    """Story stages to evaluate: training may start mid-stage, evaluation
+    always plays whole stages."""
+    if env.get("story_stages"):
+        return env["story_stages"]
+    return sorted({stage for stage, _ in env.get("story_starts", [])})
+
+
 def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy: bool, seed_offset: int,
              work_dir: Path, n_envs: int = None, opponents=None, difficulty=None, shm_prefix="th075rl-eval",
              binary: Path = None, story_stages=None):
@@ -39,7 +47,7 @@ def evaluate(model: ActorCritic, cfg: dict, *, episodes_per_worker: int, greedy:
         difficulty=env["difficulty"] if difficulty is None else difficulty,
         decision_frames=env["decision_frames"], max_episode_frames=env["max_episode_frames"],
         seed=env["seed"] + seed_offset, reward=RewardWeights(**cfg["reward"]),
-        story_stages=env.get("story_stages", []) if story_stages is None else story_stages)
+        story_stages=_eval_stages(env) if story_stages is None else story_stages)
     per_worker = collections.defaultdict(list)
     try:
         while min(len(per_worker[i]) for i in range(n)) < episodes_per_worker:

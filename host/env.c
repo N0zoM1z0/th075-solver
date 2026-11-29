@@ -63,7 +63,9 @@ static struct {
     int story_stage;          // --story-stage S: episodes are Story stage S (1..7) instead of VS COM
     int story_unlock;         // --story-unlock: raise P1's highest Story stage to 7 in memory (training only)
     int story_run;            // --story-run N: play N complete Story runs from stage 1 with --bundle
-} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int story_round;          // --story-round R: start episodes when the boss has R rounds left
+    const char *warmup;       // --warmup-weights FILE: policy that plays the stage up to that round
+} opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
     va_list ap;
@@ -971,6 +973,57 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
     emit_frame(ep.cur->f[ep.pos++], facing);
 }
 
+// ---------------------------------------------------------------- mid-stage starts
+// --story-round R: episodes start when the boss has R rounds left, in a state
+// reached by actual play. From the stage start, attempts are forked with their
+// own rand state; each plays the stage with the warm-up policy until the boss
+// is down to R rounds, and the first attempt that gets there becomes the
+// episode zygote (its parent only waits). An attempt that loses first is
+// discarded.
+static int g_warm_active, g_warm_attempt;
+static void warmup_begin(void) {
+    const char *err = "";
+    if (policy_load(&g_policy, opt.warmup, &err)) FAIL("%s: %s", opt.warmup, err);
+    g_policy_version = 0xfffffff0u;  // not a rollout version: rollouts reload theirs
+    for (g_warm_attempt = 0; g_warm_attempt < 200; g_warm_attempt++) {
+        pid_t pid = fork();
+        if (pid == 0) {
+            uint32_t seed = mix32(opt.seed ^ 0x77617272u, opt.worker, g_warm_attempt);
+            if (crt_holdrand_ptr()) *crt_holdrand_ptr() = seed;
+            g_rng[0] = ((uint64_t)seed << 32) | mix32(seed, 1, 2);
+            g_rng[1] = ((uint64_t)mix32(seed, 3, 4) << 32) | 0x9e3779b9u;
+            g_warm_active = 1;
+            return;
+        }
+        int st;
+        waitpid(pid, &st, 0);  // a successful attempt never exits: it serves episodes
+        if (WIFEXITED(st) && WEXITSTATUS(st) == 75) continue;  // lost before the round
+        _exit(WIFEXITED(st) ? WEXITSTATUS(st) : 70);
+    }
+    FAIL("no warm-up attempt reached boss round %d", opt.story_round);
+}
+// Returns 1 while the warm-up is still playing this frame.
+static int warmup_frame(int phase, uint32_t f0, uint32_t f1) {
+    int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
+    if (r0 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT) _exit(75);
+    if (r1 <= opt.story_round && phase == PHASE_FIGHTING) {
+        logf_("warm-up attempt %d reached boss round %d at frame %llu: P1 hp %d rounds %d stock %d", g_warm_attempt, r1,
+              (unsigned long long)g_frame, RD16(f0 + F_HEALTH), r0, RD8(G_STORY_STOCK));
+        g_warm_active = 0;
+        ep.cur = 0;
+        return 0;
+    }
+    if (phase != PHASE_FIGHTING) { ep.cur = 0; return 1; }
+    if (!ep.cur || ep.pos >= ep.cur->len) {
+        int a = demo_decide();
+        ep.cur = &g_actions[a];
+        ep.pos = 0;
+        g_last_action = a;
+    }
+    emit_frame(ep.cur->f[ep.pos++], RD8(f0 + A_FACING));
+    return 1;
+}
+
 // ---------------------------------------------------------------- frame hook
 static int g_in_episode;
 static void frame_hook(void) {
@@ -1035,6 +1088,12 @@ static void frame_hook(void) {
         return;
     }
     if (!g_in_episode && !st.active) {
+        if (in_battle && phase == PHASE_FIGHTING && opt.story_round && !g_warm_active && !g_warm_attempt &&
+            RD8(f1 + F_ROUNDS) > opt.story_round) {
+            check_setup();
+            warmup_begin();  // returns in an attempt
+        }
+        if (g_warm_active) { if (warmup_frame(phase, f0, f1)) return; }
         if (in_battle && phase == PHASE_FIGHTING) {
             become_zygote();  // returns in the child only
             if (opt.mode == MODE_SELFTEST) { st.active = 1; }
@@ -1176,6 +1235,8 @@ int main(int argc, char **argv) {
         else if (ARG("--story-stage")) opt.story_stage = atoi(v);
         else if (!strcmp(a, "--story-unlock")) opt.story_unlock = 1;
         else if (ARG("--story-run")) { opt.mode = MODE_STORY_RUN; opt.story_run = atoi(v); opt.story_stage = 1; }
+        else if (ARG("--story-round")) opt.story_round = atoi(v);
+        else if (ARG("--warmup-weights")) opt.warmup = v;
         else { fprintf(stderr, "unknown argument %s\n", a); return 2; }
 #undef ARG
     }
@@ -1193,6 +1254,7 @@ int main(int argc, char **argv) {
     if (opt.mode == MODE_DEMO && !opt.demo_weights) { fprintf(stderr, "--demo needs --weights\n"); return 2; }
     if (opt.mode == MODE_ARCADE_RUN && !opt.bundle) { fprintf(stderr, "--arcade needs --bundle\n"); return 2; }
     if (opt.mode == MODE_STORY_RUN && !opt.bundle) { fprintf(stderr, "--story-run needs --bundle\n"); return 2; }
+    if (opt.story_round && (!opt.story_stage || !opt.warmup)) { fprintf(stderr, "--story-round needs --story-stage and --warmup-weights\n"); return 2; }
     runtime_set_frame_hook(frame_hook);
     if (chdir(opt.game_dir)) { perror("chdir"); return 2; }
     return runtime_run(opt.game_dir);

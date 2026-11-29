@@ -108,13 +108,26 @@ def main():
     signal.signal(signal.SIGTERM, on_signal)
     signal.signal(signal.SIGINT, on_signal)
 
+    warmup = None
+    if env["story_starts"]:
+        if not cfg["init"]["checkpoint"]:
+            raise ValueError("story_starts needs init.checkpoint as the warm-up policy")
+        from .export import load_checkpoint
+        wm, wck = load_checkpoint(ROOT / cfg["init"]["checkpoint"])
+        layout = P.layout_for(binary)
+        if wck["model_shape"]["obs_dim"] != layout.obs_dim:
+            grown = ActorCritic(**{**wck["model_shape"], "obs_dim": layout.obs_dim})
+            grown.load_compatible(wm.state_dict(), wck["model_shape"])
+            wm = grown
+        warmup = run.dir / "weights" / "warmup.bin"
+        wm.export(warmup, 0)
     pool = RolloutPool(
         binary=binary, game_dir=ROOT / env["game_dir"], score_dat=ROOT / env["score_dat"],
         work_dir=run.dir / "workers", weights_dir=run.dir / "weights", shm_prefix=f"th075rl-{run.id}",
         n_envs=env["n_envs"], steps=pcfg["rollout_steps"], character=env["character"], opponents=env["opponents"],
         difficulty=env["difficulty"], decision_frames=env["decision_frames"],
         max_episode_frames=env["max_episode_frames"], seed=env["seed"], reward=reward,
-        story_stages=env["story_stages"])
+        story_stages=env["story_stages"], story_starts=env["story_starts"], warmup_weights=warmup)
     obs_names = (run.dir / "workers" / "obs_names.txt").read_text().split()
     model = ActorCritic(pool.layout.obs_dim, P.OBS_INTS, pool.n_actions, **cfg["model"])
     shape = model.shape

@@ -26,6 +26,10 @@ DEFAULTS = {
         # Story training: episodes are these Story stages (workers cycle through
         # the list) instead of VS COM matches against `opponents`.
         "story_stages": [],
+        # Mid-stage starts: [stage, boss rounds left] pairs (0 = the stage start)
+        # for workers to cycle through instead of story_stages. Each worker plays
+        # the stage with the warm-up policy (the init checkpoint) up to that round.
+        "story_starts": [],
     },
     "reward": {"damage": 1.0, "round": 1.0, "match": 2.0, "spirit": 0.1, "spirit_lost": 0.0},
     "model": {"hidden": 256, "layers": 2, "emb_action": 16, "emb_last": 8, "emb_opp": 4},

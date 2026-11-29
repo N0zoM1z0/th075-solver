@@ -24,10 +24,10 @@ class RolloutWorker:
                  weights_dir: Path, capacity: int, *, layout: P.Layout, worker: int, character: int, opponent: int,
                  difficulty: int,
                  decision_frames: int, max_episode_frames: int, seed: int, boot_ms: int, obs_names_path=None,
-                 story_stage: int = 0):
+                 story_stage: int = 0, story_round: int = 0, warmup_weights: Path = None):
         self.worker, self.opponent, self.capacity = worker, opponent, capacity
         self.layout = layout
-        self.story_stage = story_stage
+        self.story_stage, self.story_round = story_stage, story_round
         stage = stage_worker(game_dir, score_dat, work_dir / f"env-{worker:02d}", difficulty)
         self.shm_path = shm_path
         with open(shm_path, "wb") as f:
@@ -43,6 +43,8 @@ class RolloutWorker:
                      "--weights-dir", str(Path(weights_dir).resolve())]
         if story_stage:
             self.args += ["--story-stage", str(story_stage), "--story-unlock"]
+        if story_round:
+            self.args += ["--story-round", str(story_round), "--warmup-weights", str(Path(warmup_weights).resolve())]
         env = dict(os.environ)
         if obs_names_path:
             env["TH075_OBS_NAMES"] = str(obs_names_path)
@@ -134,7 +136,7 @@ class RolloutPool:
                  shm_prefix: str, n_envs: int, steps: int, character: int, opponents: list, difficulty: int,
                  decision_frames: int, max_episode_frames: int, seed: int, reward: RewardWeights,
                  boot_ms_base: int = 100000, startup_timeout: float = 120.0, collect_timeout: float = 900.0,
-                 story_stages=()):
+                 story_stages=(), story_starts=(), warmup_weights: Path = None):
         self.n, self.steps, self.reward = n_envs, steps, reward
         self.collect_timeout = collect_timeout
         self.obs_names_path = work_dir / "obs_names.txt"
@@ -149,7 +151,10 @@ class RolloutPool:
                     difficulty=difficulty, decision_frames=decision_frames, max_episode_frames=max_episode_frames,
                     seed=seed, boot_ms=boot_ms_base + 7919 * i + 1000 * seed,
                     obs_names_path=self.obs_names_path if i == 0 else None,
-                    story_stage=story_stages[i % len(story_stages)] if story_stages else 0))
+                    **self._story_args(i, story_stages, story_starts, warmup_weights)))
+            # Mid-stage starts play part of a stage before the first episode.
+            if story_starts:
+                startup_timeout = max(startup_timeout, 1800.0)
             with deadline(startup_timeout, "worker startup"):
                 hellos = [w.read_hello() for w in self.workers]
                 for w in self.workers:
@@ -159,6 +164,13 @@ class RolloutPool:
         except Exception:
             self.close()
             raise
+
+    @staticmethod
+    def _story_args(i, stages, starts, warmup):
+        if starts:
+            stage, rounds_left = starts[i % len(starts)]
+            return {"story_stage": stage, "story_round": rounds_left, "warmup_weights": warmup}
+        return {"story_stage": stages[i % len(stages)] if stages else 0}
 
     def collect(self, version: int, greedy: bool = False, steps: int = None):
         """Run one rollout on every worker; returns (records per worker, episode infos)."""
@@ -191,7 +203,7 @@ class RolloutPool:
                 top = np.argsort(-t.actions)[:8]
                 infos.append({
                     "worker": i, "episode": int(e["episode"]), "opponent": int(e["opponent"]),
-                    "story_stage": self.workers[i].story_stage,
+                    "story_stage": self.workers[i].story_stage, "story_round": self.workers[i].story_round,
                     "seed": int(e["episode_seed"]), "outcome": P.OUTCOME_NAMES[int(e["outcome"])],
                     "frames": int(e["episode_frames"]), "decisions": int(e["decision"]),
                     "reward": round(t.reward, 4), "dmg_dealt": float(t.sums[0]), "dmg_taken": float(t.sums[1]),
