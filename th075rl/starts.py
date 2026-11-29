@@ -1,5 +1,6 @@
 """Training episodes of a Story run, per start ([stage, boss rounds left]) and
-window of updates: wins, boss rounds cleared, damage rates.
+window of updates: wins, boss rounds cleared, P1 rounds lost (stock spent
+included), damage rates.
 
     python -m th075rl.starts runs/E013-story-late-rounds-refill [--window 250]
 """
@@ -25,6 +26,7 @@ def summarize(run_dir: Path, window: int):
             "episodes": len(eps),
             "wins": sum(e["outcome"] == "win" for e in eps),
             "boss_rounds": sum(e["rounds_won"] for e in eps) / len(eps),
+            "p1_rounds_lost": sum(e["rounds_lost"] for e in eps) / len(eps),
             "dealt_per_kf": st.median(1000 * e["dmg_dealt"] / f for e, f in zip(eps, frames)),
             "taken_per_kf": st.median(1000 * e["dmg_taken"] / f for e, f in zip(eps, frames)),
         })
@@ -36,10 +38,10 @@ def main():
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--window", type=int, default=250, help="updates per row")
     args = ap.parse_args()
-    print("stage left updates     episodes  win%  boss rounds  dealt/kf  taken/kf")
+    print("stage left updates     episodes  win%  boss rounds  P1 lost  dealt/kf  taken/kf")
     for r in summarize(args.run_dir, args.window):
         print(f"{r['stage']:5} {r['rounds_left']:4} {r['updates']:>10} {r['episodes']:9} {100 * r['wins'] / r['episodes']:5.0f}"
-              f" {r['boss_rounds']:12.2f} {r['dealt_per_kf']:9.0f} {r['taken_per_kf']:9.0f}")
+              f" {r['boss_rounds']:12.2f} {r['p1_rounds_lost']:8.2f} {r['dealt_per_kf']:9.0f} {r['taken_per_kf']:9.0f}")
 
 
 if __name__ == "__main__":
