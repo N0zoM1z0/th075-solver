@@ -15,6 +15,8 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S008 | as S007 with E020 greedy for the last card | 60 | **14** | 6.2 | stage 6: 1, stage 7: 45 |
 | S009 | as S008 with E029 for 1-4 | 60 | 7 | 6.0 | stage 6: 2, stage 7: 51 |
 | S010 | showcase: E030 (knife damage only) for 1-4, then as S008; damage traced | 60 | 9 | 5.8 | stage 3: 1, stage 4: 1, stage 6: 6, stage 7: 43 |
+| S011 | as S008 with E031 greedy for 6 | 60 | 13 | 6.2 | stage 6: 2, stage 7: 45 |
+| S012 | as S008 with E031 (sampled) for 6 | 60 | **16** | 6.2 | stage 6: 1, stage 7: 43 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -156,3 +158,10 @@ S007's bundle: 0%, 15%, 15%, 2%, 13%, 3%, 50%). The knives cost stock:
 0.39 and 0.45 per clear on stages 3 and 4 (S008: 0.07, 0.40), so runs reach
 stage 7 with 1.27 stock (S008: 1.49). Native playback reproduces 6 of the
 9 replays (three desynchronize at stage 4).
+
+S011 and S012 replace stage 6's member with E031 (stage 6 with stock
+0/0/1 from E025); stages 1-5 are S008's, so the stock reaching stage 7
+compares directly: 1.62 with E031 greedy and 1.54 sampled, against 1.49
+(stage 6 spent 0.62 and 0.69 stock per clear, S008 0.75). Clears (13 and
+16 of 60, S008 14) are within chance; 240-run samples (S013-S015, which
+contain these 60 runs) decide.
