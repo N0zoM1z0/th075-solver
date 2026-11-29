@@ -1,0 +1,42 @@
+{
+  "id": "E029",
+  "name": "showcase-stages1to4-knives",
+  "started": "2026-11-29 16:52:31 +0000",
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/train.py",
+    "configs/showcase_stages1to4_knives.toml"
+  ],
+  "git_commit": "82297b5249cea2919cb6b699da613fdcc5df2ed8",
+  "git_dirty": true,
+  "config_digest": "ac514bd6cc72",
+  "host": "instance-20260526-guiflow",
+  "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+  "cpu_count": 64,
+  "loadavg_at_start": [
+    "40.39",
+    "53.41",
+    "55.36"
+  ],
+  "mem_available_gb_at_start": 227.8,
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu"
+  },
+  "game": {
+    "exe_sha256": "bd441e99075436e8dcad26f86ffcf5e6aac4f58b0ed3ee7442e4cb39d8e22c98",
+    "th075.dat": {
+      "size": 749862735,
+      "mtime": 1102864412
+    },
+    "th075bgm.dat": {
+      "size": 428003126,
+      "mtime": 1102862664
+    },
+    "th075b.dat": {
+      "size": 149693705,
+      "mtime": 1120752182
+    }
+  },
+  "binary_sha256": "356e070995950bfc04c6fbc1e97ccb4a3d7494d31d0eeae82317f3b868586252"
+}

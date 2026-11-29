@@ -12,6 +12,7 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S005 | E015 for 1-2, E024 for 3-4, E023 for 5, E016 greedy for 6, E021 for 7 with E020 for its last card | 30 | **1** | 5.9 | stage 6: 3, stage 7: 26 |
 | S006 | as S005 with E025 (greedy) for 6; new runner | 60 | **7** | 6.1 | stage 6: 1, stage 7: 52 |
 | S007 | as S006 with E026 for 7 (E020 for its last card) | 60 | **11** | 6.2 | stage 6: 1, stage 7: 48 |
+| S008 | as S007 with E020 greedy for the last card | 60 | **14** | 6.2 | stage 6: 1, stage 7: 45 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -54,6 +55,8 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D009 | S007's bundle from stage 1, damage trace by source | 3 | 1 | (complete runs) |
 | D010 | E026, E020 greedy for the last card (2 processes) | 60 | 19 | 5, 1, 2, 19, 7, 7 |
 | D011 | E026, E020 for the last card (2 processes, D010's seeds) | 60 | 16 | 5, 1, 2, 19, 7, 10 |
+| D012 | E026 greedy, E020 greedy for the last card | 60 | 1 | 59, 0, 0, 0, 0, 0 |
+| D013 | E026, E020 greedy for the last card (D007's seeds) | 60 | 23 | 3, 3, 2, 14, 6, 9 |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -126,3 +129,10 @@ one, 8 of 30 with two and 2 of 3 with three. The 48 failures there by boss
 rounds left (6..1): 8, 2, 7, 13, 3, 15. Native playback reproduces 7 of
 the 11 replays; the other four desynchronize at stage 4 (Youmu's AI, as in
 S006).
+
+S008 plays Suika's last card greedily (E020); everything else is S007, with
+the same seeds: 14 of 60 runs cleared (23.3%), the three more all at the
+last card (failures there 12 against 15). Greedy E026 for the rest of
+stage 7 loses at round 6 almost always (D012: 1 of 60 cleared, 59 failures
+at 6 rounds left). The native playback reproduces 9 of the 14 replays
+(five desynchronize at stage 4).

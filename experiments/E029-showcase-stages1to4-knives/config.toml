@@ -1,0 +1,39 @@
+# Showcase (style) members for Story stages 1-4: the owner asked for more
+# varied play with Sakuya's knives. In the S007 bundle P1's objects deal 0%,
+# 15%, 15% and 2% of the damage on stages 1-4 (D009, protocol-4
+# attribution). Knife damage gets 3x extra weight (4x a body hit), on top of
+# E024's setup (stock 0/0/1, lost rounds 3x) so stock use stays low. This
+# does not replace the 1CC members (E015, E024); it is judged by its object
+# share, its wins and its stock use per stage.
+name = "showcase-stages1to4-knives"
+purpose = "Showcase: Story stages 1-4 with knife damage weighted 4x (damage_dealt_obj 3), stock 0/0/1, round_lost 3, warm start from E024"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [1, 2, 3, 4]
+story_stock = [0, 0, 1]
+max_episode_frames = 36000
+n_envs = 15
+seed = 241
+
+[reward]
+round_lost = 3.0
+damage_dealt_obj = 3.0
+
+[init]
+checkpoint = "runs/E024-story-stages34-stock0/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+lr = 1e-4
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
