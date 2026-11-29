@@ -27,7 +27,7 @@ from .stage import stage_worker
 
 NAMES = ["Reimu", "Marisa", "Sakuya", "Alice", "Patchouli", "Youmu", "Remilia", "Yuyuko", "Yukari", "Suika", "Meiling"]
 LINE = re.compile(r"^arcade (\d+): (\w+) after (\d+)/(\d+) matches; (.*?) -> (\S+|\(no replay\))$")
-STORY_LINE = re.compile(r"^story (\d+): (\w+) after (\d+)/7 stages; (.*)$")
+STORY_LINE = re.compile(r"^story (\d+): (\w+)(?: \(([^)]*)\))? after (\d+)/7 stages; (.*)$")
 
 
 def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict = None, greedy=()) -> dict:
@@ -70,7 +70,7 @@ def build_bundle(default: Path, per_opponent: dict, dest: Path, per_stage: dict 
 
 def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed: int = 5_000_011,
               max_stage_frames: int = 36000, binary: Path = None, game_dir: Path = None, score_dat: Path = None,
-              start_stage: int = 1):
+              start_stage: int = 1, save_replays_to: Path = None):
     """Complete Story runs from stage 1 (1CC: the first continue prompt ends a run). With start_stage > 1
     runs start there from the start-stage menu (stock two, no continues): a diagnostic, not a 1CC."""
     binary = Path(binary or ROOT / "build/host/th075env").resolve()
@@ -89,6 +89,8 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
                     "--seed", str(seed), "--worker", str(i)]
             if start_stage > 1:
                 args += ["--story-stage", str(start_stage), "--story-unlock"]
+            if save_replays_to:
+                args.append("--story-save-replay")
             procs.append((i, subprocess.Popen(args, cwd=stage, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                                               text=True)))
         for i, p in procs:
@@ -97,8 +99,9 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
                 m = STORY_LINE.match(line.strip())
                 if not m:
                     continue
+                log, _, replay = m.group(5).partition(" -> ")
                 stages = []
-                for tok in m.group(4).split():
+                for tok in log.split():
                     f = tok.split(":")
                     st, boss, res, hp, frames, hp0, lives0, lives1 = f[:8]
                     stage = {"stage": int(st), "boss": NAMES[int(boss)], "result": res, "p1_hp_end": int(hp),
@@ -109,8 +112,17 @@ def run_story(bundle: Path, *, runs: int, difficulty: int, processes: int, seed:
                     if len(f) >= 11:  # and the boss's rounds left when the stage ended
                         stage.update(boss_rounds_end=int(f[10]))
                     stages.append(stage)
-                results.append({"process": i, "run": int(m.group(1)), "status": m.group(2),
-                                "stages_cleared": int(m.group(3)), "stages": stages})
+                entry = {"process": i, "run": int(m.group(1)), "status": m.group(2),
+                         "stages_cleared": int(m.group(4)), "stages": stages}
+                if m.group(3):
+                    entry["note"] = m.group(3)
+                # A 1CC's replay, saved by the runner after the staff roll.
+                if save_replays_to and m.group(2) == "cleared" and replay and Path(replay).is_file():
+                    save_replays_to.mkdir(parents=True, exist_ok=True)
+                    name = f"story-p{i}-r{int(m.group(1))}.rep"
+                    shutil.copyfile(replay, save_replays_to / name)
+                    entry["replay"] = name
+                results.append(entry)
     n = len(results)
     reached = collections.Counter()
     failed_at = collections.Counter()
@@ -203,6 +215,8 @@ def main():
                     help="play this bundle member greedily instead of sampling (KEY as in --policy: sN, sNrR, an "
                          "opponent number, or default)")
     ap.add_argument("--story", action="store_true", help="complete Story runs from stage 1 instead of Arcade")
+    ap.add_argument("--save-replays", action="store_true",
+                    help="Story: save the replay of every cleared run into --out/replays")
     ap.add_argument("--start-stage", type=int, default=1,
                     help="Story runs start at this stage from the start-stage menu (diagnostic, not a 1CC)")
     ap.add_argument("--runs", type=int, default=20)
@@ -235,7 +249,8 @@ def main():
         manifest["binary"] = str(binary)
         if args.story:
             res = run_story(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
-                            max_stage_frames=args.max_match_frames, binary=binary, start_stage=args.start_stage)
+                            max_stage_frames=args.max_match_frames, binary=binary, start_stage=args.start_stage,
+                            save_replays_to=args.out / "replays" if args.save_replays else None)
             res["start_stage"] = args.start_stage
         else:
             res = run_arcade(Path(tmp), runs=args.runs, difficulty=args.difficulty, processes=args.processes,
