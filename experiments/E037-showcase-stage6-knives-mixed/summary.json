@@ -1,0 +1,215 @@
+{
+  "id": "E037",
+  "name": "showcase-stage6-knives-mixed",
+  "date": "2026-11-30",
+  "status": "completed",
+  "git_commit": "7a5c56b91e",
+  "config_digest": "39f5f9e83e5e",
+  "purpose": "Showcase: Story stage 6 with body damage 2x and knife damage 12x (damage_dealt 2, damage_dealt_obj 10), stock 0/0/1, warm start from E031",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 3,
+  "decisions": 14999040,
+  "updates": 1953,
+  "wall_hours": 0.6,
+  "train_win_rate_last": 0.46,
+  "eval_win_rate": 1.0,
+  "eval_mode": "sampled",
+  "eval": {
+    "baseline": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_won_mean": 7.0,
+      "rounds_lost_mean": 1.933,
+      "dmg_dealt_mean": 34134.7,
+      "dmg_taken_mean": 26742.0,
+      "frames_mean": 9792.4,
+      "by_opponent": {
+        "8": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 60
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.9398,
+            1.0
+          ],
+          "rounds_won_mean": 7.0,
+          "rounds_lost_mean": 1.933,
+          "dmg_dealt_mean": 34134.7,
+          "dmg_taken_mean": 26742.0,
+          "frames_mean": 9792.4
+        }
+      },
+      "by_story_stage": {
+        "6": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 60
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.9398,
+            1.0
+          ],
+          "rounds_won_mean": 7.0,
+          "rounds_lost_mean": 1.933,
+          "dmg_dealt_mean": 34134.7,
+          "dmg_taken_mean": 26742.0,
+          "frames_mean": 9792.4
+        }
+      }
+    },
+    "sampled": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_won_mean": 7.0,
+      "rounds_lost_mean": 2.183,
+      "dmg_dealt_mean": 34268.0,
+      "dmg_taken_mean": 29281.6,
+      "frames_mean": 10946.5,
+      "by_opponent": {
+        "8": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 60
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.9398,
+            1.0
+          ],
+          "rounds_won_mean": 7.0,
+          "rounds_lost_mean": 2.183,
+          "dmg_dealt_mean": 34268.0,
+          "dmg_taken_mean": 29281.6,
+          "frames_mean": 10946.5
+        }
+      },
+      "by_story_stage": {
+        "6": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 60
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.9398,
+            1.0
+          ],
+          "rounds_won_mean": 7.0,
+          "rounds_lost_mean": 2.183,
+          "dmg_dealt_mean": 34268.0,
+          "dmg_taken_mean": 29281.6,
+          "frames_mean": 10946.5
+        }
+      }
+    },
+    "greedy": {
+      "greedy": true,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 60,
+      "outcomes": {
+        "win": 60
+      },
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.9398,
+        1.0
+      ],
+      "rounds_won_mean": 7.0,
+      "rounds_lost_mean": 2.033,
+      "dmg_dealt_mean": 34299.6,
+      "dmg_taken_mean": 27576.3,
+      "frames_mean": 10433.3,
+      "by_opponent": {
+        "8": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 60
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.9398,
+            1.0
+          ],
+          "rounds_won_mean": 7.0,
+          "rounds_lost_mean": 2.033,
+          "dmg_dealt_mean": 34299.6,
+          "dmg_taken_mean": 27576.3,
+          "frames_mean": 10433.3
+        }
+      },
+      "by_story_stage": {
+        "6": {
+          "episodes": 60,
+          "outcomes": {
+            "win": 60
+          },
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.9398,
+            1.0
+          ],
+          "rounds_won_mean": 7.0,
+          "rounds_lost_mean": 2.033,
+          "dmg_dealt_mean": 34299.6,
+          "dmg_taken_mean": 27576.3,
+          "frames_mean": 10433.3
+        }
+      }
+    }
+  },
+  "demo": [],
+  "final_metrics": {
+    "update": 1953,
+    "decisions": 14999040,
+    "episodes": 9,
+    "lr": 3.01e-05,
+    "win_rate_100": 0.46,
+    "loss_rate_100": 0.54,
+    "timeout_rate_100": 0.0,
+    "reward_100": 18.296,
+    "dmg_dealt_100": 30966.3,
+    "dmg_taken_100": 23347.3,
+    "obj_share_100": 0.334,
+    "rounds_won_100": 5.95,
+    "policy_loss": -0.00338,
+    "value_loss": 0.05834,
+    "entropy": 1.7015,
+    "approx_kl": 0.00059,
+    "clip_frac": 0.00428,
+    "epochs_run": 4,
+    "explained_variance": 0.96356,
+    "logp_drift": 2.682209014892578e-05,
+    "collect_s": 0.63,
+    "update_s": 0.25,
+    "decisions_per_s": 12201.0,
+    "mem_available_gb": 230.4,
+    "trainer_rss_gb": 0.68,
+    "workers_rss_mb": 2082.6,
+    "wall_s": 2156.4
+  }
+}

@@ -1,0 +1,43 @@
+# Continuation of E035 (Suika's round 6 as whole episodes from the drop
+# curriculum E033). E035 raised stock-0 wins on the card from 64% to 78%
+# and was still improving; as s7r6 (D017, sampled) it cut round 6's cost
+# from 21.0k to 13.6k HP per run and 6.2 to 3.8 drop hits. Same setup,
+# another 15M decisions from its final checkpoint.
+name = "story-stage7-round6-continue"
+purpose = "Suika's round 6 as whole episodes (end at 5 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), 15M more from E035, warm-ups by E026, ent_coef 0.001"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 6]]
+story_stock = [0, 0, 1]
+story_refill = true
+story_end_round = 5
+max_episode_frames = 15000
+n_envs = 15
+seed = 331
+
+[reward]
+damage = 2.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E035-story-stage7-round6-from-curriculum/checkpoints/final.pt"
+warmup_checkpoint = "runs/E026-story-stage7-stock/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+ent_coef = 0.001
+
+[eval]
+# The final evaluation plays whole stages; this member is judged in a bundle (D runs).
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

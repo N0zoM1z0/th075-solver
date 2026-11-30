@@ -23,6 +23,8 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S016 | showcase: E030 for 1-4, E032 for 5, E034 greedy for 6, then S008's stage 7; traced | 60 | 3 | 5.5 | stages 3-5: 1 each, stage 6: 21, stage 7: 33 |
 | S017 | showcase as S016 with E031 for 6; traced | 60 | 8 | 5.9 | stages 3-5: 1 each, stage 6: 4, stage 7: 45 |
 | S018 | S015's bundle with E035 for Suika's round 6, 240 runs | 240 | **101** | 6.4 | stage 6: 3, stage 7: 137 (1 softlock) |
+| S019 | S018 with E036 (E035 continued) for round 6, 240 runs | 240 | **129** | 6.5 | stage 6: 3, stage 7: 108 |
+| S020 | showcase: E030 for 1-4, E032 for 5, E037 for 6, S018's stage 7; traced | 60 | 19 | 6.1 | stages 3-5: 1 each, stage 6: 7, stage 7: 31 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -72,6 +74,7 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D016 | as D014 with E033 greedy for round 6 | 60 | 27 | 31, 0, 2, 0, 0, 0 |
 | D017 | as D014 with E035 (round 6 from E033) for round 6 | 60 | **28** | 2, 0, 3, 11, 4, 12 |
 | D018 | as D014 with E035 greedy for round 6 | 60 | 25 | 22, 1, 1, 2, 4, 5 |
+| D019 | as D014 with E036 for round 6 | 60 | 28 | 0, 0, 0, 10, 9, 13 |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -232,4 +235,24 @@ first 60 runs (S012's seeds) clear 22.
 
 S015's native playback (`native-playback.json`) reproduces 46 of its 69
 replays; the rest desynchronize at stage 4 (Youmu's AI, docs/STORY.md).
+
+S018's native playback reproduces 61 of its 101 replays (the rest
+desynchronize at stage 4); five of them are being checked on retail.
+
+E036 continues E035 for 15M decisions (E036 notes). In D019 round 6 costs
+7.1k HP per run (D017 13.6k, D014 21.0k), 2.2 drop hits, and every run gets
+past rounds 6-4; the clears stay at 28 (paired with D017: 4 each way), the
+HP saved going into the last three cards. Per run that reached each card,
+rounds 8..1 now cost 2.3, 6.3, 7.1, 6.1, 7.6, 10.8, 6.5 and 13.0k HP. In
+complete runs (S019, 240) it counts: **129 of 240** cleared (53.8%; S018
+101, paired 40 against 12, z = 3.7). Stage 7 spends 1.51 stock per clear
+(S018 1.80); failures there by boss rounds left (6..1): 4, 6, 9, 28, 23,
+38.
+
+S020 is the showcase bundle with E037 for stage 6 (body damage 2x, knife
+damage 12x; E037 notes) and S018's stage-7 members: 19 of 60 runs cleared
+(S017: 8; paired 14 against 3), with replays. P1's objects deal 16%, 31%,
+44%, 15%, 62%, 35% and 40% of the damage on stages 1-7; stage 6 spends 0.88
+stock per clear (S017 with E031: 0.62) and runs reach stage 7 with 0.98
+stock.
 

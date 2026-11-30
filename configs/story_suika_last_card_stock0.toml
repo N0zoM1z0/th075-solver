@@ -1,0 +1,44 @@
+# Suika's last card (s7r1) with stock at stake: E020 broke the card with
+# damage taken weighted 0.5 and no stock limit, so it trades HP freely; in
+# complete runs the card costs 13.0k HP per run (D019) and ends 38 of S019's
+# 111 failures, P1 arriving with what rounds 8-2 left. Here two thirds of the
+# workers start with no stock (losing both rounds ends the episode), damage
+# taken 1x, lost rounds 2x, entropy bonus 0.001; the starts are E020's (the
+# card from its start and its health phases). Warm start from E020 (played
+# greedily in the bundle); E026 plays the warm-ups.
+name = "story-suika-last-card-stock0"
+purpose = "Suika's last card and its health phases (E020 starts) with stock 0/0/1, dealt 10x taken 1x round_lost 2, from E020, warm-ups by E026, ent_coef 0.001"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 1], [7, 1], [7, 1], [7, 1], [7, 1], [7, 1], [7, 1, 7499], [7, 1, 7499], [7, 1, 7499], [7, 1, 4999], [7, 1, 4999], [7, 1, 4999], [7, 1, 2499], [7, 1, 2499], [7, 1, 2499]]
+story_stock = [0, 0, 1]
+story_refill = true
+max_episode_frames = 36000
+n_envs = 15
+seed = 361
+
+[reward]
+damage = 1.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt"
+warmup_checkpoint = "runs/E026-story-stage7-stock/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+ent_coef = 0.001
+
+[eval]
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
