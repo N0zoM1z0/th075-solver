@@ -1,4 +1,4 @@
-# Handoff (November 29, 2026, updated 18:55 UTC)
+# Handoff (November 30, 2026, 08:40 UTC)
 
 State of the project for the next agent: what is done, what is running, how
 to work here, what was learned the hard way, and what to do next.
@@ -11,11 +11,12 @@ with Sakuya, by reinforcement learning (PPO), not by search at play time.
 | Mode | Status | Evidence |
 | --- | --- | --- |
 | Arcade, Lunatic | done: 50/50 runs (A006) | full ten-match clear verified on retail under Wine (docs/HOST.md) |
-| Story, Lunatic | 14/60 complete runs without a continue (S008, 23.3%); S012 (E031 sampled for stage 6) 16/60, within chance of S008 | S006: 5/5 checked replays identical on retail under Wine; S007: 3/3; S008: 2/2 so far (`runs/retail-S008.log`) |
+| Story, Lunatic | 101/240 complete runs without a continue (S018, 42.1%); S008's bundle: 48/240 (S013) | S006: 5/5 checked replays identical on retail under Wine; S007: 3/3; S008: 9/9; S018: native check running |
 
-Open owner request: **more varied, nicer-looking play** — the replays are
-mostly close-range fighting and Sakuya's knives are hardly used. Damage
-by source is now measured (protocol 4); see "Next steps", item 3.
+Open owner request: **more varied, nicer-looking play** with Sakuya's
+knives. Showcase bundle S017 (knife-damage members for stages 1-5) clears
+8/60 with replays; stage 6 still lacks a knife member that keeps stock
+(E034 cost too much, E037 queued). See "Next steps", item 3.
 
 ## Owner's conventions (follow them)
 
@@ -53,7 +54,7 @@ by source is now measured (protocol 4); see "Next steps", item 3.
   (native replay check), `retail.py` (Wine replay check), `export.py`.
 - Memory notes (for Claude): `~/.claude/projects/-home-yann-yann-touhou-th075-solver/memory/`.
 
-## The current best Story bundle (S008)
+## The current best Story bundle (S018)
 
 ```
 .venv/bin/python -m th075rl.arcade --story --save-replays \
@@ -62,18 +63,22 @@ by source is now measured (protocol 4); see "Next steps", item 3.
   --policy s3=runs/E024-story-stages34-stock0/checkpoints/final.pt \
   --policy s4=runs/E024-story-stages34-stock0/checkpoints/final.pt \
   --policy s5=runs/E023-story-stage5-stock0/checkpoints/final.pt \
-  --policy s6=runs/E025-story-stage6-stock/checkpoints/final.pt --greedy-for s6 \
+  --policy s6=runs/E031-story-stage6-stock0/checkpoints/final.pt \
   --policy s7=runs/E026-story-stage7-stock/checkpoints/final.pt \
+  --policy s7r6=runs/E035-story-stage7-round6-from-curriculum/checkpoints/final.pt \
   --policy s7r1=runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt --greedy-for s7r1 \
-  --runs 60 --processes 15 --difficulty 3 --max-match-frames 72000 \
-  --out experiments/story/S00N-...
+  --runs 240 --processes 15 --difficulty 3 --max-match-frames 72000 \
+  --out experiments/story/S0NN-...
 ```
 
-Stock spent per cleared stage (S007/S008): 0.0, 0.13, 0.07, 0.40, 0.18,
-0.75, 1.73 (stages 1-7). Runs reach stage 7 with 1.49 stock; 45 of S008's
-46 failures are at stage 7, by boss rounds left (6..1): 8, 2, 7, 13, 3, 12.
-Members sample by default; stage 6 and Suika's last card play greedily,
-the rest of stage 7 must sample (E026 greedy: 1/60 from the stage start).
+Stock spent per cleared stage (S018): 0.0, 0.08, 0.05, 0.28, 0.20, 0.72,
+1.80 (stages 1-7). Runs reach stage 7 with 1.68 stock; 136 of S018's 139
+failures are at stage 7, by boss rounds left (6..1): 12, 8, 20, 34, 21, 41.
+Stage 7 clears 0/16 runs arriving with no stock, 11/76 with one, 62/112
+with two, 28/33 with three. Members sample by default; only Suika's last
+card plays greedily (E026, E033 and E035 greedy loop on stage 7; E031 is
+better sampled, S014 vs S015). 240-run S runs take ~3 minutes; the first
+60 runs of a 240-run sample are the 60-run sample.
 A complete S run takes under a minute on 15 processes, a D run of stage 7
 about 15 seconds: evaluations are cheap, but compare only runs made with
 the same `--processes` (a run's seed depends on its process), and 60 runs
@@ -81,29 +86,19 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 ## Running at handoff time
 
-- **E032** (`configs/showcase_stage5_knives_only.toml`): stage 5 showcase
-  member (body damage unrewarded, knife damage 16; stage 5 runs at ~5k
-  decisions/s, about 1.2 h). Write its notes; object share by stage from
-  `episodes.jsonl` (`dmg_dealt_obj`), wins with stock 0/0/1.
-- **queue43** (`runs/queue43.log`), after E032 publishes:
-  1. S013, S014, S015: 240-run S runs (they contain the 60-run samples)
-     of S008's bundle, with E031 greedy, with E031 sampled for stage 6.
-     Pick stage 6's 1CC member by clears and stock reaching stage 7.
-  2. The Suika drop curriculum (`configs/story_suika_drop_curriculum.toml`,
-     will be E033): episodes start during her rise with P1 standing still
-     (`env.story_wait_action`/`story_wait_y`), 450 frames each. Judge by
-     damage taken per episode by start height. If it learns to dodge,
-     fine-tune it on whole round-6 episodes (E028's config with this init,
-     `story_end_round` 5, a long cap so `episode_progress` matches the
-     bundle) and test it as `s7r6` in D runs paired with D007/D013
-     (15 processes).
-  3. E034 (`configs/showcase_stage6_knives_only.toml`): stage 6 showcase.
-  Then build the full showcase bundle (E030 for 1-4, E032 for 5, E034 for
-  6, the 1CC stage-7 members) as an S run with `--trace-damage
-  --save-replays`, and native-check its replays.
-- **Retail checks** (`runs/retail-S008.sh`, then `runs/retail-S008-retry.sh`
-  for p0-r1 whose Wine startup timed out): ~22 min per replay, one core.
-  Record with `python3 scripts/retail_verification.py experiments/story/S008-...`.
+- **queue47** (`runs/queue47.log`): E036 (`configs/story_stage7_round6_continue.toml`,
+  E035 15M more), then E037 (`configs/showcase_stage6_knives_mixed.toml`:
+  stage 6 showcase with body damage 2 and knife damage 10, from E031).
+  Judge E036 as `s7r6` in D runs paired with D017 (60 runs, 15 processes),
+  then in a 240-run S run paired with S018. Judge E037 by knife share and
+  stock per stage-6 clear (E031: 0.72), then a showcase S run like S017.
+- **Native playback of S018** (`runs/storyplay-S018.log`, one process):
+  writes `experiments/story/S018-*/native-playback.json`. Then retail-check
+  a handful of the identical ones (`python -m th075rl.retail <rep>
+  --matches 7 --timeout 4000 > <run>/retail-pN-rM.log`, ~22 min each, one
+  at a time; see `runs/retail-S008.sh`) and record them with
+  `scripts/retail_verification.py`. S018's replays are not committed
+  (101 x 0.8 MB, .gitignore); commit the verified ones with `git add -f`.
 
 ## Toolbox added for Story (all training-only unless stated)
 
@@ -147,6 +142,15 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
   `worker-<i>.log` in `--out`; trace lines carry the boss's rounds left and
   who hit ("by body", "by obj 808"). `scripts/trace_summary.py` sums a
   trace by boss rounds left.
+- `env.story_wait_action`/`story_wait_y` (E033): after the warm-up, P1
+  stands still until the boss is in that action at that height or above
+  (one height per worker); the episode starts there. A curriculum of single
+  hard moments.
+- `init.warmup_checkpoint`: the policy that plays warm-ups, when it should
+  not be the init checkpoint (E035: E026 plays to round 6, E033 is trained).
+- `scripts/trace_runs.py`: per-run view of a traced S/D run (damage taken
+  and dealt per boss round, drop hits, P1's state entering the next round),
+  paired with `A/... -- B/...`.
 - `TH075_TEST_DODGE=ACTION` (`TH075_TEST_DODGE_Y`): the Story runner plays
   that action when Suika's drop (action 741) starts or passes that height,
   a diagnostic for scripted counters.
@@ -209,25 +213,32 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
     reading the pipes one by one blocked the other workers.
 16. Wine startup of the retail game takes ~2 min idle and more on a loaded
     host (retail.py now allows 300 s).
+17. A card that needs anticipation is learned in two steps: short episodes
+    that start at the hard moment (E033: one drop per 450-frame episode,
+    dodge rate 20% -> 38%), then whole-card episodes from that checkpoint
+    with a lower entropy bonus (E035, ent_coef 0.001). Whole-card episodes
+    from the stage member alone stayed uniform (E028). Greedy play of such
+    members loops in states the short episodes never showed (D016, D018);
+    sample them.
+18. Stock reaching stage 7 is what stages 1-6 are judged by; 60-run S runs
+    separate only large effects, use 240 runs (S013-S015, S018).
 
 ## Next steps (in order)
 
-1. **Raise the Story 1CC rate; the problem is still stage 7.** S008: 14/60.
-   Where stage 7's HP goes (D006, per run): round 6 22.9k, last card 17k,
-   rocks (3 left) 11k, the rest 2.5-7k each, against ~50k a complete run
-   brings. Round 6 needs anticipation (lesson 12): scripted, standing still
-   during her rise and dashing toward the centre 3-7 frames before the drop
-   avoids 6 of 7 drops (E028 notes); the curriculum in queue43 tries to
-   teach that. E031 for stage 6 brings more stock to stage 7 (S011/S012);
-   S013-S015 decide.
+1. **Raise the Story 1CC rate; stage 7 is still the problem.** S018:
+   101/240. Stage 7 failures by boss rounds left (6..1): 12, 8, 20, 34, 21,
+   41. Candidates: E036 (more round 6); the same curriculum recipe for the
+   rocks card (3 left, objects 923-927) and the last card (E020); stock
+   brought to stage 7 (stages 4-6 spend 0.28, 0.20, 0.72 per clear).
+   Trace a stage-7 D run of the S018 members (`--trace-damage`,
+   `scripts/trace_summary.py`) to see where HP goes now.
 2. Verify new clears: `storyplay` (native) then `retail` (Wine), record
-   `retail-verification.json` like S006's (S007/S008 pending, see above).
-3. **Style request (knives, more varied moves)**: S007's bundle deals 0%,
-   15%, 15%, 2%, 13%, 3% and 50% of its damage with objects on stages 1-7
-   (D009). E030 (knife damage only) works for stages 1-4: S010 has 9
-   cleared runs with replays (`experiments/story/S010-*/replays/`, 6 of 9
-   reproduce natively). E032/E034 do stages 5/6 the same way; then the full
-   showcase bundle (see "Running").
+   `retail-verification.json` (S018 pending, see "Running").
+3. **Style request (knives, more varied moves)**: S017 (E030 for 1-4, E032
+   for 5, E031 for 6) deals 16%, 31%, 44%, 15%, 62%, 2%, 39% of its damage
+   with objects on stages 1-7 and clears 8/60 (replays committed). Stage 6
+   needs a knife member that keeps stock (E037). Then a showcase S run with
+   the S018 stage-7 members and native/retail checks of its replays.
 4. Keep the docs current: `experiments/story/README.md`, `README.md`
    results, `docs/ROADMAP.md`, memory notes.
 
@@ -246,7 +257,9 @@ for k in sorted(by, key=lambda k: (-k[0], str(k[1]), k[2])):
                      round(sum(e['rounds_won'] for e in L) / len(L), 2))"
 ```
 
-The replays the owner can watch: `experiments/story/S006-*/replays/`
-(story-p0-r2, p3-r2, p11-r2, p12-r3, p14-r2 are retail-verified; p1-r2 and
-p12-r0 desync at stage 4). Copy one into the game's `replay/` folder as
+The replays the owner can watch: `experiments/story/S008-*/replays/` (the
+nine in `retail-verification.json` are retail-verified),
+`experiments/story/S017-*/replays/` (knife showcase, not yet checked),
+`experiments/story/S006-*/replays/` (story-p0-r2, p3-r2, p11-r2, p12-r3,
+p14-r2 retail-verified). Copy one into the game's `replay/` folder as
 `replayNNN.rep` and open it from Replay on the title screen.

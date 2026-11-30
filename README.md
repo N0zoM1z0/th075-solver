@@ -8,10 +8,11 @@ The goal is a policy that clears 1P modes at Lunatic.
 > opponent order) with one shared policy plus a Suika fine-tune, trained with
 > PPO in about 2.2 hours on 16 CPU cores (E002 → E007 → E008). See [Results](#results).
 >
-> **Sakuya clears Lunatic Story without a continue in 14 of 60 runs** (S008)
-> with a bundle of per-stage policies; replays of these clears play back
-> identically, stage by stage, on the unmodified game under Wine (S006: 5 of
-> 5 checked, S007: 3 of 3, S008: 2 of 2 so far).
+> **Sakuya clears Lunatic Story without a continue in 101 of 240 runs**
+> (42.1%, S018) with a bundle of per-stage policies; replays of these clears
+> play back identically, stage by stage, on the unmodified game under Wine
+> (S006: 5 of 5 checked, S007: 3 of 3, S008: 9 of 9; S018's are being
+> checked).
 > See [Story](#story).
 
 The agent is a reactive policy trained with reinforcement learning. It acts
@@ -95,24 +96,31 @@ by a bundle of per-stage policies, Suika's last card with its own member
 | 1-2 | E015 | stage-start episodes with lost rounds 3x |
 | 3-4 | E024 | episodes started with no stock (losing both rounds ends them) |
 | 5 | E023 | as E024 |
-| 6 | E025 (greedy) | stock curriculum 0/1/1/2; E016 broke its uncleared card with damage dealt 4x |
-| 7 | E026, E020 (greedy) for the last card | mid-stage starts at Suika's cards, boss health set to card phases, damage dealt 10x and taken 0.5x; E026 adds stage starts with the stock a complete run brings |
+| 6 | E031 | stock curriculum 0/1/1/2 (E025), then episodes with no stock (E031); E016 broke its uncleared card with damage dealt 4x |
+| 7 | E026; E035 for round 6 (the drop card); E020 (greedy) for the last card | mid-stage starts at Suika's cards, boss health set to card phases, damage dealt 10x and taken 0.5x; E026 adds stage starts with the stock a complete run brings; E035 comes from a curriculum of single drops (E033) |
 
 In S006, 7 of 60 complete runs from stage 1 cleared (11.7%); with E026 for
 stage 7 (S007) 11, and with Suika's last card played greedily (S008) 14
-(23.3%). Replays played back on the retail game under Wine with every stage
+(23.3%). On 240-run samples, E031 for stage 6 raised that to 69 (S015,
+28.8%) and E035 for Suika's drop card to **101 (S018, 42.1%)**.
+Replays played back on the retail game under Wine with every stage
 won and P1's health and rounds at each stage's end identical to the host
 (S006 run p0-r2: 1607, 9056, 7120, 5466, 2082, 3525, 2292;
 `experiments/story/S00N-*/retail-verification.json`). Stage 7 ends nearly
-every failed run; a third of its HP cost is one card (Suika's drop, round 6),
-which no reaction at the drop start avoids
+every failed run. A third of its HP cost was one card (Suika's drop, round
+6), which no reaction at the drop start avoids: it takes standing still
+during her rise and dashing just before the drop. Short training episodes
+that start during her rise (E033), then whole-card episodes from there
+(E035), cut that card's cost from 21.0k to 13.6k HP per run
 ([experiments/story/README.md](experiments/story/README.md)).
 
 The owner also asked for more varied play with Sakuya's knives: damage is
 now attributed to P1's body or its objects (protocol 4), and a showcase
-bundle whose stages 1-4 are rewarded for knife damage only (E030) clears 9
-of 60 runs (S010) with knives dealing 16-44% of the damage there (the 1CC
-members: 0-15%).
+bundle whose stages 1-5 are rewarded for knife damage only (E030, E032)
+clears 8 of 60 runs (S017, replays in
+`experiments/story/S017-*/replays/`) with knives dealing 16%, 31%, 44%,
+15% and 62% of the damage on stages 1-5 (the 1CC members: 0-15%). Knives
+only on stage 6 (E034) cost too much stock there (S016: 3 of 60).
 Making that possible took a deterministic host (the game's heap in an arena
 of its own), dialogue advanced as playback advances it, and runs whose
 replay the game can play back: Youmu's AI consumes a recorded random sample
