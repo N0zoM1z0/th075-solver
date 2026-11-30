@@ -11,7 +11,7 @@ where the method is validated first, then Hard, then Lunatic.
 | 4. Validate the chosen scheme at Normal | done: E002 + Remilia fine-tune E006 (100% greedy); Normal Arcade 20/20 (A003) | gate: at least 90% greedy wins against each of the ten opponents on evaluation seeds |
 | 5. Hard | done: E007 (from E002, 40M) 90/90; at least 98.3% per opponent (C004); Hard Arcade 19/20 (A004) | C003: E002 already wins 77-100% per opponent at Hard; Hard and Lunatic were identical in every VS COM metric |
 | 6. Lunatic | done: E007 + Suika fine-tune E008 clears Lunatic Arcade 50/50 (A006); E007 alone 49/50 (A005) | |
-| 7. Lunatic Story (asked for on November 29, 2026) | done: per-stage bundle clears 156/240 complete runs without a continue (S024, 65.0%); clears verified on retail under Wine (S006-S008) | which training changes Story needed: mid-stage starts, damage dealt weighting, episodes with no stock |
+| 7. Lunatic Story (asked for on November 29, 2026) | done: per-stage bundle clears 196/240 complete runs without a continue (S029, 81.7%); clears verified on retail under Wine (S006-S008) | which training changes Story needed: mid-stage starts, damage dealt weighting, episodes with no stock |
 
 ## Why Lunatic is different
 
@@ -29,6 +29,6 @@ curriculum (Hard already has Lunatic's guard logic).
 - Arcade-mode evaluation through the natural random opponent order.
 - Retail replay check on Windows (Wine checks pass, including a full Lunatic
   Arcade clear; see docs/HOST.md).
-- Story: raise the 1CC rate further (stage 7 ends 81 of S024's 84
-  failures; per-card members for Suika's other cards, E040-E043); showcase
+- Story: raise the 1CC rate further (stage 7 ends 41 of S029's 44
+  failures, 24 of them at the last card: E044); showcase
   bundle S020 (owner's style request: knives on stages 1-6) clears 19/60.
