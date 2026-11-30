@@ -1,4 +1,4 @@
-# Handoff (November 30, 2026, 13:40 UTC)
+# Handoff (November 30, 2026, 15:40 UTC)
 
 State of the project for the next agent: what is done, what is running, how
 to work here, what was learned the hard way, and what to do next.
@@ -11,7 +11,7 @@ with Sakuya, by reinforcement learning (PPO), not by search at play time.
 | Mode | Status | Evidence |
 | --- | --- | --- |
 | Arcade, Lunatic | done: 50/50 runs (A006) | full ten-match clear verified on retail under Wine (docs/HOST.md) |
-| Story, Lunatic | 196/240 complete runs without a continue (S029, 81.7%); S008's bundle: 48/240 (S013) | S006: 5/5 checked replays identical on retail under Wine; S007: 3/3; S008: 9/9; S018: 5/5; S024: 5/5; S029: running (`runs/verify-S029.log`) |
+| Story, Lunatic | 196/240 complete runs without a continue (S029, 81.7%); S008's bundle: 48/240 (S013) | S006: 5/5 checked replays identical on retail under Wine; S007: 3/3; S008: 9/9; S018: 5/5; S024: 5/5; S029: 5/5 (native 122/196) |
 
 Open owner request: **more varied, nicer-looking play** with Sakuya's
 knives. Showcase bundle S020 (knife-weighted members E030, E032, E037 for
@@ -94,14 +94,7 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 ## Running at handoff time
 
-- **queue55** (`runs/queue55.log`): E044
-  (`configs/story_suika_last_card_stock0_continue.toml`, E039 15M more),
-  then `runs/queue56-jobs.sh`: S031 = S029 with E044 greedy for the last
-  card (240 runs, paired with S029).
-- **S029 verification** (`runs/verify-S029.sh`, log `runs/verify-S029.log`):
-  native playback (one process), then five retail checks (~22 min each),
-  then `retail-verification.json`; commit the verified replays with
-  `git add -f` (240-run replay dirs are in .gitignore, 0.8 MB each).
+Nothing. E044 (E039 continued) did not change S029 (S031: 196/240, 9 vs 9).
 
 ## Toolbox added for Story (all training-only unless stated)
 
@@ -235,10 +228,12 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 1. **Raise the Story 1CC rate; stage 7 is still the problem.** S029:
    196/240, every Suika card has its own member. The last card ends 24 of
-   the 41 stage-7 failures (10.9k HP per run): E044 continues E039. Then:
-   card members trained from the states the bundle reaches (warm-ups play
-   E026, not the bundle, so a member's starts differ from its use; a
-   warm-up that plays the bundle members would fix that), and stock brought
+   the 41 stage-7 failures (10.9k HP per run). More training from refilled
+   starts does not help (E044: it already wins those). Next: card members
+   trained from the states the bundle reaches (warm-ups play E026, not the
+   bundle, and refill P1; a warm-up that plays the bundle members, without
+   refill, would train the last cards with the health runs really bring),
+   and stock brought
    to stage 7 (stages 4-6 spend 0.28, 0.20, 0.72 per clear: per-card members
    for Yukari's and Yuyuko's costly cards; 16 runs arrive with none).
 2. Verify new clears: `storyplay` (native) then `retail` (Wine), record
