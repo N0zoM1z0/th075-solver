@@ -8,11 +8,11 @@ The goal is a policy that clears 1P modes at Lunatic.
 > opponent order) with one shared policy plus a Suika fine-tune, trained with
 > PPO in about 2.2 hours on 16 CPU cores (E002 → E007 → E008). See [Results](#results).
 >
-> **Sakuya clears Lunatic Story without a continue in 196 of 240 runs**
-> (81.7%, S029) with a bundle of per-stage and per-card policies; replays of
+> **Sakuya clears Lunatic Story without a continue in 222 of 240 runs**
+> (92.5%, S037) with a bundle of per-stage and per-card policies; replays of
 > these clears play back identically, stage by stage, on the unmodified game
 > under Wine (S006: 5 of 5 checked, S007: 3 of 3, S008: 9 of 9, S018: 5 of
-> 5, S024: 5 of 5; S029's are being checked).
+> 5, S024: 5 of 5, S029: 5 of 5; S037's are being checked).
 > See [Story](#story).
 
 The agent is a reactive policy trained with reinforcement learning. It acts
@@ -94,10 +94,10 @@ by a bundle of per-stage policies, Suika's last card with its own member
 | Stages | Policy | What it took |
 | --- | --- | --- |
 | 1-2 | E015 | stage-start episodes with lost rounds 3x |
-| 3-4 | E024 | episodes started with no stock (losing both rounds ends them) |
+| 3-4 | E024; E046 for Youmu's round 4 | episodes started with no stock (losing both rounds ends them); a member for the stage's costliest card |
 | 5 | E023 | as E024 |
-| 6 | E031 | stock curriculum 0/1/1/2 (E025), then episodes with no stock (E031); E016 broke its uncleared card with damage dealt 4x |
-| 7 | a member per card: E026 for round 8, E042, E036 (the drop card), E043, E040, E038 (rocks), E041 for rounds 7-2, E039 (greedy) for the last card | mid-stage starts at Suika's cards, boss health set to card phases, damage dealt 10x and taken 0.5x; E026 adds stage starts with the stock a complete run brings; E035 comes from a curriculum of single drops (E033) |
+| 6 | E031; E047, E048 for Yukari's last two cards | stock curriculum 0/1/1/2 (E025), then episodes with no stock (E031); E016 broke its uncleared card with damage dealt 4x; members for the costliest cards |
+| 7 | a member per card: E026 for round 8, E042, E036 (the drop card), E043, E040, E038 (rocks), E041 for rounds 7-2, E045 for the last card | mid-stage starts at Suika's cards, boss health set to card phases, damage dealt 10x and taken 0.5x; E026 adds stage starts with the stock a complete run brings; E035 comes from a curriculum of single drops (E033) |
 
 In S006, 7 of 60 complete runs from stage 1 cleared (11.7%); with E026 for
 stage 7 (S007) 11, and with Suika's last card played greedily (S008) 14
@@ -105,8 +105,10 @@ stage 7 (S007) 11, and with Suika's last card played greedily (S008) 14
 28.8%), E035 for Suika's drop card to 101 (S018, 42.1%), E036 (E035
 trained further) to 129 (S019, 53.8%), and per-card members for her rocks
 card (E038) and last card (E039, trained with no stock to spare) to 156
-(S024, 65.0%), and members for her remaining cards (E040-E043) to **196
-(S029, 81.7%)**.
+(S024, 65.0%), members for her remaining cards (E040-E043) to 196 (S029,
+81.7%), and members for the costliest cards of Youmu and Yukari
+(E046-E048), which bring 2.23 stock to stage 7 instead of 1.68, to **222
+(S037, 92.5%)**.
 Replays played back on the retail game under Wine with every stage
 won and P1's health and rounds at each stage's end identical to the host
 (S006 run p0-r2: 1607, 9056, 7120, 5466, 2082, 3525, 2292;
