@@ -1,0 +1,43 @@
+# A bundle member for Suika's round 2 only (s7r2), the recipe of E036/E038:
+# whole-card episodes from 2 boss rounds left (refill; stock 0 or 1), won
+# once she is down to 1, damage dealt 10x, taken 2x, lost rounds 2x,
+# entropy bonus 0.001. With members for rounds 6, 3 and 1 this card costs
+# 6.5-7.0k HP per run (D019-D022). Warm start and warm-ups from E026, which
+# plays it in the bundle now.
+name = "story-stage7-round2"
+purpose = "Suika's round 2 as whole episodes (end at 1 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E026, ent_coef 0.001"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 2]]
+story_stock = [0, 0, 1]
+story_refill = true
+story_end_round = 1
+max_episode_frames = 15000
+n_envs = 15
+seed = 381
+
+[reward]
+damage = 2.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E026-story-stage7-stock/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+ent_coef = 0.001
+
+[eval]
+# The final evaluation plays whole stages; this member is judged in a bundle (D/S runs).
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
