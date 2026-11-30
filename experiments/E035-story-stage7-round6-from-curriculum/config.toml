@@ -1,0 +1,48 @@
+# Phase 2 of the Suika drop curriculum: whole round-6 episodes (E028's
+# setup) from E033, the curriculum member. As s7r6 in D runs E033 splits in
+# two (D016, greedy): 27 of 60 runs kill the 2,500-HP card in ~1,400 frames
+# with 0.1 drop hits, the other 33 stop attacking and take 17.5 drops. It
+# never saw the states the whole card reaches (P1 knocked down, by a wall,
+# mid-move when she rises). Sampled, it is as bad as E026 (D015): its
+# entropy is still 3.6 of 4.2, so the entropy bonus goes down 10x here to
+# let the policy sharpen. Every episode starts at round 6 (refill: two P1
+# rounds; stock 0 or 1) and is won once the boss is down to 5 rounds left.
+name = "story-stage7-round6-from-curriculum"
+purpose = "Suika's round 6 as whole episodes (E028 setup: end at 5 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start from E033 (drop curriculum), warm-ups by E026, ent_coef 0.001"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 6]]
+story_stock = [0, 0, 1]
+story_refill = true
+story_end_round = 5
+max_episode_frames = 15000
+n_envs = 15
+seed = 321
+
+[reward]
+damage = 2.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E033-story-suika-drop-curriculum/checkpoints/final.pt"
+# E026 plays rounds 8-7 to reach round 6 (E033 only trained on the drop).
+warmup_checkpoint = "runs/E026-story-stage7-stock/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+ent_coef = 0.001
+
+[eval]
+# The final evaluation plays whole stages; this member is judged in a bundle (D runs).
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

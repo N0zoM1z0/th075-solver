@@ -20,6 +20,9 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S013 | S008's bundle, 240 runs (contains S008) | 240 | 48 | 6.2 | stage 6: 4, stage 7: 188 (2 softlocks) |
 | S014 | S011's bundle (E031 greedy for 6), 240 runs | 240 | 56 | 6.2 | stage 6: 4, stage 7: 180 (6 softlocks in all) |
 | S015 | S012's bundle (E031 sampled for 6), 240 runs | 240 | **69** | 6.3 | stage 6: 3, stage 7: 168 |
+| S016 | showcase: E030 for 1-4, E032 for 5, E034 greedy for 6, then S008's stage 7; traced | 60 | 3 | 5.5 | stages 3-5: 1 each, stage 6: 21, stage 7: 33 |
+| S017 | showcase as S016 with E031 for 6; traced | 60 | 8 | 5.9 | stages 3-5: 1 each, stage 6: 4, stage 7: 45 |
+| S018 | S015's bundle with E035 for Suika's round 6, 240 runs | 240 | **101** | 6.4 | stage 6: 3, stage 7: 137 (1 softlock) |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -67,6 +70,8 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D014 | as D013, damage trace (round-6 baseline) | 60 | 23 | 3, 3, 2, 14, 6, 9 |
 | D015 | as D014 with E033 (drop curriculum) for round 6 | 60 | 19 | 3, 1, 6, 14, 7, 10 |
 | D016 | as D014 with E033 greedy for round 6 | 60 | 27 | 31, 0, 2, 0, 0, 0 |
+| D017 | as D014 with E035 (round 6 from E033) for round 6 | 60 | **28** | 2, 0, 3, 11, 4, 12 |
+| D018 | as D014 with E035 greedy for round 6 | 60 | 25 | 22, 1, 1, 2, 4, 5 |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -199,4 +204,32 @@ E026; greedy (D016) it splits the runs in two. In 27 it kills the card in
 (D014: 1.57), and all 27 clear (27 of the 29 runs past round 6); in the
 other 33 it stops attacking (239 HP dealt) and takes 17.5 drops. 31 of
 those 33 fail in D014 too.
+
+E035 trains on whole round-6 episodes from E033 (E035 notes). Sampled as
+the round-6 member (D017) it takes 13.6k HP per run there (D014: 21.0k)
+and 3.8 drop hits (6.2); 58 of 60 runs get past the card and 28 clear
+(paired with D014: 8 runs clear only with E035, 4 only without). Greedy
+(D018) it still loops in some runs, like E033.
+
+S016 and S017 are the full showcase bundle (knife-damage members for
+stages 1-6 where there is one; `trace-summary.txt` by stage). With E034 for
+stage 6 (S016) the stage spends 1.53 stock per clear and ends 21 runs: 3
+of 60 clear. With E031 instead (S017) 8 of 60 clear, with replays. P1's
+objects deal 16%, 31%, 44%, 15%, 62%, 2% and 39% of the damage on stages
+1-7 in S017 (S016: 51% on stage 6). The knife members spend more stock
+(stages 3-5: 0.39, 0.45, 0.44 per clear against 0.05, 0.28, 0.20), so runs
+reach stage 7 with 1.15 stock (S015: 1.68).
+
+S018 adds E035 (sampled) as the member for Suika's round 6 to S015's
+bundle: **101 of 240** complete runs cleared (42.1%; S015 69). Stages 1-6
+are S015's (same seeds), so runs reach stage 7 with the same 1.68 stock;
+paired, 44 runs clear only with E035 and 12 only without (McNemar z =
+4.1). Stage 7 now spends 1.80 stock per clear (S015 2.13) and clears 0 of
+16 runs that arrive without stock, 11 of 76 with one, 62 of 112 with two
+and 28 of 33 with three (S015: 0, 5, 40, 24). Its failures by boss rounds
+left (6..1): 12, 8, 20, 34, 21, 41 (S015: 32, 15, 25, 29, 24, 43). The
+first 60 runs (S012's seeds) clear 22.
+
+S015's native playback (`native-playback.json`) reproduces 46 of its 69
+replays; the rest desynchronize at stage 4 (Youmu's AI, docs/STORY.md).
 

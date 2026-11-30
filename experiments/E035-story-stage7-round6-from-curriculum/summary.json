@@ -1,0 +1,160 @@
+{
+  "id": "E035",
+  "name": "story-stage7-round6-from-curriculum",
+  "date": "2026-11-30",
+  "status": "completed",
+  "git_commit": "7dbb6dc1ee",
+  "config_digest": "d2ed41d45814",
+  "purpose": "Suika's round 6 as whole episodes (E028 setup: end at 5 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start from E033 (drop curriculum), warm-ups by E026, ent_coef 0.001",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 3,
+  "decisions": 14999040,
+  "updates": 1953,
+  "wall_hours": 0.41,
+  "train_win_rate_last": 0.82,
+  "eval_win_rate": 0.0,
+  "eval_mode": "sampled",
+  "eval": {
+    "sampled": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 15,
+      "outcomes": {
+        "timeout": 15
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.2039
+      ],
+      "rounds_won_mean": 2.933,
+      "rounds_lost_mean": 3.2,
+      "dmg_dealt_mean": 13854.0,
+      "dmg_taken_mean": 42189.9,
+      "frames_mean": 15000.0,
+      "by_opponent": {
+        "9": {
+          "episodes": 15,
+          "outcomes": {
+            "timeout": 15
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 2.933,
+          "rounds_lost_mean": 3.2,
+          "dmg_dealt_mean": 13854.0,
+          "dmg_taken_mean": 42189.9,
+          "frames_mean": 15000.0
+        }
+      },
+      "by_story_stage": {
+        "7": {
+          "episodes": 15,
+          "outcomes": {
+            "timeout": 15
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 2.933,
+          "rounds_lost_mean": 3.2,
+          "dmg_dealt_mean": 13854.0,
+          "dmg_taken_mean": 42189.9,
+          "frames_mean": 15000.0
+        }
+      }
+    },
+    "greedy": {
+      "greedy": true,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 15,
+      "outcomes": {
+        "timeout": 15
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.2039
+      ],
+      "rounds_won_mean": 2.0,
+      "rounds_lost_mean": 3.8,
+      "dmg_dealt_mean": 9065.9,
+      "dmg_taken_mean": 48984.5,
+      "frames_mean": 15000.0,
+      "by_opponent": {
+        "9": {
+          "episodes": 15,
+          "outcomes": {
+            "timeout": 15
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 3.8,
+          "dmg_dealt_mean": 9065.9,
+          "dmg_taken_mean": 48984.5,
+          "frames_mean": 15000.0
+        }
+      },
+      "by_story_stage": {
+        "7": {
+          "episodes": 15,
+          "outcomes": {
+            "timeout": 15
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 2.0,
+          "rounds_lost_mean": 3.8,
+          "dmg_dealt_mean": 9065.9,
+          "dmg_taken_mean": 48984.5,
+          "frames_mean": 15000.0
+        }
+      }
+    }
+  },
+  "demo": [],
+  "final_metrics": {
+    "update": 1953,
+    "decisions": 14999040,
+    "episodes": 1,
+    "lr": 3.01e-05,
+    "win_rate_100": 0.82,
+    "loss_rate_100": 0.18,
+    "timeout_rate_100": 0.0,
+    "reward_100": 0.0063,
+    "dmg_dealt_100": 2397.0,
+    "dmg_taken_100": 13605.2,
+    "obj_share_100": 0.518,
+    "rounds_won_100": 0.82,
+    "policy_loss": -0.0003,
+    "value_loss": 0.03139,
+    "entropy": 2.95388,
+    "approx_kl": 0.00016,
+    "clip_frac": 0.00086,
+    "epochs_run": 4,
+    "explained_variance": 0.84668,
+    "logp_drift": 1.1444091796875e-05,
+    "collect_s": 0.41,
+    "update_s": 0.48,
+    "decisions_per_s": 18777.4,
+    "mem_available_gb": 232.7,
+    "trainer_rss_gb": 0.82,
+    "workers_rss_mb": 862.0,
+    "wall_s": 1463.2
+  }
+}
