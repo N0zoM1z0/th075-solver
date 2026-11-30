@@ -1,0 +1,42 @@
+# E039 continued: Suika's last card (s7r1) with stock at stake, 15M more
+# decisions from its final checkpoint, same setup (E020's starts: the card
+# from its start and at 7,499, 4,999 and 2,499 boss HP; stock 0/0/1;
+# damage dealt 10x, taken 1x, lost rounds 2x; ent_coef 0.001; warm-ups by
+# E026). With members for every other card (S029, 196/240) the last card
+# still ends 24 of the 41 stage-7 failures and costs 10.9k HP per run (D024).
+name = "story-suika-last-card-stock0-continue"
+purpose = "Suika's last card with stock 0/0/1 (E039 setup), 15M more from E039, warm-ups by E026, ent_coef 0.001"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 1], [7, 1], [7, 1], [7, 1], [7, 1], [7, 1], [7, 1, 7499], [7, 1, 7499], [7, 1, 7499], [7, 1, 4999], [7, 1, 4999], [7, 1, 4999], [7, 1, 2499], [7, 1, 2499], [7, 1, 2499]]
+story_stock = [0, 0, 1]
+story_refill = true
+max_episode_frames = 36000
+n_envs = 15
+seed = 411
+
+[reward]
+damage = 1.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E039-story-suika-last-card-stock0/checkpoints/final.pt"
+warmup_checkpoint = "runs/E026-story-stage7-stock/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+ent_coef = 0.001
+
+[eval]
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

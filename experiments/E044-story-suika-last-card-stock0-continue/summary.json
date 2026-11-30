@@ -1,0 +1,160 @@
+{
+  "id": "E044",
+  "name": "story-suika-last-card-stock0-continue",
+  "date": "2026-11-30",
+  "status": "completed",
+  "git_commit": "7e68449f6f",
+  "config_digest": "9b6c09d4c865",
+  "purpose": "Suika's last card with stock 0/0/1 (E039 setup), 15M more from E039, warm-ups by E026, ent_coef 0.001",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 3,
+  "decisions": 14999040,
+  "updates": 1953,
+  "wall_hours": 0.57,
+  "train_win_rate_last": 0.99,
+  "eval_win_rate": 0.0,
+  "eval_mode": "sampled",
+  "eval": {
+    "sampled": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 15,
+      "outcomes": {
+        "loss": 15
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.2039
+      ],
+      "rounds_won_mean": 2.533,
+      "rounds_lost_mean": 6.0,
+      "dmg_dealt_mean": 12044.6,
+      "dmg_taken_mean": 65433.7,
+      "frames_mean": 21323.9,
+      "by_opponent": {
+        "9": {
+          "episodes": 15,
+          "outcomes": {
+            "loss": 15
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 2.533,
+          "rounds_lost_mean": 6.0,
+          "dmg_dealt_mean": 12044.6,
+          "dmg_taken_mean": 65433.7,
+          "frames_mean": 21323.9
+        }
+      },
+      "by_story_stage": {
+        "7": {
+          "episodes": 15,
+          "outcomes": {
+            "loss": 15
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 2.533,
+          "rounds_lost_mean": 6.0,
+          "dmg_dealt_mean": 12044.6,
+          "dmg_taken_mean": 65433.7,
+          "frames_mean": 21323.9
+        }
+      }
+    },
+    "greedy": {
+      "greedy": true,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 15,
+      "outcomes": {
+        "loss": 15
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.2039
+      ],
+      "rounds_won_mean": 1.933,
+      "rounds_lost_mean": 6.0,
+      "dmg_dealt_mean": 9061.8,
+      "dmg_taken_mean": 65898.3,
+      "frames_mean": 20366.7,
+      "by_opponent": {
+        "9": {
+          "episodes": 15,
+          "outcomes": {
+            "loss": 15
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 1.933,
+          "rounds_lost_mean": 6.0,
+          "dmg_dealt_mean": 9061.8,
+          "dmg_taken_mean": 65898.3,
+          "frames_mean": 20366.7
+        }
+      },
+      "by_story_stage": {
+        "7": {
+          "episodes": 15,
+          "outcomes": {
+            "loss": 15
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 1.933,
+          "rounds_lost_mean": 6.0,
+          "dmg_dealt_mean": 9061.8,
+          "dmg_taken_mean": 65898.3,
+          "frames_mean": 20366.7
+        }
+      }
+    }
+  },
+  "demo": [],
+  "final_metrics": {
+    "update": 1953,
+    "decisions": 14999040,
+    "episodes": 18,
+    "lr": 3.01e-05,
+    "win_rate_100": 0.99,
+    "loss_rate_100": 0.01,
+    "timeout_rate_100": 0.0,
+    "reward_100": 7.1383,
+    "dmg_dealt_100": 5008.1,
+    "dmg_taken_100": 4398.5,
+    "obj_share_100": 0.999,
+    "rounds_won_100": 0.99,
+    "policy_loss": -0.00111,
+    "value_loss": 0.02572,
+    "entropy": 0.15649,
+    "approx_kl": 0.00054,
+    "clip_frac": 0.00629,
+    "epochs_run": 4,
+    "explained_variance": 0.93406,
+    "logp_drift": 3.1828880310058594e-05,
+    "collect_s": 0.68,
+    "update_s": 1.06,
+    "decisions_per_s": 11297.9,
+    "mem_available_gb": 223.4,
+    "trainer_rss_gb": 0.55,
+    "workers_rss_mb": 779.8,
+    "wall_s": 2049.0
+  }
+}
