@@ -42,6 +42,11 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S035 | S033 with E047 for Yukari's round 2 (stage 6) | 240 | 210 | 6.9 | stage 6: 2, stage 7: 28 |
 | S036 | S033 with E048 for Yukari's round 1 (stage 6) | 240 | 202 | 6.8 | stage 6: 1, stage 7: 37 |
 | S037 | S033 with E046, E047 and E048 | 240 | **222** | 6.9 | stage 7: 18 (1 softlock) |
+| S038 | S037 with E049 for Yuyuko's round 4 (stage 5) | 240 | 230 | 7.0 | stage 7: 10 (1 softlock) |
+| S039 | S037 with E050 for Yuyuko's round 2 | 240 | 225 | 6.9 | stage 7: 15 (2 softlocks) |
+| S040 | S037 with E051 for Yuyuko's round 1 | 240 | 220 | 6.9 | stage 7: 20 (2 softlocks) |
+| S041 | S037 with E052 for Yukari's round 6 (stage 6) | 240 | 217 | 6.9 | stage 7: 23 |
+| S042 | S037 with E049, E050, E051 and E052 | 240 | **232** | 7.0 | stage 7: 8 (1 softlock) |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -354,4 +359,20 @@ the runs differ from S033's after stage 3 and are not paired by seed (34
 runs clear only in S037, 12 only in S033). Stage 7 clears 2 of 4 runs that
 arrive without stock, 27 of 37 with one, 94 of 98 with two and 99 of 101
 with three; its failures by boss rounds left (6..1): 0, 3, 2, 4, 2, 7.
+
+S037's native playback reproduces 130 of its 222 replays, and five retail
+checks are identical (`retail-verification.json`).
+
+E049-E051 (Yuyuko's rounds 4, 2 and 1) and E052 (Yukari's round 6) are
+per-card members for the next costliest cards of stages 5-6 (their
+notes). Alone in S037's bundle they make 230, 225, 220 and 217 clears
+(S038-S041; S037 222): E049 helps, E050 is even, E051 and E052 are even or
+slightly worse. Together **232 of 240** clear (S042, 96.7%); stage 5 then
+spends 0.03 stock per clear (S037 0.23), stage 6 0.29 (0.33), and runs
+reach stage 7 with 2.47 stock (2.23). Stage 7 clears 16 of 21 runs that
+arrive with one stock, 83 of 85 with two and 133 of 134 with three; no run
+arrives without stock. S042 and S038 (E049 alone) differ by 9 against 7
+runs: within chance, so most of the gain over S037 is E049's. The eight
+failures, all on stage 7, by boss rounds left (6..1): 0, 1, 0, 4, 2, 1
+(one of them a double-knockout softlock).
 

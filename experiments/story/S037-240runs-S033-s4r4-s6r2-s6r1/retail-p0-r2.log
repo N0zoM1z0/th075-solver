@@ -1,0 +1,10 @@
+initialized after 115.6s (pid 4191631); logo, then opening
+playback started
+match 1: {'opponent': 0, 'outcome': 'win', 'p1_hp': 1607, 'p1_rounds': 2, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 73.6}
+match 2: {'opponent': 3, 'outcome': 'win', 'p1_hp': 9056, 'p1_rounds': 1, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 188.8}
+match 3: {'opponent': 1, 'outcome': 'win', 'p1_hp': 7120, 'p1_rounds': 1, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 352.3}
+match 4: {'opponent': 5, 'outcome': 'win', 'p1_hp': 3038, 'p1_rounds': 2, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 463.3}
+match 5: {'opponent': 7, 'outcome': 'win', 'p1_hp': 10000, 'p1_rounds': 2, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 646.4}
+match 6: {'opponent': 8, 'outcome': 'win', 'p1_hp': 8134, 'p1_rounds': 2, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 851.4}
+match 7: {'opponent': 9, 'outcome': 'win', 'p1_hp': 6960, 'p1_rounds': 2, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 1125.6}
+{"opponent": 0, "outcome": "win", "p1_hp": 1607, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 73.6, "matches": [{"opponent": 0, "outcome": "win", "p1_hp": 1607, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 73.6}, {"opponent": 3, "outcome": "win", "p1_hp": 9056, "p1_rounds": 1, "p2_hp": 0, "p2_rounds": 0, "seconds": 188.8}, {"opponent": 1, "outcome": "win", "p1_hp": 7120, "p1_rounds": 1, "p2_hp": 0, "p2_rounds": 0, "seconds": 352.3}, {"opponent": 5, "outcome": "win", "p1_hp": 3038, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 463.3}, {"opponent": 7, "outcome": "win", "p1_hp": 10000, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 646.4}, {"opponent": 8, "outcome": "win", "p1_hp": 8134, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 851.4}, {"opponent": 9, "outcome": "win", "p1_hp": 6960, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 1125.6}], "replay": "experiments/story/S037-240runs-S033-s4r4-s6r2-s6r1/replays/story-p0-r2.rep"}

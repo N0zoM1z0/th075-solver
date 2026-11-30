@@ -1,0 +1,11 @@
+diff --git a/experiments/index.tsv b/experiments/index.tsv
+index 859b0f9..9284c0a 100644
+--- a/experiments/index.tsv
++++ b/experiments/index.tsv
+@@ -47,3 +47,6 @@ E045	story-suika-last-card-bundle-starts	2026-11-30	completed	b86cb8564a	e639daf
+ E046	story-stage4-round4	2026-11-30	completed	e323f1ad52	7d2431a885cf	Youmu's round 4 (stage 4) as whole episodes (end at 3 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E024, ent_coef 0.001	2	5	3	14999040	0.33	1.0	1.0	sampled	completed 15M: Youmu round 4 member; alone S034 217/240 (S033 200), stage 4 stock per clear 0.28->0.07; with E047, E048 S037 222/240
+ E047	story-stage6-round2	2026-11-30	completed	d28a1e9dd3	0ac726de45ce	Yukari's round 2 (stage 6) as whole episodes (end at 1 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E031, ent_coef 0.001	2	5	3	14999040	0.33	0.99	0.6	sampled	completed 15M: Yukari round 2 member; alone S035 210/240 (S033 200); with E046, E048 S037 222/240
+ E048	story-stage6-round1	2026-11-30	completed	d28a1e9dd3	b6d4701769aa	Yukari's round 1 (stage 6) as whole episodes (dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E031, ent_coef 0.001	2	5	3	14999040	0.74	1.0	0.9333	sampled	completed 15M: Yukari round 1 member; alone S036 202/240 (S033 200); with E046, E047 S037 222/240, stage 6 stock per clear 0.72->0.33
++E049	story-stage5-round4	2026-11-30	completed	b84ae5033b	b124e5fdc2ce	Yuyuko's round 4 (stage 5) as whole episodes (end at 3 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E023, ent_coef 0.001	2	5	3	14999040	1.71	1.0	0.0	sampled	
++E050	story-stage5-round2	2026-11-30	completed	ff357d70a2	d102c218eb7e	Yuyuko's round 2 (stage 5) as whole episodes (end at 1 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E023, ent_coef 0.001	2	5	3	14999040	0.59	1.0	0.0	sampled	
++E051	story-stage5-round1	2026-11-30	completed	ff357d70a2	a9b09ee9c8d2	Yuyuko's round 1 (stage 5) as whole episodes (dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E023, ent_coef 0.001	2	5	3	14999040	0.43	1.0	0.7333	sampled
