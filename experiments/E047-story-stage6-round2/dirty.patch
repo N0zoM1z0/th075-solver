@@ -1,0 +1,9 @@
+diff --git a/experiments/index.tsv b/experiments/index.tsv
+index 90287a1..efc1bd1 100644
+--- a/experiments/index.tsv
++++ b/experiments/index.tsv
+@@ -44,3 +44,4 @@ E042	story-stage7-round7	2026-11-30	completed	43a2182348	9f1e4ce05235	Suika's ro
+ E043	story-stage7-round5	2026-11-30	completed	43a2182348	6b774e9ab1b4	Suika's round 5 as whole episodes (end at 4 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E026, ent_coef 0.001	2	5	3	14999040	0.55	0.99	0.0	sampled	completed 15M: round 5 as s7r5 3.6k HP per run (6.1k, D024); alone S028 149/240 (worse); with E040-E042 S029 196/240
+ E044	story-suika-last-card-stock0-continue	2026-11-30	completed	7e68449f6f	9b6c09d4c865	Suika's last card with stock 0/0/1 (E039 setup), 15M more from E039, warm-ups by E026, ent_coef 0.001	2	5	3	14999040	0.57	0.99	0.0	sampled	completed 15M: last card from its start (stock 0) rounds lost 0.53->0.39; S031 (as s7r1 in S029) 196/240, same as S029 (9 vs 9)
+ E045	story-suika-last-card-bundle-starts	2026-11-30	completed	b86cb8564a	e639daf2da6b	Suika's last card from S029's bundle warm-ups (no refill), P1 health 300-10,000 and one round in 60% of episodes, stock 0/0/1, dealt 10x taken 1x round_lost 2, from E044, ent_coef 0.001	2	5	3	14999040	0.67	0.83	0.0	sampled	completed 15M: last card from S029's bundle warm-ups, P1 health drawn per episode; stock-0 wins from the card start 49->55%; S032 (greedy) 199, S033 (sampled) 200 of 240 (S029 196, within chance)
++E046	story-stage4-round4	2026-11-30	completed	e323f1ad52	7d2431a885cf	Youmu's round 4 (stage 4) as whole episodes (end at 3 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E024, ent_coef 0.001	2	5	3	14999040	0.33	1.0	1.0	sampled

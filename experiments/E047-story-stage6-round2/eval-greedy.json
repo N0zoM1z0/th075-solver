@@ -1,0 +1,900 @@
+{
+  "greedy": true,
+  "seed_offset": 1000003,
+  "difficulty": null,
+  "episodes": 15,
+  "outcomes": {
+    "timeout": 3,
+    "win": 12
+  },
+  "win_rate": 0.8,
+  "win_rate_ci95": [
+    0.5481,
+    0.9295
+  ],
+  "rounds_won_mean": 6.8,
+  "rounds_lost_mean": 3.133,
+  "dmg_dealt_mean": 33761.2,
+  "dmg_taken_mean": 39160.3,
+  "frames_mean": 12871.9,
+  "by_opponent": {
+    "8": {
+      "episodes": 15,
+      "outcomes": {
+        "timeout": 3,
+        "win": 12
+      },
+      "win_rate": 0.8,
+      "win_rate_ci95": [
+        0.5481,
+        0.9295
+      ],
+      "rounds_won_mean": 6.8,
+      "rounds_lost_mean": 3.133,
+      "dmg_dealt_mean": 33761.2,
+      "dmg_taken_mean": 39160.3,
+      "frames_mean": 12871.9
+    }
+  },
+  "by_story_stage": {
+    "6": {
+      "episodes": 15,
+      "outcomes": {
+        "timeout": 3,
+        "win": 12
+      },
+      "win_rate": 0.8,
+      "win_rate_ci95": [
+        0.5481,
+        0.9295
+      ],
+      "rounds_won_mean": 6.8,
+      "rounds_lost_mean": 3.133,
+      "dmg_dealt_mean": 33761.2,
+      "dmg_taken_mean": 39160.3,
+      "frames_mean": 12871.9
+    }
+  },
+  "episode_list": [
+    {
+      "worker": 0,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 3218892561,
+      "outcome": "timeout",
+      "frames": 15000,
+      "decisions": 1808,
+      "reward": 21.6403,
+      "dmg_dealt": 33071.0,
+      "dmg_taken": 48861.0,
+      "spirit_drained": 3415.0,
+      "rounds_won": 6,
+      "rounds_lost": 4,
+      "dmg_dealt_obj": 737.0,
+      "p1_hp": 2507,
+      "p2_hp": 1452,
+      "top_actions": [
+        [
+          66,
+          1180
+        ],
+        [
+          65,
+          127
+        ],
+        [
+          24,
+          101
+        ],
+        [
+          45,
+          85
+        ],
+        [
+          64,
+          82
+        ],
+        [
+          21,
+          78
+        ],
+        [
+          63,
+          45
+        ],
+        [
+          7,
+          40
+        ]
+      ]
+    },
+    {
+      "worker": 1,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 2860673095,
+      "outcome": "win",
+      "frames": 12937,
+      "decisions": 1535,
+      "reward": 29.4105,
+      "dmg_dealt": 34854.0,
+      "dmg_taken": 43105.0,
+      "spirit_drained": 1775.0,
+      "rounds_won": 7,
+      "rounds_lost": 3,
+      "dmg_dealt_obj": 524.0,
+      "p1_hp": 1,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          1030
+        ],
+        [
+          65,
+          104
+        ],
+        [
+          24,
+          90
+        ],
+        [
+          21,
+          74
+        ],
+        [
+          45,
+          70
+        ],
+        [
+          64,
+          51
+        ],
+        [
+          59,
+          25
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "worker": 2,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 2403659822,
+      "outcome": "win",
+      "frames": 13076,
+      "decisions": 1510,
+      "reward": 25.695,
+      "dmg_dealt": 34425.0,
+      "dmg_taken": 49195.0,
+      "spirit_drained": 1090.0,
+      "rounds_won": 7,
+      "rounds_lost": 4,
+      "dmg_dealt_obj": 385.0,
+      "p1_hp": 6448,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          996
+        ],
+        [
+          65,
+          122
+        ],
+        [
+          24,
+          95
+        ],
+        [
+          21,
+          59
+        ],
+        [
+          45,
+          59
+        ],
+        [
+          64,
+          57
+        ],
+        [
+          7,
+          28
+        ],
+        [
+          63,
+          24
+        ]
+      ]
+    },
+    {
+      "worker": 3,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 3623971792,
+      "outcome": "win",
+      "frames": 9854,
+      "decisions": 1231,
+      "reward": 38.1582,
+      "dmg_dealt": 34413.0,
+      "dmg_taken": 16574.0,
+      "spirit_drained": 600.0,
+      "rounds_won": 7,
+      "rounds_lost": 1,
+      "dmg_dealt_obj": 732.0,
+      "p1_hp": 5749,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          797
+        ],
+        [
+          65,
+          93
+        ],
+        [
+          24,
+          63
+        ],
+        [
+          21,
+          56
+        ],
+        [
+          64,
+          49
+        ],
+        [
+          45,
+          43
+        ],
+        [
+          7,
+          35
+        ],
+        [
+          63,
+          23
+        ]
+      ]
+    },
+    {
+      "worker": 4,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 2572225525,
+      "outcome": "win",
+      "frames": 12777,
+      "decisions": 1565,
+      "reward": 29.768,
+      "dmg_dealt": 33786.0,
+      "dmg_taken": 36240.0,
+      "spirit_drained": 2300.0,
+      "rounds_won": 7,
+      "rounds_lost": 3,
+      "dmg_dealt_obj": 1041.0,
+      "p1_hp": 4971,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          965
+        ],
+        [
+          65,
+          134
+        ],
+        [
+          24,
+          98
+        ],
+        [
+          64,
+          94
+        ],
+        [
+          21,
+          75
+        ],
+        [
+          45,
+          70
+        ],
+        [
+          63,
+          26
+        ],
+        [
+          7,
+          24
+        ]
+      ]
+    },
+    {
+      "worker": 5,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 1044584316,
+      "outcome": "timeout",
+      "frames": 15000,
+      "decisions": 1775,
+      "reward": 18.7204,
+      "dmg_dealt": 33092.0,
+      "dmg_taken": 53458.0,
+      "spirit_drained": 3200.0,
+      "rounds_won": 6,
+      "rounds_lost": 5,
+      "dmg_dealt_obj": 1582.0,
+      "p1_hp": 10000,
+      "p2_hp": 1464,
+      "top_actions": [
+        [
+          66,
+          1123
+        ],
+        [
+          65,
+          120
+        ],
+        [
+          64,
+          91
+        ],
+        [
+          24,
+          86
+        ],
+        [
+          45,
+          86
+        ],
+        [
+          21,
+          76
+        ],
+        [
+          7,
+          46
+        ],
+        [
+          63,
+          30
+        ]
+      ]
+    },
+    {
+      "worker": 6,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 3586492644,
+      "outcome": "timeout",
+      "frames": 15000,
+      "decisions": 1730,
+      "reward": 16.9816,
+      "dmg_dealt": 29579.0,
+      "dmg_taken": 53562.0,
+      "spirit_drained": 1150.0,
+      "rounds_won": 6,
+      "rounds_lost": 4,
+      "dmg_dealt_obj": 2430.0,
+      "p1_hp": 1,
+      "p2_hp": 4050,
+      "top_actions": [
+        [
+          66,
+          1264
+        ],
+        [
+          65,
+          116
+        ],
+        [
+          24,
+          73
+        ],
+        [
+          21,
+          51
+        ],
+        [
+          45,
+          43
+        ],
+        [
+          64,
+          38
+        ],
+        [
+          7,
+          33
+        ],
+        [
+          63,
+          29
+        ]
+      ]
+    },
+    {
+      "worker": 7,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 4268089261,
+      "outcome": "win",
+      "frames": 12969,
+      "decisions": 1615,
+      "reward": 30.201,
+      "dmg_dealt": 34272.0,
+      "dmg_taken": 36355.0,
+      "spirit_drained": 2000.0,
+      "rounds_won": 7,
+      "rounds_lost": 3,
+      "dmg_dealt_obj": 1183.0,
+      "p1_hp": 5755,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          988
+        ],
+        [
+          65,
+          131
+        ],
+        [
+          24,
+          105
+        ],
+        [
+          45,
+          88
+        ],
+        [
+          21,
+          78
+        ],
+        [
+          64,
+          50
+        ],
+        [
+          63,
+          31
+        ],
+        [
+          7,
+          28
+        ]
+      ]
+    },
+    {
+      "worker": 8,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 4291696263,
+      "outcome": "win",
+      "frames": 14101,
+      "decisions": 1783,
+      "reward": 29.2578,
+      "dmg_dealt": 34669.0,
+      "dmg_taken": 42716.0,
+      "spirit_drained": 1320.0,
+      "rounds_won": 7,
+      "rounds_lost": 3,
+      "dmg_dealt_obj": 263.0,
+      "p1_hp": 1806,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          1109
+        ],
+        [
+          65,
+          131
+        ],
+        [
+          24,
+          118
+        ],
+        [
+          45,
+          92
+        ],
+        [
+          21,
+          79
+        ],
+        [
+          64,
+          78
+        ],
+        [
+          7,
+          39
+        ],
+        [
+          10,
+          26
+        ]
+      ]
+    },
+    {
+      "worker": 9,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 304541858,
+      "outcome": "win",
+      "frames": 11717,
+      "decisions": 1412,
+      "reward": 29.7058,
+      "dmg_dealt": 33718.0,
+      "dmg_taken": 35786.0,
+      "spirit_drained": 1450.0,
+      "rounds_won": 7,
+      "rounds_lost": 3,
+      "dmg_dealt_obj": 0.0,
+      "p1_hp": 6768,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          886
+        ],
+        [
+          65,
+          114
+        ],
+        [
+          24,
+          96
+        ],
+        [
+          21,
+          82
+        ],
+        [
+          45,
+          60
+        ],
+        [
+          64,
+          52
+        ],
+        [
+          7,
+          28
+        ],
+        [
+          63,
+          21
+        ]
+      ]
+    },
+    {
+      "worker": 10,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 3558600164,
+      "outcome": "win",
+      "frames": 12729,
+      "decisions": 1534,
+      "reward": 30.025,
+      "dmg_dealt": 34157.0,
+      "dmg_taken": 36410.0,
+      "spirit_drained": 1500.0,
+      "rounds_won": 7,
+      "rounds_lost": 3,
+      "dmg_dealt_obj": 1101.0,
+      "p1_hp": 10000,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          996
+        ],
+        [
+          65,
+          114
+        ],
+        [
+          21,
+          88
+        ],
+        [
+          24,
+          77
+        ],
+        [
+          45,
+          67
+        ],
+        [
+          64,
+          67
+        ],
+        [
+          7,
+          29
+        ],
+        [
+          16,
+          21
+        ]
+      ]
+    },
+    {
+      "worker": 11,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 2265975980,
+      "outcome": "win",
+      "frames": 11266,
+      "decisions": 1309,
+      "reward": 31.0236,
+      "dmg_dealt": 34151.0,
+      "dmg_taken": 31562.0,
+      "spirit_drained": 1850.0,
+      "rounds_won": 7,
+      "rounds_lost": 3,
+      "dmg_dealt_obj": 1700.0,
+      "p1_hp": 10000,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          850
+        ],
+        [
+          65,
+          118
+        ],
+        [
+          24,
+          82
+        ],
+        [
+          21,
+          54
+        ],
+        [
+          64,
+          54
+        ],
+        [
+          45,
+          53
+        ],
+        [
+          63,
+          26
+        ],
+        [
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "worker": 12,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 2944474915,
+      "outcome": "win",
+      "frames": 11298,
+      "decisions": 1379,
+      "reward": 33.4536,
+      "dmg_dealt": 33929.0,
+      "dmg_taken": 28377.0,
+      "spirit_drained": 2000.0,
+      "rounds_won": 7,
+      "rounds_lost": 2,
+      "dmg_dealt_obj": 1141.0,
+      "p1_hp": 3602,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          894
+        ],
+        [
+          65,
+          129
+        ],
+        [
+          24,
+          87
+        ],
+        [
+          21,
+          56
+        ],
+        [
+          45,
+          54
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          63,
+          26
+        ]
+      ]
+    },
+    {
+      "worker": 13,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 770257290,
+      "outcome": "win",
+      "frames": 12596,
+      "decisions": 1562,
+      "reward": 32.9848,
+      "dmg_dealt": 34311.0,
+      "dmg_taken": 32621.0,
+      "spirit_drained": 1980.0,
+      "rounds_won": 7,
+      "rounds_lost": 2,
+      "dmg_dealt_obj": 2088.0,
+      "p1_hp": 936,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          1031
+        ],
+        [
+          65,
+          124
+        ],
+        [
+          24,
+          94
+        ],
+        [
+          64,
+          62
+        ],
+        [
+          21,
+          58
+        ],
+        [
+          45,
+          57
+        ],
+        [
+          63,
+          38
+        ],
+        [
+          10,
+          18
+        ]
+      ]
+    },
+    {
+      "worker": 14,
+      "episode": 0,
+      "opponent": 8,
+      "story_stage": 6,
+      "story_round": 0,
+      "story_boss_hp": 0,
+      "story_stock": null,
+      "seed": 843832309,
+      "outcome": "win",
+      "frames": 12758,
+      "decisions": 1477,
+      "reward": 26.6944,
+      "dmg_dealt": 33991.0,
+      "dmg_taken": 42583.0,
+      "spirit_drained": 2200.0,
+      "rounds_won": 7,
+      "rounds_lost": 4,
+      "dmg_dealt_obj": 486.5,
+      "p1_hp": 9700,
+      "p2_hp": 0,
+      "top_actions": [
+        [
+          66,
+          956
+        ],
+        [
+          65,
+          123
+        ],
+        [
+          24,
+          92
+        ],
+        [
+          45,
+          68
+        ],
+        [
+          21,
+          64
+        ],
+        [
+          64,
+          51
+        ],
+        [
+          7,
+          22
+        ],
+        [
+          16,
+          18
+        ]
+      ]
+    }
+  ]
+}

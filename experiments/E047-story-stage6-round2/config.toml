@@ -1,0 +1,44 @@
+# A bundle member for Yukari's round 2 (Story stage 6, s6r2), the
+# per-card recipe that worked for Suika's cards (E038-E043): whole-card
+# episodes from 2 boss rounds left (refill; stock 0 or 1), won once she is down to 1,
+# damage dealt 10x, taken 2x, lost rounds 2x, entropy bonus 0.001. From the
+# start-stage menu this card costs 9.8k HP per run (D027), one of the three
+# costliest cards of stages 4-6; stock spent before stage 7 is what complete
+# runs lack there. Warm start and warm-ups from E031, the stage's member.
+name = "story-stage6-round2"
+purpose = "Yukari's round 2 (stage 6) as whole episodes (end at 1 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E031, ent_coef 0.001"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[6, 2]]
+story_stock = [0, 0, 1]
+story_refill = true
+story_end_round = 1
+max_episode_frames = 15000
+n_envs = 15
+seed = 441
+
+[reward]
+damage = 2.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E031-story-stage6-stock0/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+ent_coef = 0.001
+
+[eval]
+# The final evaluation plays whole stages; this member is judged in a bundle (S runs).
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

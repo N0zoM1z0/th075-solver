@@ -38,6 +38,10 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S031 | S029 with E044 (E039 continued) greedy for the last card | 240 | 196 | 6.8 | stage 6: 3, stage 7: 41 |
 | S032 | S029 with E045 greedy for the last card | 240 | 199 | 6.8 | stage 6: 3, stage 7: 38 |
 | S033 | S029 with E045 (sampled) for the last card | 240 | **200** | 6.8 | stage 6: 3, stage 7: 37 |
+| S034 | S033 with E046 for Youmu's round 4 (stage 4) | 240 | 217 | 6.9 | stage 7: 23 (2 softlocks) |
+| S035 | S033 with E047 for Yukari's round 2 (stage 6) | 240 | 210 | 6.9 | stage 6: 2, stage 7: 28 |
+| S036 | S033 with E048 for Yukari's round 1 (stage 6) | 240 | 202 | 6.8 | stage 6: 1, stage 7: 37 |
+| S037 | S033 with E046, E047 and E048 | 240 | **222** | 6.9 | stage 7: 18 (1 softlock) |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -339,4 +343,15 @@ stock (boss rounds left, first to last):
 
 Per-card members for Youmu's round 4 and Yukari's rounds 2 and 1 (E046-E048,
 E038's recipe) are next, judged by complete runs (S034-S037).
+
+E046 (Youmu's round 4), E047 and E048 (Yukari's rounds 2 and 1) are
+per-card members for the costliest cards of stages 4-6 (their notes).
+Stage 4 then spends 0.07 stock per clear (S033 0.28) and stage 6 0.33
+(0.72) with both Yukari members; runs reach stage 7 with 2.23 stock (S033
+1.68). Alone they make 217, 210 and 202 clears (S034-S036); together
+**222 of 240** (S037, 92.5%; S033 200). These change stages 4 and 6, so
+the runs differ from S033's after stage 3 and are not paired by seed (34
+runs clear only in S037, 12 only in S033). Stage 7 clears 2 of 4 runs that
+arrive without stock, 27 of 37 with one, 94 of 98 with two and 99 of 101
+with three; its failures by boss rounds left (6..1): 0, 3, 2, 4, 2, 7.
 
