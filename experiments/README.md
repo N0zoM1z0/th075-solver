@@ -45,5 +45,15 @@ Two further kinds of records evaluate existing checkpoints without training:
 - `experiments/arcade/A###-<name>/` — written by `python -m th075rl.arcade`:
   full Arcade runs through the game's random opponent order with one policy
   per opponent (`arcade.json` with every run and match, a few replays).
+- `experiments/story/S###-<name>/` — complete Story runs from stage 1 (`python
+  -m th075rl.arcade --story`): `story.json` (every run and stage, the exact
+  command), replays of the clears (`--save-replays`; ignored by git for the
+  240-run samples except the retail-verified ones), `native-playback.json`
+  (`th075rl.storyplay`) and `retail-verification.json`
+  (`scripts/verify_story_replays.sh`). `experiments/story/D###-<name>/` are
+  diagnostics from a later stage (`--start-stage`), often with a damage trace
+  (`--trace-damage`, `worker-*.log.gz`, summed by `scripts/trace_summary.py`
+  and `scripts/trace_runs.py`). The table and analysis are in
+  [story/README.md](story/README.md).
 
 Jobs are chained with `scripts/run_queue.sh`, one training job at a time.

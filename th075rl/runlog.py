@@ -140,6 +140,21 @@ def read_jsonl(path: Path):
         return [json.loads(line) for line in f if line.strip()]
 
 
+def save_policy(checkpoint: Path, dest: Path, max_mb: float = 5.0) -> bool:
+    """Copy a checkpoint without its optimizer state (about a third of the
+    size: what bundles and evaluations load) when it fits in max_mb."""
+    import io
+    import torch
+    ck = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    ck.pop("optimizer", None)
+    buf = io.BytesIO()
+    torch.save(ck, buf)
+    if buf.tell() > max_mb * 1024 * 1024:
+        return False
+    Path(dest).write_bytes(buf.getvalue())
+    return True
+
+
 def publish(run_dir: Path, summary: dict, files=(), final_policy: Path = None, max_policy_mb: float = 5.0):
     """Copy the curated record of a run into experiments/ and update index.tsv."""
     run_dir = Path(run_dir)
@@ -151,8 +166,8 @@ def publish(run_dir: Path, summary: dict, files=(), final_policy: Path = None, m
             shutil.copyfile(run_dir / name, dest / name)
     if (run_dir / "replays").is_dir():
         shutil.copytree(run_dir / "replays", dest / "replays", dirs_exist_ok=True)
-    if final_policy and final_policy.exists() and final_policy.stat().st_size <= max_policy_mb * 1024 * 1024:
-        shutil.copyfile(final_policy, dest / "policy_final.pt")
+    if final_policy and final_policy.exists():
+        save_policy(final_policy, dest / "policy_final.pt", max_policy_mb)
     notes = dest / "notes.md"
     if not notes.exists():
         notes.write_text(f"# {run_dir.name}\n\n## Purpose\n\n{summary.get('purpose', '')}\n\n"

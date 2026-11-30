@@ -3,6 +3,15 @@
 Complete Story runs from stage 1 on an unmodified save (`python -m
 th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 
+Where it stands (November 30, 2026): **S042, 232 of 240 runs** (96.7%).
+Milestones: S006 7/60 (the first deterministic bundle), S008 14/60, S015
+69/240, S019 129/240 (Suika's drop card learned through a curriculum), S029
+196/240 (a member for every Suika card), S037 222/240 and S042 232/240
+(members for the costliest cards of stages 4-6). The methods are summarized
+in [docs/STORY.md](../../docs/STORY.md#training); the open work in
+[docs/TODO.md](../../docs/TODO.md). The sections below are in the order the
+runs were made.
+
 | Id | Policies | Runs | Cleared | Mean stages cleared | Failures by stage |
 | --- | --- | ---: | ---: | ---: | --- |
 | S001 | E009 for every stage | 30 | 0 | 3.9 | stage 3: 2, stage 5: 27, stage 6: 1 |

@@ -1,7 +1,8 @@
 # Story mode
 
 Facts from the reconstruction and from runs in the native host, for Sakuya
-at Lunatic (November 29, 2026).
+at Lunatic (November 29-30, 2026), and how the Story bundle was trained.
+Results are in [experiments/story/README.md](../experiments/story/README.md).
 
 ## Structure
 
@@ -61,6 +62,83 @@ with the difficulty. The boss uses `ChooseCardAction`
   unmodified save.
 - An episode is one stage: it ends when the boss has no rounds left (win) or
   P1 has lost both rounds (loss), or after `max_episode_frames`.
+- A run from the start-stage menu plays only that stage: after it the game
+  fights on with P1 idle until a prompt (phase 12). `th075rl.arcade --story
+  --start-stage S` (D runs) therefore measures one stage; for stage 7 the
+  runner counts the prompt as a clear, for earlier stages each stage's
+  result is in `story.json`.
+
+Training-only options (config key, worker flag), all off by default:
+
+| Config | Worker flag | Effect |
+| --- | --- | --- |
+| `env.story_stages` | `--story-stage` | episodes are whole stages from the start-stage menu |
+| `env.story_starts` | `--story-round`, `--story-boss-hp` | `[stage, boss rounds left(, boss HP)]`: the warm-up plays the stage up to that card (forked attempts, a lost one is retried up to 500 times); the episode starts there |
+| `init.checkpoint` / `init.warmup_checkpoint` | `--warmup-weights` | the policy that plays the warm-up (default: the init checkpoint) |
+| `init.warmup_bundle`, `init.warmup_greedy` | `--warmup-bundle` | bundle members play the warm-up by boss rounds left, as in Story runs |
+| `env.story_refill` | `--story-refill` | P1 gets full health and two rounds after every boss round of the warm-up and at the episode start |
+| `env.story_stock` | `--story-stock` | stock at the episode start, cycled per worker; with 0 losing both rounds ends the episode |
+| `env.story_end_round` | `--story-end-round` | an episode is won once the boss is down to that many rounds (per-card members) |
+| `env.story_wait_action`, `story_wait_y` | `--story-wait-action`, `--story-wait-y` | after the warm-up P1 stands still until the boss is in that action at that height (one height per worker); the episode starts there |
+| `env.story_p1_hp`, `story_p1_one_round` | `--story-p1-hp`, `--story-p1-one-round` | P1's health (and one round instead of two, with that probability) drawn per episode |
+
+A worker warms up once and serves every episode from that state (episodes
+differ by their random seeds), so a worker's episodes all start alike
+unless P1's health is drawn per episode.
+
+## Training
+
+What the 1CC bundle took, in the order the gains came (complete runs from
+stage 1; S runs in experiments/story/README.md):
+
+1. **Mid-stage starts** (`story_starts`, boss health phases): the late cards
+   of a stage are reached only by play, so a warm-up policy plays up to
+   them (E011-E018).
+2. **Damage dealt weighted against damage taken** (`reward.damage_dealt`):
+   a card has 2,500-10,000 HP against P1's 20,000 of two rounds, and with a
+   symmetric reward the policy learns to hide. 4x broke Yukari's and
+   Suika's rock cards (E016); Suika's last card needed 10x dealt and 0.5x
+   taken (E020).
+3. **Episodes with no stock** (`story_stock = [0, 0, 1]`): losing both
+   rounds ends the episode as it ends a 1CC; stock spent on stages 3-6 fell
+   (E023-E025, E031). Stock reaching stage 7 decides most runs: with
+   S037-S042's stage-7 members, runs arriving with 1, 2 and 3 stock clear
+   it 73-76%, 96-98% and 98-99% of the time (S015's members: 7%, 36%,
+   73%).
+4. **Per-card bundle members** (`sNrR`, `story_end_round`): one network per
+   boss round avoids forgetting (E021) and lets each card be trained alone.
+   The recipe that worked for twelve cards (E038, E040-E043, E046-E052):
+   whole-card episodes from that card (refill, stock 0/0/1), won at the
+   next card, damage dealt 10x, taken 2x, lost rounds 2x, entropy bonus
+   0.001, warm start and warm-ups from the stage's member, 15M decisions
+   (~0.5 h). The
+   stage member already wins most cards from a full-health start; the
+   member makes them cheaper (often a third to a half of the HP). Members
+   interact: a card starts where the previous one left the fight, so a
+   member can help alone and not in a combination or the reverse; judge
+   combinations in complete runs.
+5. **A curriculum for a card that needs anticipation** (Suika's drop, round
+   6): no reaction at the drop start avoids it; standing still during her
+   rise and dashing just before the drop does. Short episodes that start
+   during her rise (`story_wait_action`, E033) first, then whole-card
+   episodes from that checkpoint (E035, E036). Whole-card episodes alone
+   stayed near uniform (E028). Greedy play of such members loops in states
+   the short episodes never showed; sample them.
+6. **Training from the states the bundle reaches** (`warmup_bundle`, no
+   refill, `story_p1_hp`): for the last card, which complete runs reach
+   with little health (E045). The gain was within chance: the card is near
+   what P1's health allows.
+
+Members sample by default; `--greedy-for` plays one greedily (Suika's last
+card was better greedy with E020, the same either way with E039-E045).
+
+Judging a change: complete runs (S runs) of 240 take ~3.5 minutes on 15
+processes. A run's seeds depend on its process, so runs with the same
+`--processes` and the same members are identical up to the first stage
+where a member differs: pair them there (runs that clear in only one of
+the two; McNemar). A change in an early stage reshuffles every later
+stage; then compare clears and stock reaching stage 7. 60 runs separate
+only large effects.
 
 ## Replays
 
