@@ -93,6 +93,9 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D022 | D019 with E039 (sampled) for the last card | 60 | 33 | 0, 0, 0, 10, 9, 8 |
 | D023 | S024's stage-7 members, traced | 60 | 34 | 0, 0, 0, 3, 7, 16 |
 | D024 | D023 with E040-E043 for rounds 4, 2, 7, 5 | 60 | **53** | 0, 0, 0, 0, 3, 4 |
+| D025 | stage 4 only, E024, traced | 60 | (stage 4: 60/60) | per-card HP costs, see below |
+| D026 | stage 5 only, E023, traced | 60 | (stage 5) | per-card HP costs, see below |
+| D027 | stage 6 only, E031, traced | 60 | (stage 6) | per-card HP costs, see below |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -319,4 +322,21 @@ notes). As the last-card member it clears 199 (greedy, S032) and 200
 (sampled, S033) of 240, against S029's 196 (6 against 3, 9 against 5):
 within chance. The native playback of the showcase S020 reproduces 9 of
 its 19 replays (the rest desynchronize at stage 4).
+
+A run from the start-stage menu plays only the stage it starts at: after
+the stage the game fights on with P1 idle until a prompt, and the runner
+counts the run as failed unless it was stage 7 (D025-D027 cleared their
+stage in every run; `story.json` lists each stage's result).
+`scripts/trace_runs.py --stage S --costs` now stops counting once the
+boss's rounds go up. P1's HP lost per card, per run from the menu with two
+stock (boss rounds left, first to last):
+
+| Stage (member) | Cards |
+| --- | --- |
+| 4 Youmu (E024) | 1.7k, **11.1k**, 1.3k, 2.3k, 2.0k |
+| 5 Yuyuko (E023) | 1.9k, 0.9k, 5.0k, 1.2k, 4.8k, 4.6k |
+| 6 Yukari (E031) | 0.9k, 3.7k, 1.7k, 0.6k, 2.2k, **9.8k**, **8.1k** |
+
+Per-card members for Youmu's round 4 and Yukari's rounds 2 and 1 (E046-E048,
+E038's recipe) are next, judged by complete runs (S034-S037).
 

@@ -1,4 +1,4 @@
-# Handoff (November 30, 2026, 15:40 UTC)
+# Handoff (November 30, 2026, 17:20 UTC)
 
 State of the project for the next agent: what is done, what is running, how
 to work here, what was learned the hard way, and what to do next.
@@ -94,12 +94,12 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 ## Running at handoff time
 
-- **queue57** (`runs/queue57.log`): E045
-  (`configs/story_suika_last_card_bundle_starts.toml`: the last card from
-  S029's bundle warm-ups, no refill, P1 health drawn per episode), then
-  `runs/queue58-jobs.sh`: S032 (E045 greedy) and S033 (sampled) as the
-  last-card member in S029's bundle, 240 runs, paired with S029.
-- Native playback of the showcase S020 (`runs/storyplay-S020.log`).
+- **queue59** (`runs/queue59.log`): per-card members E046 (Youmu round 4,
+  `configs/story_stage4_round4.toml`), E047 and E048 (Yukari rounds 2 and
+  1, `configs/story_stage6_round{2,1}.toml`), then `runs/queue60-jobs.sh`:
+  S034-S036 (S033 + each), S037 (S033 + all three), 240 runs. A change in
+  stage 4 or 6 reshuffles every later stage, so compare clears and stock
+  at stage 7 with S033, paired up to the changed stage only.
 - `build/host/th075env` is the build with `--warmup-bundle` and
   `--story-p1-hp` (the previous one: `build/host/th075env.prev-20261130`);
   D023 re-run with it is identical run for run.
