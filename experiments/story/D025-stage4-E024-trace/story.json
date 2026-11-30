@@ -1,0 +1,1332 @@
+{
+  "runs": 60,
+  "cleared": 0,
+  "clear_rate": 0.0,
+  "stages_cleared_mean": 1.0,
+  "runs_reaching_stage": {
+    "4": 60
+  },
+  "failed_at_stage": {},
+  "stock_at_stage_start_mean": {
+    "4": 2.0
+  },
+  "failed_with_boss_rounds_left": {},
+  "run_list": [
+    {
+      "process": 0,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3273,
+          "frames": 7537,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1282,
+          "frames": 5961,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5917,
+          "frames": 5672,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3853,
+          "frames": 5427,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6591,
+          "frames": 5206,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4083,
+          "frames": 5379,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2847,
+          "frames": 7261,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6124,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 7701,
+          "frames": 5210,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5708,
+          "frames": 5543,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2418,
+          "frames": 6527,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1663,
+          "frames": 4284,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5912,
+          "frames": 6429,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 7800,
+          "frames": 7070,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1190,
+          "frames": 5416,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5507,
+          "frames": 7198,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 588,
+          "frames": 5090,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1078,
+          "frames": 6019,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8977,
+          "frames": 5210,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6853,
+          "frames": 6378,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4321,
+          "frames": 6356,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6015,
+          "frames": 6214,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3473,
+          "frames": 7280,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 9312,
+          "frames": 4307,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8942,
+          "frames": 6998,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 9154,
+          "frames": 6114,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4008,
+          "frames": 6087,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5472,
+          "frames": 6027,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6702,
+          "frames": 4111,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5741,
+          "frames": 3282,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 5890,
+          "frames": 4848,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2223,
+          "frames": 4976,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 980,
+          "frames": 5617,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3194,
+          "frames": 4955,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1197,
+          "frames": 4933,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3376,
+          "frames": 4940,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2932,
+          "frames": 3811,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2928,
+          "frames": 5835,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4781,
+          "frames": 6042,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6024,
+          "frames": 4582,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8283,
+          "frames": 5561,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4323,
+          "frames": 5783,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3988,
+          "frames": 5650,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 9641,
+          "frames": 6491,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 4532,
+          "frames": 4763,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 222,
+          "frames": 5668,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8275,
+          "frames": 4836,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 7321,
+          "frames": 4693,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1138,
+          "frames": 4834,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 1144,
+          "frames": 6176,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3330,
+          "frames": 5490,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6603,
+          "frames": 4402,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8714,
+          "frames": 4669,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 8262,
+          "frames": 5676,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 2074,
+          "frames": 5519,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6928,
+          "frames": 5838,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3032,
+          "frames": 6561,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 3268,
+          "frames": 6116,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 6347,
+          "frames": 4792,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 4,
+          "boss": "Youmu",
+          "result": "clear",
+          "p1_hp_end": 937,
+          "frames": 4088,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    }
+  ],
+  "start_stage": 4,
+  "policies": {
+    "binary": "/home/yann/yann/touhou/th075-solver/build/host/th075env",
+    "s4": "runs/E024-story-stages34-stock0/checkpoints/final.pt",
+    "s5": "runs/E023-story-stage5-stock0/checkpoints/final.pt",
+    "s6": "runs/E031-story-stage6-stock0/checkpoints/final.pt",
+    "s7": "runs/E026-story-stage7-stock/checkpoints/final.pt",
+    "s7r7": "runs/E042-story-stage7-round7/checkpoints/final.pt",
+    "s7r6": "runs/E036-story-stage7-round6-continue/checkpoints/final.pt",
+    "s7r5": "runs/E043-story-stage7-round5/checkpoints/final.pt",
+    "s7r4": "runs/E040-story-stage7-round4/checkpoints/final.pt",
+    "s7r3": "runs/E038-story-stage7-round3/checkpoints/final.pt",
+    "s7r2": "runs/E041-story-stage7-round2/checkpoints/final.pt",
+    "s7r1": "runs/E045-story-suika-last-card-bundle-starts/checkpoints/final.pt",
+    "obs_dim": 510
+  },
+  "difficulty": 3,
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/arcade.py",
+    "--story",
+    "--start-stage",
+    "4",
+    "--trace-damage",
+    "--runs",
+    "60",
+    "--processes",
+    "15",
+    "--difficulty",
+    "3",
+    "--max-match-frames",
+    "72000",
+    "--policy",
+    "s4=runs/E024-story-stages34-stock0/checkpoints/final.pt",
+    "--policy",
+    "s5=runs/E023-story-stage5-stock0/checkpoints/final.pt",
+    "--policy",
+    "s6=runs/E031-story-stage6-stock0/checkpoints/final.pt",
+    "--policy",
+    "s7=runs/E026-story-stage7-stock/checkpoints/final.pt",
+    "--policy",
+    "s7r7=runs/E042-story-stage7-round7/checkpoints/final.pt",
+    "--policy",
+    "s7r6=runs/E036-story-stage7-round6-continue/checkpoints/final.pt",
+    "--policy",
+    "s7r5=runs/E043-story-stage7-round5/checkpoints/final.pt",
+    "--policy",
+    "s7r4=runs/E040-story-stage7-round4/checkpoints/final.pt",
+    "--policy",
+    "s7r3=runs/E038-story-stage7-round3/checkpoints/final.pt",
+    "--policy",
+    "s7r2=runs/E041-story-stage7-round2/checkpoints/final.pt",
+    "--policy",
+    "s7r1=runs/E045-story-suika-last-card-bundle-starts/checkpoints/final.pt",
+    "--out",
+    "experiments/story/D025-stages4to7-S033-trace"
+  ]
+}

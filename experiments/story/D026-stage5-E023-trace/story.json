@@ -1,0 +1,1302 @@
+{
+  "runs": 60,
+  "cleared": 0,
+  "clear_rate": 0.0,
+  "stages_cleared_mean": 1.0,
+  "runs_reaching_stage": {
+    "5": 60
+  },
+  "failed_at_stage": {},
+  "stock_at_stage_start_mean": {
+    "5": 2.0
+  },
+  "failed_with_boss_rounds_left": {},
+  "run_list": [
+    {
+      "process": 0,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4607,
+          "frames": 6651,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 7222,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3124,
+          "frames": 6449,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4892,
+          "frames": 6338,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 1735,
+          "frames": 5099,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 8548,
+          "frames": 8146,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6263,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6153,
+          "frames": 6875,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 1171,
+          "frames": 6384,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6894,
+          "frames": 5906,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 5283,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4212,
+          "frames": 5152,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 8699,
+          "frames": 6978,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 8873,
+          "frames": 6460,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 7887,
+          "frames": 6275,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2089,
+          "frames": 5604,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3625,
+          "frames": 5681,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5964,
+          "frames": 5172,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5980,
+          "frames": 6108,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 8699,
+          "frames": 6608,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4517,
+          "frames": 6454,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 8009,
+          "frames": 4849,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2477,
+          "frames": 6685,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6991,
+          "frames": 6002,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5158,
+          "frames": 6534,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 781,
+          "frames": 5260,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5535,
+          "frames": 5990,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3349,
+          "frames": 6450,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6800,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 6117,
+          "frames": 6783,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3197,
+          "frames": 6780,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 1769,
+          "frames": 7114,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2300,
+          "frames": 7490,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3880,
+          "frames": 5524,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 9658,
+          "frames": 5798,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3215,
+          "frames": 6538,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 9262,
+          "frames": 7230,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2590,
+          "frames": 8110,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 949,
+          "frames": 5889,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5219,
+          "frames": 7925,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2062,
+          "frames": 5804,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 1357,
+          "frames": 6065,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 9250,
+          "frames": 7917,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 7537,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4551,
+          "frames": 6499,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 2517,
+          "frames": 6694,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4662,
+          "frames": 5219,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 1795,
+          "frames": 6594,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3051,
+          "frames": 6205,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 7752,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 765,
+          "frames": 6423,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5284,
+          "frames": 8845,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 4660,
+          "frames": 6098,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 7484,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 290,
+          "frames": 6428,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 436,
+          "frames": 7166,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 50,
+          "frames": 6071,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5360,
+          "frames": 5751,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 3733,
+          "frames": 6095,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 5,
+          "boss": "Yuyuko",
+          "result": "clear",
+          "p1_hp_end": 5499,
+          "frames": 6771,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    }
+  ],
+  "start_stage": 5,
+  "policies": {
+    "binary": "/home/yann/yann/touhou/th075-solver/build/host/th075env",
+    "s5": "runs/E023-story-stage5-stock0/checkpoints/final.pt",
+    "obs_dim": 510
+  },
+  "difficulty": 3,
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/arcade.py",
+    "--story",
+    "--start-stage",
+    "5",
+    "--trace-damage",
+    "--runs",
+    "60",
+    "--processes",
+    "15",
+    "--difficulty",
+    "3",
+    "--max-match-frames",
+    "72000",
+    "--policy",
+    "s5=runs/E023-story-stage5-stock0/checkpoints/final.pt",
+    "--out",
+    "experiments/story/D026-stage5-E023-trace"
+  ]
+}

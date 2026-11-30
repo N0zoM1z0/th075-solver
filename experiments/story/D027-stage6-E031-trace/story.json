@@ -1,0 +1,1302 @@
+{
+  "runs": 60,
+  "cleared": 0,
+  "clear_rate": 0.0,
+  "stages_cleared_mean": 1.0,
+  "runs_reaching_stage": {
+    "6": 60
+  },
+  "failed_at_stage": {},
+  "stock_at_stage_start_mean": {
+    "6": 2.0
+  },
+  "failed_with_boss_rounds_left": {},
+  "run_list": [
+    {
+      "process": 0,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 9056,
+          "frames": 8122,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3684,
+          "frames": 8328,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7339,
+          "frames": 9790,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 5315,
+          "frames": 7493,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 5588,
+          "frames": 10184,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 9187,
+          "frames": 7921,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 2806,
+          "frames": 9527,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 829,
+          "frames": 5766,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 2098,
+          "frames": 6269,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3041,
+          "frames": 6277,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3384,
+          "frames": 5746,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 8920,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 9601,
+          "frames": 7673,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1694,
+          "frames": 8282,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3472,
+          "frames": 7837,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 5315,
+          "frames": 8352,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1112,
+          "frames": 8564,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7991,
+          "frames": 6347,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 6244,
+          "frames": 9529,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 6472,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 704,
+          "frames": 7308,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 8518,
+          "frames": 7242,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 5420,
+          "frames": 7300,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7654,
+          "frames": 9440,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 4077,
+          "frames": 6818,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7819,
+          "frames": 7295,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1213,
+          "frames": 8994,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1319,
+          "frames": 6614,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3392,
+          "frames": 7969,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7336,
+          "frames": 8158,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 694,
+          "frames": 7310,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 2138,
+          "frames": 8033,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 742,
+          "frames": 7623,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1148,
+          "frames": 6405,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 1158,
+          "frames": 9649,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 4370,
+          "frames": 7962,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 6205,
+          "frames": 6990,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 8531,
+          "frames": 7135,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 272,
+          "frames": 7196,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 8738,
+          "frames": 7416,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 4576,
+          "frames": 5335,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 9303,
+          "frames": 6061,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7997,
+          "frames": 8826,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 7510,
+          "frames": 8159,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 6215,
+          "frames": 8453,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 5193,
+          "frames": 8941,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3051,
+          "frames": 6863,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 8987,
+          "frames": 6294,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 771,
+          "frames": 7590,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 4297,
+          "frames": 7303,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3056,
+          "frames": 7429,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 2427,
+          "frames": 6853,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 3307,
+          "frames": 5922,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 6183,
+          "frames": 5615,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 2509,
+          "frames": 6805,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 8269,
+          "frames": 6846,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 842,
+          "frames": 8523,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 6881,
+          "frames": 7453,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 2,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 7539,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 6,
+          "boss": "Yukari",
+          "result": "clear",
+          "p1_hp_end": 8881,
+          "frames": 7277,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    }
+  ],
+  "start_stage": 6,
+  "policies": {
+    "binary": "/home/yann/yann/touhou/th075-solver/build/host/th075env",
+    "s6": "runs/E031-story-stage6-stock0/checkpoints/final.pt",
+    "obs_dim": 510
+  },
+  "difficulty": 3,
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/arcade.py",
+    "--story",
+    "--start-stage",
+    "6",
+    "--trace-damage",
+    "--runs",
+    "60",
+    "--processes",
+    "15",
+    "--difficulty",
+    "3",
+    "--max-match-frames",
+    "72000",
+    "--policy",
+    "s6=runs/E031-story-stage6-stock0/checkpoints/final.pt",
+    "--out",
+    "experiments/story/D027-stage6-E031-trace"
+  ]
+}
