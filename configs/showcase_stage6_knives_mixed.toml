@@ -1,0 +1,38 @@
+# Showcase member for Story stage 6 (Yukari), a middle ground after E034:
+# rewarding only knife damage there (E034) gave 51% knife damage but cost
+# ~1.6 more rounds per clear (S016: 1.53 stock per stage-6 clear, 3 of 60
+# complete runs), because the policy stopped finishing cards up close. Here
+# body damage keeps half of E031's weight (2 instead of 4) and knife damage
+# gets 10 on top (a knife hit is worth 6x a body hit). Warm start from E031
+# (the 1CC member, 2% knife damage), stock 0/0/1 as E031.
+name = "showcase-stage6-knives-mixed"
+purpose = "Showcase: Story stage 6 with body damage 2x and knife damage 12x (damage_dealt 2, damage_dealt_obj 10), stock 0/0/1, warm start from E031"
+
+[env]
+character = 2
+difficulty = 3
+story_stages = [6]
+story_stock = [0, 0, 1]
+max_episode_frames = 36000
+n_envs = 15
+seed = 341
+
+[reward]
+damage_dealt = 2.0
+damage_dealt_obj = 10.0
+
+[init]
+checkpoint = "runs/E031-story-stage6-stock0/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+
+[eval]
+episodes_per_worker = 4
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20
