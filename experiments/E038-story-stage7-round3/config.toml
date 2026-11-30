@@ -1,0 +1,44 @@
+# A bundle member for Suika's round 3 (the rocks card, objects 923-927) only
+# (s7r3), with the setup that worked for round 6 (E035/E036): whole-card
+# episodes from 3 boss rounds left (refill; stock 0 or 1), won once she is
+# down to 2, damage dealt 10x, taken 2x, lost rounds 2x, entropy bonus
+# 0.001. With E036 for round 6 the card costs 10.8k HP per run (D019), the
+# most after the last card, and ends 28 of S019's 111 failures. E026 plays
+# the card in the bundle now; warm start and warm-ups from E026.
+name = "story-stage7-round3"
+purpose = "Suika's round 3 (rocks) as whole episodes (end at 2 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E026, ent_coef 0.001"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 3]]
+story_stock = [0, 0, 1]
+story_refill = true
+story_end_round = 2
+max_episode_frames = 15000
+n_envs = 15
+seed = 351
+
+[reward]
+damage = 2.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E026-story-stage7-stock/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+ent_coef = 0.001
+
+[eval]
+# The final evaluation plays whole stages; this member is judged in a bundle (D/S runs).
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

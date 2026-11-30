@@ -25,6 +25,10 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S018 | S015's bundle with E035 for Suika's round 6, 240 runs | 240 | **101** | 6.4 | stage 6: 3, stage 7: 137 (1 softlock) |
 | S019 | S018 with E036 (E035 continued) for round 6, 240 runs | 240 | **129** | 6.5 | stage 6: 3, stage 7: 108 |
 | S020 | showcase: E030 for 1-4, E032 for 5, E037 for 6, S018's stage 7; traced | 60 | 19 | 6.1 | stages 3-5: 1 each, stage 6: 7, stage 7: 31 |
+| S021 | S019 with E038 for Suika's round 3 (rocks), 240 runs | 240 | 141 | 6.6 | stage 6: 3, stage 7: 96 |
+| S022 | S019 with E039 greedy for the last card, 240 runs | 240 | 137 | 6.6 | stage 6: 3, stage 7: 100 |
+| S023 | S019 with E038 for round 3 and E039 (sampled) for the last card | 240 | 154 | 6.6 | stage 6: 3, stage 7: 83 |
+| S024 | S019 with E038 for round 3 and E039 greedy for the last card | 240 | **156** | 6.6 | stage 6: 3, stage 7: 81 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -75,6 +79,9 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D017 | as D014 with E035 (round 6 from E033) for round 6 | 60 | **28** | 2, 0, 3, 11, 4, 12 |
 | D018 | as D014 with E035 greedy for round 6 | 60 | 25 | 22, 1, 1, 2, 4, 5 |
 | D019 | as D014 with E036 for round 6 | 60 | 28 | 0, 0, 0, 10, 9, 13 |
+| D020 | D019 with E038 for round 3 | 60 | 32 | 0, 0, 0, 3, 7, 18 |
+| D021 | D019 with E039 greedy for the last card (instead of E020) | 60 | 29 | 0, 0, 0, 10, 9, 12 |
+| D022 | D019 with E039 (sampled) for the last card | 60 | 33 | 0, 0, 0, 10, 9, 8 |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -255,4 +262,20 @@ damage 12x; E037 notes) and S018's stage-7 members: 19 of 60 runs cleared
 44%, 15%, 62%, 35% and 40% of the damage on stages 1-7; stage 6 spends 0.88
 stock per clear (S017 with E031: 0.62) and runs reach stage 7 with 0.98
 stock.
+
+S018's five retail checks are all identical (`retail-verification.json`,
+replays p0-r0, p0-r2, p0-r3, p0-r6, p0-r7 committed). S019's native
+playback reproduces 81 of its 129 replays.
+
+E038 (round 3, the rocks card) and E039 (the last card with stock at
+stake) are per-card members trained like E036 (E038, E039 notes). In the
+stage-7 D runs (paired with D019) the rocks card costs 5.7k HP per run
+with E038 (10.8k) and the last card 9.0-9.1k with E039 (13.0k). In complete
+runs each helps alone (S021 141, S022 137, S019 129) and together **156 of
+240** clear (S024, 65.0%; paired with S019 32 against 5, z = 4.3). E039
+plays the same greedy or sampled (S023 154, 11 against 9; its entropy is
+0.17). Stage 7 spends 1.27 stock per clear (S019 1.51) and clears 2 of 16
+runs that arrive without stock, 39 of 76 with one, 83 of 112 with two and
+32 of 33 with three. Its failures by boss rounds left (6..1): 4, 6, 9, 14,
+20, 28.
 
