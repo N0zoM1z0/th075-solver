@@ -1,0 +1,166 @@
+{
+  "id": "E043",
+  "name": "story-stage7-round5",
+  "date": "2026-11-30",
+  "status": "completed",
+  "git_commit": "43a2182348",
+  "config_digest": "6b774e9ab1b4",
+  "purpose": "Suika's round 5 as whole episodes (end at 4 rounds left, dealt 10x taken 2x round_lost 2, stock 0/0/1), warm start and warm-ups from E026, ent_coef 0.001",
+  "character": 2,
+  "opponents": "5",
+  "difficulty": 3,
+  "decisions": 14999040,
+  "updates": 1953,
+  "wall_hours": 0.55,
+  "train_win_rate_last": 0.99,
+  "eval_win_rate": 0.0,
+  "eval_mode": "sampled",
+  "eval": {
+    "sampled": {
+      "greedy": false,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 15,
+      "outcomes": {
+        "timeout": 10,
+        "loss": 5
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.2039
+      ],
+      "rounds_won_mean": 2.733,
+      "rounds_lost_mean": 5.0,
+      "dmg_dealt_mean": 13021.2,
+      "dmg_taken_mean": 50912.6,
+      "frames_mean": 14879.2,
+      "by_opponent": {
+        "9": {
+          "episodes": 15,
+          "outcomes": {
+            "timeout": 10,
+            "loss": 5
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 2.733,
+          "rounds_lost_mean": 5.0,
+          "dmg_dealt_mean": 13021.2,
+          "dmg_taken_mean": 50912.6,
+          "frames_mean": 14879.2
+        }
+      },
+      "by_story_stage": {
+        "7": {
+          "episodes": 15,
+          "outcomes": {
+            "timeout": 10,
+            "loss": 5
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 2.733,
+          "rounds_lost_mean": 5.0,
+          "dmg_dealt_mean": 13021.2,
+          "dmg_taken_mean": 50912.6,
+          "frames_mean": 14879.2
+        }
+      }
+    },
+    "greedy": {
+      "greedy": true,
+      "seed_offset": 1000003,
+      "difficulty": null,
+      "episodes": 15,
+      "outcomes": {
+        "timeout": 11,
+        "loss": 4
+      },
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.2039
+      ],
+      "rounds_won_mean": 1.933,
+      "rounds_lost_mean": 5.133,
+      "dmg_dealt_mean": 9260.8,
+      "dmg_taken_mean": 51771.3,
+      "frames_mean": 14893.7,
+      "by_opponent": {
+        "9": {
+          "episodes": 15,
+          "outcomes": {
+            "timeout": 11,
+            "loss": 4
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 1.933,
+          "rounds_lost_mean": 5.133,
+          "dmg_dealt_mean": 9260.8,
+          "dmg_taken_mean": 51771.3,
+          "frames_mean": 14893.7
+        }
+      },
+      "by_story_stage": {
+        "7": {
+          "episodes": 15,
+          "outcomes": {
+            "timeout": 11,
+            "loss": 4
+          },
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2039
+          ],
+          "rounds_won_mean": 1.933,
+          "rounds_lost_mean": 5.133,
+          "dmg_dealt_mean": 9260.8,
+          "dmg_taken_mean": 51771.3,
+          "frames_mean": 14893.7
+        }
+      }
+    }
+  },
+  "demo": [],
+  "final_metrics": {
+    "update": 1953,
+    "decisions": 14999040,
+    "episodes": 48,
+    "lr": 3.01e-05,
+    "win_rate_100": 0.99,
+    "loss_rate_100": 0.01,
+    "timeout_rate_100": 0.0,
+    "reward_100": 7.849,
+    "dmg_dealt_100": 5609.9,
+    "dmg_taken_100": 3192.9,
+    "obj_share_100": 0.064,
+    "rounds_won_100": 0.99,
+    "policy_loss": -0.00169,
+    "value_loss": 0.0831,
+    "entropy": 0.16045,
+    "approx_kl": 0.0004,
+    "clip_frac": 0.00423,
+    "epochs_run": 4,
+    "explained_variance": 0.86844,
+    "logp_drift": 3.5762786865234375e-05,
+    "collect_s": 0.31,
+    "update_s": 0.25,
+    "decisions_per_s": 24720.1,
+    "mem_available_gb": 223.3,
+    "trainer_rss_gb": 0.63,
+    "workers_rss_mb": 790.4,
+    "wall_s": 1963.5
+  }
+}

@@ -29,6 +29,12 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S022 | S019 with E039 greedy for the last card, 240 runs | 240 | 137 | 6.6 | stage 6: 3, stage 7: 100 |
 | S023 | S019 with E038 for round 3 and E039 (sampled) for the last card | 240 | 154 | 6.6 | stage 6: 3, stage 7: 83 |
 | S024 | S019 with E038 for round 3 and E039 greedy for the last card | 240 | **156** | 6.6 | stage 6: 3, stage 7: 81 |
+| S025 | S024 with E040 for Suika's round 4 | 240 | 157 | 6.6 | stage 6: 3, stage 7: 80 |
+| S026 | S024 with E041 for round 2 | 240 | 157 | 6.6 | stage 6: 3, stage 7: 80 |
+| S027 | S024 with E042 for round 7 | 240 | 179 | 6.7 | stage 6: 3, stage 7: 58 |
+| S028 | S024 with E043 for round 5 | 240 | 149 | 6.6 | stage 6: 3, stage 7: 88 |
+| S029 | S024 with E040, E041, E042, E043 (rounds 4, 2, 7, 5) | 240 | **196** | 6.8 | stage 6: 3, stage 7: 41 |
+| S030 | S029 without E043 (round 5) | 240 | 191 | 6.8 | stage 6: 3, stage 7: 46 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -82,6 +88,8 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D020 | D019 with E038 for round 3 | 60 | 32 | 0, 0, 0, 3, 7, 18 |
 | D021 | D019 with E039 greedy for the last card (instead of E020) | 60 | 29 | 0, 0, 0, 10, 9, 12 |
 | D022 | D019 with E039 (sampled) for the last card | 60 | 33 | 0, 0, 0, 10, 9, 8 |
+| D023 | S024's stage-7 members, traced | 60 | 34 | 0, 0, 0, 3, 7, 16 |
+| D024 | D023 with E040-E043 for rounds 4, 2, 7, 5 | 60 | **53** | 0, 0, 0, 0, 3, 4 |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -278,4 +286,22 @@ plays the same greedy or sampled (S023 154, 11 against 9; its entropy is
 runs that arrive without stock, 39 of 76 with one, 83 of 112 with two and
 32 of 33 with three. Its failures by boss rounds left (6..1): 4, 6, 9, 14,
 20, 28.
+
+S024's native playback reproduces 98 of its 156 replays, and the five
+retail checks are identical (`retail-verification.json`).
+
+E040-E043 are per-card members for Suika's rounds 4, 2, 7 and 5, trained
+like E038 (their notes). Per run in the D runs (D023 = S024's stage-7
+members, D024 = with all four; rounds 8..1): 2.3, 6.3, 7.1, 6.1, 7.6, 5.7,
+7.0, 10.1k HP in D023 and 2.3, 3.2, 5.0, 3.6, 1.9, 5.0, 3.9, 10.9k in D024;
+D024 clears 53 of 60 (D023 34; 24 against 5). Rounds 6 and 3 got cheaper
+too with the same members: a card starts from where the previous one
+left the fight. Alone in S024's bundle only E042 (round 7) helps clearly
+(S027 179, paired 48 against 25); E040 and E041 are even (157 each) and
+E043 hurts (S028 149, 9 against 16). Together they make **196 of 240**
+(S029, 81.7%; paired with S024 56 against 16, z = 4.6); without E043
+(S030) 191 (paired with S029 6 against 11), so all four stay. Stage 7
+spends 0.96 stock per clear and clears 6 of 16 runs that arrive with no
+stock, 61 of 76 with one, 96 of 112 with two and all 33 with three; its
+failures by boss rounds left (6..1): 3, 3, 1, 2, 8, 24.
 
