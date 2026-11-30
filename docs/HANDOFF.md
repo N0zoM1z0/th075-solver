@@ -1,4 +1,4 @@
-# Handoff (November 30, 2026, 09:45 UTC)
+# Handoff (November 30, 2026, 11:00 UTC)
 
 State of the project for the next agent: what is done, what is running, how
 to work here, what was learned the hard way, and what to do next.
@@ -11,7 +11,7 @@ with Sakuya, by reinforcement learning (PPO), not by search at play time.
 | Mode | Status | Evidence |
 | --- | --- | --- |
 | Arcade, Lunatic | done: 50/50 runs (A006) | full ten-match clear verified on retail under Wine (docs/HOST.md) |
-| Story, Lunatic | 129/240 complete runs without a continue (S019, 53.8%); S008's bundle: 48/240 (S013) | S006: 5/5 checked replays identical on retail under Wine; S007: 3/3; S008: 9/9; S018: 2/2 so far (5 queued) |
+| Story, Lunatic | 156/240 complete runs without a continue (S024, 65.0%); S008's bundle: 48/240 (S013) | S006: 5/5 checked replays identical on retail under Wine; S007: 3/3; S008: 9/9; S018: 5/5; S024: queued (`runs/verify-S024.log`) |
 
 Open owner request: **more varied, nicer-looking play** with Sakuya's
 knives. Showcase bundle S020 (knife-weighted members E030, E032, E037 for
@@ -54,7 +54,7 @@ stage. See "Next steps", item 3.
   (native replay check), `retail.py` (Wine replay check), `export.py`.
 - Memory notes (for Claude): `~/.claude/projects/-home-yann-yann-touhou-th075-solver/memory/`.
 
-## The current best Story bundle (S019)
+## The current best Story bundle (S024)
 
 ```
 .venv/bin/python -m th075rl.arcade --story --save-replays \
@@ -66,18 +66,21 @@ stage. See "Next steps", item 3.
   --policy s6=runs/E031-story-stage6-stock0/checkpoints/final.pt \
   --policy s7=runs/E026-story-stage7-stock/checkpoints/final.pt \
   --policy s7r6=runs/E036-story-stage7-round6-continue/checkpoints/final.pt \
-  --policy s7r1=runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt --greedy-for s7r1 \
+  --policy s7r3=runs/E038-story-stage7-round3/checkpoints/final.pt \
+  --policy s7r1=runs/E039-story-suika-last-card-stock0/checkpoints/final.pt --greedy-for s7r1 \
   --runs 240 --processes 15 --difficulty 3 --max-match-frames 72000 \
   --out experiments/story/S0NN-...
 ```
 
-Stock spent per cleared stage (S019): 0.0, 0.08, 0.05, 0.28, 0.20, 0.72,
-1.51 (stages 1-7). Runs reach stage 7 with 1.68 stock; 108 of S019's 111
-failures are at stage 7, by boss rounds left (6..1): 4, 6, 9, 28, 23, 38.
-HP per run on Suika's cards (D019, rounds 8..1): 2.3, 6.3, 7.1, 6.1, 7.6,
-10.8, 6.5, 13.0k. Members sample by default; only Suika's last
+Stock spent per cleared stage (S024): 0.0, 0.08, 0.05, 0.28, 0.20, 0.72,
+1.27 (stages 1-7). Runs reach stage 7 with 1.68 stock; 81 of S024's 84
+failures are at stage 7, by boss rounds left (6..1): 4, 6, 9, 14, 20, 28.
+Stage 7 clears 2/16 runs arriving with no stock, 39/76 with one, 83/112
+with two, 32/33 with three. HP per run on Suika's cards with S019's
+members (D019, rounds 8..1): 2.3, 6.3, 7.1, 6.1, 7.6, 10.8, 6.5, 13.0k;
+E038 makes round 3 5.7k, E039 the last card 9.0k. Members sample by default; only Suika's last
 card plays greedily (E026, E033 and E035 greedy loop on stage 7; E031 is
-better sampled, S014 vs S015). 240-run S runs take ~3 minutes; the first
+better sampled, S014 vs S015; E039 plays the same either way). 240-run S runs take ~3 minutes; the first
 60 runs of a 240-run sample are the 60-run sample.
 A complete S run takes under a minute on 15 processes, a D run of stage 7
 about 15 seconds: evaluations are cheap, but compare only runs made with
@@ -86,18 +89,17 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 ## Running at handoff time
 
-- **queue49** (`runs/queue49.log`): E038 (`configs/story_stage7_round3.toml`,
-  the rocks card as whole episodes from E026, E035's recipe without the
-  curriculum), E039 (`configs/story_suika_last_card_stock0.toml`: the
-  last card with stock 0/0/1 from E020), then `runs/queue50-jobs.sh`: D020-D022 (paired with
-  D019) and S021/S022 (240 runs, paired with S019). Keep a member only if
-  its S run beats S019 paired; combine the winners in one more S run.
-- **Native playback of S019** (`runs/storyplay-S019.log`, one process).
-- **Retail checks of S018** (`runs/retail-S018.sh`, log
-  `runs/retail-S018.log`): five replays, ~22 min each; re-run
-  `scripts/retail_verification.py experiments/story/S018-...` at the end
-  and commit the verified replays with `git add -f` (S015-S022 replays are
-  in .gitignore, 0.8 MB each). Do the same for S019 after its playback.
+- **queue52** (`runs/queue52.log`): per-card members for Suika's rounds 4,
+  2, 7 and 5 (`configs/story_stage7_round{4,2,7,5}.toml`, E038's recipe;
+  run ids E040, E041, E042, E043 in that order), then **queue53**
+  (`runs/queue53-jobs.sh`): D023 (S024's stage-7 members, traced), D024 (+
+  all four), S025-S028 (S024 + each one, 240 runs) and S029 (S024 + all
+  four). Keep the members whose S run beats S024 paired (McNemar over the
+  runs that differ); if the ids shifted, fix `ck` in the script.
+- **S024 verification** (`runs/verify-S024.sh`, log `runs/verify-S024.log`):
+  native playback (one process), then five retail checks (~22 min each),
+  then `retail-verification.json`. Commit the verified replays with
+  `git add -f` (240-run replay dirs are in .gitignore, 0.8 MB each).
 
 ## Toolbox added for Story (all training-only unless stated)
 
@@ -221,15 +223,21 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
     sample them.
 18. Stock reaching stage 7 is what stages 1-6 are judged by; 60-run S runs
     separate only large effects, use 240 runs (S013-S015, S018).
+19. Per-card members from the stage member with a small entropy bonus
+    (0.001) work directly where the card needs no anticipation (E038, E039:
+    entropy 1.3 -> 0.2 in 15M; the card's HP cost falls by a third to a
+    half). Each card member also passes on HP to the later cards, so judge
+    them in complete runs (S runs), not by the clears of a stage-7 D run.
 
 ## Next steps (in order)
 
-1. **Raise the Story 1CC rate; stage 7 is still the problem.** S019:
-   129/240. Next: per-card members for the rocks card (E038) and the last
-   card (E039), queued; if whole-card episodes do not move a card, a
-   short-episode curriculum at its hard moment first (E033's recipe). Stock
-   brought to stage 7 (stages 4-6 spend 0.28, 0.20, 0.72 per clear) is the
-   other lever.
+1. **Raise the Story 1CC rate; stage 7 is still the problem.** S024:
+   156/240. Per-card members (whole-card episodes, stock 0/0/1, dealt 10x,
+   taken 2x, ent_coef 0.001) worked for rounds 6 (after a curriculum), 3
+   and 1; rounds 4, 2, 7, 5 are queued. After that: continue the best
+   members (E036 showed a second 15M pays), and stock brought to stage 7
+   (stages 4-6 spend 0.28, 0.20, 0.72 per clear: the same per-card recipe
+   for Yukari's and Yuyuko's costly cards).
 2. Verify new clears: `storyplay` (native) then `retail` (Wine), record
    `retail-verification.json` (S018 pending, see "Running").
 3. **Style request (knives, more varied moves)**: S020 (E030 for 1-4, E032
