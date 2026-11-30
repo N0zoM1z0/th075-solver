@@ -94,7 +94,15 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 ## Running at handoff time
 
-Nothing. E044 (E039 continued) did not change S029 (S031: 196/240, 9 vs 9).
+- **queue57** (`runs/queue57.log`): E045
+  (`configs/story_suika_last_card_bundle_starts.toml`: the last card from
+  S029's bundle warm-ups, no refill, P1 health drawn per episode), then
+  `runs/queue58-jobs.sh`: S032 (E045 greedy) and S033 (sampled) as the
+  last-card member in S029's bundle, 240 runs, paired with S029.
+- Native playback of the showcase S020 (`runs/storyplay-S020.log`).
+- `build/host/th075env` is the build with `--warmup-bundle` and
+  `--story-p1-hp` (the previous one: `build/host/th075env.prev-20261130`);
+  D023 re-run with it is identical run for run.
 
 ## Toolbox added for Story (all training-only unless stated)
 
@@ -144,6 +152,15 @@ Nothing. E044 (E039 continued) did not change S029 (S031: 196/240, 9 vs 9).
   hard moments.
 - `init.warmup_checkpoint`: the policy that plays warm-ups, when it should
   not be the init checkpoint (E035: E026 plays to round 6, E033 is trained).
+- `init.warmup_bundle` (`--warmup-bundle DIR`): the warm-up plays bundle
+  members by stage and boss rounds left, as in Story runs (episode_progress
+  fed the same way), so with `story_refill = false` an episode starts from
+  the states the bundle reaches (E045). `init.warmup_greedy` lists members
+  that play greedily there.
+- `env.story_p1_hp = [lo, hi]`, `env.story_p1_one_round = p`
+  (`--story-p1-hp`, `--story-p1-one-round`): every episode starts with P1's
+  health drawn from [lo, hi] and one round with probability p. A worker's
+  warm-up happens once, so without this all its episodes start alike.
 - `scripts/trace_runs.py`: per-run view of a traced S/D run (damage taken
   and dealt per boss round, drop hits, P1's state entering the next round),
   paired with `A/... -- B/...`.
