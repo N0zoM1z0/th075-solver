@@ -385,3 +385,11 @@ runs: within chance, so most of the gain over S037 is E049's. The eight
 failures, all on stage 7, by boss rounds left (6..1): 0, 1, 0, 4, 2, 1
 (one of them a double-knockout softlock).
 
+S042's native playback reproduces 137 of its 232 replays (the other 95
+desynchronize at stage 4, Youmu's AI); its retail check is open
+(docs/TODO.md, item 1). The members of S042 and of the showcase S020 are
+kept in git as `experiments/<run>/policy_final.pt` (without optimizer
+state); `scripts/story_command.py <story.json> --from-experiments`
+rebuilds an evaluation's command from them, and S042's first 60 runs
+reproduce exactly that way.
+
