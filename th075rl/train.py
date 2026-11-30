@@ -110,10 +110,11 @@ def main():
 
     warmup = None
     if env["story_starts"]:
-        if not cfg["init"]["checkpoint"]:
-            raise ValueError("story_starts needs init.checkpoint as the warm-up policy")
+        warm_ckpt = cfg["init"]["warmup_checkpoint"] or cfg["init"]["checkpoint"]
+        if not warm_ckpt:
+            raise ValueError("story_starts needs init.checkpoint (or init.warmup_checkpoint) as the warm-up policy")
         from .export import load_checkpoint
-        wm, wck = load_checkpoint(ROOT / cfg["init"]["checkpoint"])
+        wm, wck = load_checkpoint(ROOT / warm_ckpt)
         layout = P.layout_for(binary)
         if wck["model_shape"]["obs_dim"] != layout.obs_dim:
             grown = ActorCritic(**{**wck["model_shape"], "obs_dim": layout.obs_dim})

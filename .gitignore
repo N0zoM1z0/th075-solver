@@ -18,3 +18,9 @@ __pycache__/
 # Full training outputs (checkpoints, raw logs); curated records live in experiments/
 runs/
 _reference
+
+# 240-run Story evaluations keep their replays locally (~0.8 MB each, they do
+# not compress); verified ones are added explicitly.
+experiments/story/S013-240runs-S008-bundle/replays/
+experiments/story/S014-240runs-E031g/replays/
+experiments/story/S015-240runs-E031/replays/

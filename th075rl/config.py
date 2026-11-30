@@ -58,7 +58,9 @@ DEFAULTS = {
     "model": {"hidden": 256, "layers": 2, "emb_action": 16, "emb_last": 8, "emb_opp": 4},
     # Warm start: copy network weights from a checkpoint (path relative to the
     # repository); "" trains from scratch. The architecture must match.
-    "init": {"checkpoint": "", "load_optimizer": False},
+    # warmup_checkpoint: the policy that plays mid-stage warm-ups (story_starts)
+    # when it should not be the init checkpoint; "" uses init.checkpoint.
+    "init": {"checkpoint": "", "load_optimizer": False, "warmup_checkpoint": ""},
     "ppo": {
         "total_decisions": 20_000_000,
         "rollout_steps": 512,
