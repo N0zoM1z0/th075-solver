@@ -36,6 +36,8 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S029 | S024 with E040, E041, E042, E043 (rounds 4, 2, 7, 5) | 240 | **196** | 6.8 | stage 6: 3, stage 7: 41 |
 | S030 | S029 without E043 (round 5) | 240 | 191 | 6.8 | stage 6: 3, stage 7: 46 |
 | S031 | S029 with E044 (E039 continued) greedy for the last card | 240 | 196 | 6.8 | stage 6: 3, stage 7: 41 |
+| S032 | S029 with E045 greedy for the last card | 240 | 199 | 6.8 | stage 6: 3, stage 7: 38 |
+| S033 | S029 with E045 (sampled) for the last card | 240 | **200** | 6.8 | stage 6: 3, stage 7: 37 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -310,4 +312,11 @@ E044 (E039 trained 15M more) changes nothing in complete runs: S031 clears
 196 of 240 like S029 (9 against 9). Its training starts the last card with
 refill, where it already wins; complete runs bring less. S029's native
 playback reproduces 122 of its 196 replays.
+
+E045 learns the last card from the states S029's bundle reaches (warm-ups
+by the bundle's members, no refill, P1 health drawn per episode; E045
+notes). As the last-card member it clears 199 (greedy, S032) and 200
+(sampled, S033) of 240, against S029's 196 (6 against 3, 9 against 5):
+within chance. The native playback of the showcase S020 reproduces 9 of
+its 19 replays (the rest desynchronize at stage 4).
 
