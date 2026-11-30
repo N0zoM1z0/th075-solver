@@ -1,0 +1,1324 @@
+{
+  "runs": 60,
+  "cleared": 19,
+  "clear_rate": 0.3167,
+  "stages_cleared_mean": 0.317,
+  "runs_reaching_stage": {
+    "7": 60
+  },
+  "failed_at_stage": {
+    "7": 41
+  },
+  "stock_at_stage_start_mean": {
+    "7": 2.0
+  },
+  "failed_with_boss_rounds_left": {
+    "7": {
+      "1": 10,
+      "2": 7,
+      "3": 14,
+      "4": 6,
+      "5": 1,
+      "6": 3
+    }
+  },
+  "run_list": [
+    {
+      "process": 0,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18126,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 4
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 1,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 1933,
+          "frames": 14718,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18236,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 4
+        }
+      ]
+    },
+    {
+      "process": 0,
+      "run": 3,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 5164,
+          "frames": 15270,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 0,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 46,
+          "frames": 14079,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 19846,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 2,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 3906,
+          "frames": 19903,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 1,
+      "run": 3,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 2511,
+          "frames": 13922,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 21891,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 4
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 17799,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 5
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16695,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 2,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18902,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 6
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16947,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 1,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 1392,
+          "frames": 16198,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 2,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 9960,
+          "frames": 16865,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 3,
+      "run": 3,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 6657,
+          "frames": 14601,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 22538,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18733,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 4
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 15878,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 4,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16911,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 6
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18464,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 2
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 1,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 9264,
+          "frames": 15102,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 19026,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 2
+        }
+      ]
+    },
+    {
+      "process": 5,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 15368,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 14471,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 2
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 23831,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 2,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 1904,
+          "frames": 15492,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 6,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18949,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 15342,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18233,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 4
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16585,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 7,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 19117,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 17557,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 2
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 19491,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 2
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 2,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 6031,
+          "frames": 15928,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 8,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16100,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 17632,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 17885,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 2
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 2,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 894,
+          "frames": 16613,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 9,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 16316,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18906,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 1,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 4563,
+          "frames": 18677,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 17839,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 10,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 25794,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 0,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 3929,
+          "frames": 15028,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18346,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 2,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 8163,
+          "frames": 14519,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 11,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 17844,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 4
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 0,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 10000,
+          "frames": 15195,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 15648,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 6
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 20447,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 12,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18681,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 2
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 0,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 20001,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 19026,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 2,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 1,
+          "frames": 14626,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 1,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 13,
+      "run": 3,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 18881,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 0,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 4328,
+          "frames": 15260,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 1,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 1,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 15412,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 3
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 2,
+      "status": "failed",
+      "stages_cleared": 0,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "fail",
+          "p1_hp_end": 0,
+          "frames": 17475,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 0,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 1
+        }
+      ]
+    },
+    {
+      "process": 14,
+      "run": 3,
+      "status": "cleared",
+      "stages_cleared": 1,
+      "stages": [
+        {
+          "stage": 7,
+          "boss": "Suika",
+          "result": "clear",
+          "p1_hp_end": 4691,
+          "frames": 16074,
+          "p1_hp_start": 10000,
+          "p1_rounds_start": 2,
+          "p1_rounds_end": 2,
+          "stock_start": 2,
+          "stock_end": 0,
+          "boss_rounds_end": 0
+        }
+      ]
+    }
+  ],
+  "start_stage": 7,
+  "policies": {
+    "binary": "/home/yann/yann/touhou/th075-solver/build/host/th075env",
+    "s7": "runs/E026-story-stage7-stock/checkpoints/final.pt",
+    "s7r1": "runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt",
+    "greedy": [
+      "s7r1"
+    ],
+    "s7r6": "runs/E033-story-suika-drop-curriculum/checkpoints/final.pt",
+    "obs_dim": 510
+  },
+  "difficulty": 3,
+  "command": [
+    "/home/yann/yann/touhou/th075-solver/th075rl/arcade.py",
+    "--story",
+    "--start-stage",
+    "7",
+    "--trace-damage",
+    "--runs",
+    "60",
+    "--processes",
+    "15",
+    "--difficulty",
+    "3",
+    "--max-match-frames",
+    "72000",
+    "--policy",
+    "s7=runs/E026-story-stage7-stock/checkpoints/final.pt",
+    "--policy",
+    "s7r1=runs/E020-story-suika-last-card-aggressive/checkpoints/final.pt",
+    "--greedy-for",
+    "s7r1",
+    "--policy",
+    "s7r6=runs/E033-story-suika-drop-curriculum/checkpoints/final.pt",
+    "--out",
+    "experiments/story/D015-stage7-E026-r6E033-r1E020g"
+  ]
+}

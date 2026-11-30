@@ -1,0 +1,101 @@
+{
+  "name": "story-suika-drop-curriculum",
+  "purpose": "Suika's round-6 drop as short episodes from P1 standing still during her rise (heights 3000-6300), taken 2x dealt 10x, warm start from E026",
+  "env": {
+    "game_dir": "_reference/game/th075",
+    "score_dat": "_reference/game/th075/全开档/score.dat",
+    "binary": "build/host/th075env",
+    "character": 2,
+    "opponents": [
+      5
+    ],
+    "difficulty": 3,
+    "decision_frames": 2,
+    "max_episode_frames": 450,
+    "n_envs": 15,
+    "seed": 311,
+    "story_stages": [],
+    "story_starts": [
+      [
+        7,
+        6
+      ]
+    ],
+    "story_refill": true,
+    "story_stock": [
+      0,
+      0,
+      1
+    ],
+    "story_end_round": 0,
+    "story_wait_action": 740,
+    "story_wait_y": [
+      3000.0,
+      3800.0,
+      4500.0,
+      5000.0,
+      5400.0,
+      5700.0,
+      5900.0,
+      6000.0,
+      6100.0,
+      6150.0,
+      6200.0,
+      6250.0,
+      6300.0,
+      5600.0,
+      4000.0
+    ]
+  },
+  "reward": {
+    "damage": 2.0,
+    "damage_dealt": 10.0,
+    "round": 1.0,
+    "round_lost": 2.0,
+    "match": 2.0,
+    "spirit": 0.1,
+    "spirit_lost": 0.0,
+    "damage_dealt_obj": 0.0
+  },
+  "model": {
+    "hidden": 256,
+    "layers": 2,
+    "emb_action": 16,
+    "emb_last": 8,
+    "emb_opp": 4
+  },
+  "init": {
+    "checkpoint": "runs/E026-story-stage7-stock/checkpoints/final.pt",
+    "load_optimizer": false
+  },
+  "ppo": {
+    "total_decisions": 15000000,
+    "rollout_steps": 512,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "epochs": 4,
+    "minibatch_size": 2048,
+    "lr": 0.0003,
+    "lr_final_fraction": 0.1,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.05
+  },
+  "eval": {
+    "episodes_per_worker": 1,
+    "baseline": false
+  },
+  "demo": {
+    "episodes": 0,
+    "max_episode_frames": 36000
+  },
+  "resources": {
+    "torch_threads": 16,
+    "min_mem_available_gb": 16,
+    "max_trainer_rss_gb": 8,
+    "checkpoint_every_updates": 100,
+    "keep_checkpoints": 20
+  }
+}

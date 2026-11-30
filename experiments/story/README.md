@@ -17,6 +17,9 @@ th075rl.arcade --story`); a run fails at the first continue prompt (1CC).
 | S010 | showcase: E030 (knife damage only) for 1-4, then as S008; damage traced | 60 | 9 | 5.8 | stage 3: 1, stage 4: 1, stage 6: 6, stage 7: 43 |
 | S011 | as S008 with E031 greedy for 6 | 60 | 13 | 6.2 | stage 6: 2, stage 7: 45 |
 | S012 | as S008 with E031 (sampled) for 6 | 60 | **16** | 6.2 | stage 6: 1, stage 7: 43 |
+| S013 | S008's bundle, 240 runs (contains S008) | 240 | 48 | 6.2 | stage 6: 4, stage 7: 188 (2 softlocks) |
+| S014 | S011's bundle (E031 greedy for 6), 240 runs | 240 | 56 | 6.2 | stage 6: 4, stage 7: 180 (6 softlocks in all) |
+| S015 | S012's bundle (E031 sampled for 6), 240 runs | 240 | **69** | 6.3 | stage 6: 3, stage 7: 168 |
 
 In S002 one run of 50 stalled in StoryRoundRecovery at stage 3. The cause,
 found later, is a double knockout (docs/STORY.md); the runner now detects
@@ -61,6 +64,9 @@ last stages; `failed_with_boss_rounds_left` shows where runs end.
 | D011 | E026, E020 for the last card (2 processes, D010's seeds) | 60 | 16 | 5, 1, 2, 19, 7, 10 |
 | D012 | E026 greedy, E020 greedy for the last card | 60 | 1 | 59, 0, 0, 0, 0, 0 |
 | D013 | E026, E020 greedy for the last card (D007's seeds) | 60 | 23 | 3, 3, 2, 14, 6, 9 |
+| D014 | as D013, damage trace (round-6 baseline) | 60 | 23 | 3, 3, 2, 14, 6, 9 |
+| D015 | as D014 with E033 (drop curriculum) for round 6 | 60 | 19 | 3, 1, 6, 14, 7, 10 |
+| D016 | as D014 with E033 greedy for round 6 | 60 | 27 | 31, 0, 2, 0, 0, 0 |
 
 Clears were first counted as failures: a run from the start-stage menu ends
 at a prompt (phase 12, like the continue prompt) after its last stage, and
@@ -165,3 +171,32 @@ compares directly: 1.62 with E031 greedy and 1.54 sampled, against 1.49
 (stage 6 spent 0.62 and 0.69 stock per clear, S008 0.75). Clears (13 and
 16 of 60, S008 14) are within chance; 240-run samples (S013-S015, which
 contain these 60 runs) decide.
+
+S013-S015 are the 240-run samples of S008, S011 and S012 (the first four
+runs of each process are the 60-run samples, identical run for run). With
+E031 sampled for stage 6, **69 of 240** runs cleared (28.8%), against 48
+(20.0%) with S008's bundle: paired by seed, 51 runs clear only with E031
+and 30 only with E025 (McNemar z = 2.2). E031 greedy cleared 56. Stages 1-5
+are the same in all three (stock spent per clear 0.0, 0.08, 0.05, 0.28,
+0.20); stage 6 spent 0.82 (E025 greedy), 0.67 (E031 greedy) and 0.72 (E031
+sampled) per clear, and runs reached stage 7 with 1.59, 1.73 and 1.68
+stock. Stage 7 cleared, by the stock it started with (all six S runs with
+these members pooled): 0 of 78 runs with none, 12 of 268 with one, 123 of
+430 with two and 81 of 109 with three. E031 sampled becomes stage 6's
+member; its runs failing at stage 7 by boss rounds left (6..1): 32, 15, 25,
+29, 24, 43. The replays of these runs are kept locally only (~0.8 MB each);
+verified ones are committed.
+
+S008's nine replays that reproduce natively all reproduce on the retail
+game under Wine (`retail-verification.json`, 9/9 identical).
+
+D014 repeats D013 with the damage trace (same results, so tracing does not
+change play): round 6 costs 21.0k HP per run, 6.2 drop hits.
+`scripts/trace_runs.py` gives per-run figures. E033 (the drop curriculum,
+E033 notes) as the round-6 member: sampled (D015) it plays round 6 like
+E026; greedy (D016) it splits the runs in two. In 27 it kills the card in
+~1,400 frames with 0.1 drop hits, P1 enters round 5 with 1.85 rounds
+(D014: 1.57), and all 27 clear (27 of the 29 runs past round 6); in the
+other 33 it stops attacking (239 HP dealt) and takes 17.5 drops. 31 of
+those 33 fail in D014 too.
+

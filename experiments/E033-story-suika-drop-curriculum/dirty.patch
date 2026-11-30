@@ -1,0 +1,24 @@
+diff --git a/experiments/index.tsv b/experiments/index.tsv
+index 7b1b81e..904719e 100644
+--- a/experiments/index.tsv
++++ b/experiments/index.tsv
+@@ -30,3 +30,4 @@ E028	story-stage7-round6	2026-11-29	stopped: signal 15	9e3c738170	d59694272305	S
+ E029	showcase-stages1to4-knives	2026-11-29	completed	82297b5249	ac514bd6cc72	Showcase: Story stages 1-4 with knife damage weighted 4x (damage_dealt_obj 3), stock 0/0/1, round_lost 3, warm start from E024	2	5	3	14999040	0.48	0.98	1.0	sampled	completed 15M: 60/60 eval; knife share barely moved (stage 1 4->7%, 2 12->11%, 3 25->26%, 4 6->8%); rounds lost fell (stage 2 0.71->0.44)
+ E030	showcase-stages1to4-knives-only	2026-11-29	completed	447d9e8037	c175fb6553a3	Showcase: Story stages 1-4 rewarding only knife damage (damage_dealt 0, damage_dealt_obj 6), stock 0/0/1, round_lost 3, warm start from E024	2	5	3	14999040	0.48	0.93	1.0	sampled	completed 15M: knife share stages 1-4 15/33/43/16% (1CC members 0/15/15/2%); stock-0 wins down to 100/87/79/63%
+ E031	story-stage6-stock0	2026-11-29	completed	1e7349d830	56ac85905621	Story stage 6 from the start with stock 0/0/1, damage dealt 4x, warm start from E025	2	5	3	14999040	0.66	0.51	1.0	sampled	completed 15M: stock-0 wins 11% -> 25%, stock-1 82% -> 95%; from the start rounds lost sampled 2.10 (E025 2.53), greedy 2.02 (2.07)
++E032	showcase-stage5-knives-only	2026-11-29	completed	df86aed66b	24c1347032c4	Showcase: Story stage 5 rewarding only knife damage (damage_dealt 0, damage_dealt_obj 16), stock 0/0/1, warm start from E023	2	5	3	14999040	1.57	0.71	1.0	sampled	
+diff --git a/experiments/story/S008-E015-E024-E023-E025g-E026-E020g/retail-p5-r1.log b/experiments/story/S008-E015-E024-E023-E025g-E026-E020g/retail-p5-r1.log
+index e69de29..29ce43d 100644
+--- a/experiments/story/S008-E015-E024-E023-E025g-E026-E020g/retail-p5-r1.log
++++ b/experiments/story/S008-E015-E024-E023-E025g-E026-E020g/retail-p5-r1.log
+@@ -0,0 +1,10 @@
++initialized after 114.9s (pid 1616127); logo, then opening
++playback started
++match 1: {'opponent': 0, 'outcome': 'win', 'p1_hp': 6991, 'p1_rounds': 2, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 59.9}
++match 2: {'opponent': 3, 'outcome': 'win', 'p1_hp': 10000, 'p1_rounds': 1, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 154.9}
++match 3: {'opponent': 1, 'outcome': 'win', 'p1_hp': 4405, 'p1_rounds': 1, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 305.4}
++match 4: {'opponent': 5, 'outcome': 'win', 'p1_hp': 7937, 'p1_rounds': 1, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 433.2}
++match 5: {'opponent': 7, 'outcome': 'win', 'p1_hp': 3281, 'p1_rounds': 2, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 566.2}
++match 6: {'opponent': 8, 'outcome': 'win', 'p1_hp': 1414, 'p1_rounds': 1, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 800.8}
++match 7: {'opponent': 9, 'outcome': 'win', 'p1_hp': 6027, 'p1_rounds': 2, 'p2_hp': 0, 'p2_rounds': 0, 'seconds': 1170.0}
++{"opponent": 0, "outcome": "win", "p1_hp": 6991, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 59.9, "matches": [{"opponent": 0, "outcome": "win", "p1_hp": 6991, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 59.9}, {"opponent": 3, "outcome": "win", "p1_hp": 10000, "p1_rounds": 1, "p2_hp": 0, "p2_rounds": 0, "seconds": 154.9}, {"opponent": 1, "outcome": "win", "p1_hp": 4405, "p1_rounds": 1, "p2_hp": 0, "p2_rounds": 0, "seconds": 305.4}, {"opponent": 5, "outcome": "win", "p1_hp": 7937, "p1_rounds": 1, "p2_hp": 0, "p2_rounds": 0, "seconds": 433.2}, {"opponent": 7, "outcome": "win", "p1_hp": 3281, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 566.2}, {"opponent": 8, "outcome": "win", "p1_hp": 1414, "p1_rounds": 1, "p2_hp": 0, "p2_rounds": 0, "seconds": 800.8}, {"opponent": 9, "outcome": "win", "p1_hp": 6027, "p1_rounds": 2, "p2_hp": 0, "p2_rounds": 0, "seconds": 1170.0}], "replay": "experiments/story/S008-E015-E024-E023-E025g-E026-E020g/replays/story-p5-r1.rep"}
