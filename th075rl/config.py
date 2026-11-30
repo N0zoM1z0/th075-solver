@@ -47,6 +47,12 @@ DEFAULTS = {
         # story_wait_y (one value per worker, cycled); episodes start there.
         "story_wait_action": 0,
         "story_wait_y": [],
+        # Training only: every episode starts with P1's health drawn uniformly
+        # from [lo, hi] ([] keeps it as reached) and with one round instead of
+        # two with probability story_p1_one_round, so that a card is learned
+        # with the health complete runs bring to it.
+        "story_p1_hp": [],
+        "story_p1_one_round": 0.0,
     },
     # round_lost = None weighs P1's lost rounds like the opponent's (`round`);
     # damage_dealt = None weighs damage dealt like damage taken (`damage`). Story
@@ -60,7 +66,11 @@ DEFAULTS = {
     # repository); "" trains from scratch. The architecture must match.
     # warmup_checkpoint: the policy that plays mid-stage warm-ups (story_starts)
     # when it should not be the init checkpoint; "" uses init.checkpoint.
-    "init": {"checkpoint": "", "load_optimizer": False, "warmup_checkpoint": ""},
+    # warmup_bundle: bundle members that play the warm-ups instead, by stage and
+    # boss rounds left as in Story runs ({"s7": ckpt, "s7r6": ckpt, ...});
+    # warmup_greedy lists the members that play greedily there.
+    "init": {"checkpoint": "", "load_optimizer": False, "warmup_checkpoint": "", "warmup_bundle": {},
+             "warmup_greedy": []},
     "ppo": {
         "total_decisions": 20_000_000,
         "rollout_steps": 512,
@@ -81,11 +91,19 @@ DEFAULTS = {
 }
 
 
+# Tables whose keys are free (member names), taken as a whole.
+FREE_TABLES = {"init.warmup_bundle"}
+
+
 def _merge(base, over, path=""):
     for k, v in over.items():
         if k not in base:
             raise KeyError(f"unknown config key {path}{k}")
-        if isinstance(base[k], dict):
+        if f"{path}{k}" in FREE_TABLES:
+            if not isinstance(v, dict):
+                raise TypeError(f"{path}{k} must be a table")
+            base[k] = dict(v)
+        elif isinstance(base[k], dict):
             if not isinstance(v, dict):
                 raise TypeError(f"{path}{k} must be a table")
             _merge(base[k], v, f"{path}{k}.")

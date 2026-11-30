@@ -26,7 +26,7 @@ class RolloutWorker:
                  decision_frames: int, max_episode_frames: int, seed: int, boot_ms: int, obs_names_path=None,
                  story_stage: int = 0, story_round: int = 0, warmup_weights: Path = None, story_refill: bool = False,
                  story_boss_hp: int = 0, story_stock: int = None, story_end_round: int = 0,
-                 story_wait_action: int = 0, story_wait_y: float = 0.0):
+                 story_wait_action: int = 0, story_wait_y: float = 0.0, story_p1_hp=(), story_p1_one_round: float = 0.0):
         self.worker, self.opponent, self.capacity = worker, opponent, capacity
         self.layout = layout
         self.story_stage, self.story_round, self.story_boss_hp = story_stage, story_round, story_boss_hp
@@ -52,8 +52,13 @@ class RolloutWorker:
                 self.args += ["--story-end-round", str(story_end_round)]
             if story_wait_action:
                 self.args += ["--story-wait-action", str(story_wait_action), "--story-wait-y", str(story_wait_y)]
+            if story_p1_hp:
+                self.args += ["--story-p1-hp", f"{int(story_p1_hp[0])}:{int(story_p1_hp[1])}",
+                              "--story-p1-one-round", str(story_p1_one_round)]
         if story_round:
-            self.args += ["--story-round", str(story_round), "--warmup-weights", str(Path(warmup_weights).resolve())]
+            # A directory is a bundle (th075rl.arcade.build_bundle) whose members play the warm-up.
+            warm = Path(warmup_weights).resolve()
+            self.args += ["--story-round", str(story_round), "--warmup-bundle" if warm.is_dir() else "--warmup-weights", str(warm)]
             if story_refill:
                 self.args.append("--story-refill")
             if story_boss_hp:
@@ -150,7 +155,8 @@ class RolloutPool:
                  decision_frames: int, max_episode_frames: int, seed: int, reward: RewardWeights,
                  boot_ms_base: int = 100000, startup_timeout: float = 120.0, collect_timeout: float = 900.0,
                  story_stages=(), story_starts=(), warmup_weights: Path = None, story_refill: bool = False,
-                 story_stock=(), story_end_round: int = 0, story_wait_action: int = 0, story_wait_y=()):
+                 story_stock=(), story_end_round: int = 0, story_wait_action: int = 0, story_wait_y=(),
+                 story_p1_hp=(), story_p1_one_round: float = 0.0):
         self.n, self.steps, self.reward = n_envs, steps, reward
         self.collect_timeout = collect_timeout
         self.obs_names_path = work_dir / "obs_names.txt"
@@ -168,7 +174,8 @@ class RolloutPool:
                     **self._story_args(i, story_stages, story_starts, warmup_weights, story_refill),
                     story_stock=story_stock[i % len(story_stock)] if story_stock else None,
                     story_end_round=story_end_round, story_wait_action=story_wait_action,
-                    story_wait_y=story_wait_y[i % len(story_wait_y)] if story_wait_y else 0.0))
+                    story_wait_y=story_wait_y[i % len(story_wait_y)] if story_wait_y else 0.0,
+                    story_p1_hp=story_p1_hp, story_p1_one_round=story_p1_one_round))
             # Mid-stage starts play part of a stage before the first episode.
             if story_starts:
                 startup_timeout = max(startup_timeout, 3600.0)

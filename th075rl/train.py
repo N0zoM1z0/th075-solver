@@ -109,7 +109,16 @@ def main():
     signal.signal(signal.SIGINT, on_signal)
 
     warmup = None
-    if env["story_starts"]:
+    if env["story_starts"] and cfg["init"]["warmup_bundle"]:
+        # The warm-ups play bundle members (by stage and boss rounds left), so an
+        # episode starts from the states the bundle reaches.
+        from .arcade import build_bundle
+        members = {str(k).lstrip("s"): ROOT / v for k, v in cfg["init"]["warmup_bundle"].items()}
+        warmup = run.dir / "weights" / "warmup-bundle"
+        manifest = build_bundle(None, {}, warmup, per_stage=members,
+                                greedy=[f"s{str(k).lstrip('s')}" for k in cfg["init"]["warmup_greedy"]])
+        run.log(f"warm-ups play the bundle {manifest}")
+    elif env["story_starts"]:
         warm_ckpt = cfg["init"]["warmup_checkpoint"] or cfg["init"]["checkpoint"]
         if not warm_ckpt:
             raise ValueError("story_starts needs init.checkpoint (or init.warmup_checkpoint) as the warm-up policy")
@@ -130,7 +139,8 @@ def main():
         max_episode_frames=env["max_episode_frames"], seed=env["seed"], reward=reward,
         story_stages=env["story_stages"], story_starts=env["story_starts"], warmup_weights=warmup,
         story_refill=env["story_refill"], story_stock=env["story_stock"], story_end_round=env["story_end_round"],
-        story_wait_action=env["story_wait_action"], story_wait_y=env["story_wait_y"])
+        story_wait_action=env["story_wait_action"], story_wait_y=env["story_wait_y"],
+        story_p1_hp=env["story_p1_hp"], story_p1_one_round=env["story_p1_one_round"])
     obs_names = (run.dir / "workers" / "obs_names.txt").read_text().split()
     model = ActorCritic(pool.layout.obs_dim, P.OBS_INTS, pool.n_actions, **cfg["model"])
     shape = model.shape

@@ -1,0 +1,56 @@
+# Suika's last card (s7r1) learned from the states complete runs bring to it.
+# E039/E044 trained the card from warm-ups by E026 with refill (full health,
+# two rounds), where it already wins; in S029 the card still ends 24 of the
+# 41 stage-7 failures, and P1 arrives there with one round in 63% of runs and
+# 125-10,000 HP (D024). Here the warm-up plays S029's stage-7 members
+# (`init.warmup_bundle`, by boss rounds left) without refill, so the boss and
+# positions are as a run reaches them, and every episode draws P1's health
+# from 300-10,000 with one round in 60% of episodes (`env.story_p1_hp`,
+# `story_p1_one_round`); stock 0/0/1. E020's starts (the card and its health
+# phases), reward as E039. Warm start from E044.
+name = "story-suika-last-card-bundle-starts"
+purpose = "Suika's last card from S029's bundle warm-ups (no refill), P1 health 300-10,000 and one round in 60% of episodes, stock 0/0/1, dealt 10x taken 1x round_lost 2, from E044, ent_coef 0.001"
+
+[env]
+character = 2
+difficulty = 3
+story_starts = [[7, 1], [7, 1], [7, 1], [7, 1], [7, 1], [7, 1], [7, 1, 7499], [7, 1, 7499], [7, 1, 7499], [7, 1, 4999], [7, 1, 4999], [7, 1, 4999], [7, 1, 2499], [7, 1, 2499], [7, 1, 2499]]
+story_stock = [0, 0, 1]
+story_refill = false
+story_p1_hp = [300, 10000]
+story_p1_one_round = 0.6
+max_episode_frames = 36000
+n_envs = 15
+seed = 421
+
+[reward]
+damage = 1.0
+damage_dealt = 10.0
+round_lost = 2.0
+
+[init]
+checkpoint = "runs/E044-story-suika-last-card-stock0-continue/checkpoints/final.pt"
+
+[init.warmup_bundle]
+s7 = "runs/E026-story-stage7-stock/checkpoints/final.pt"
+s7r7 = "runs/E042-story-stage7-round7/checkpoints/final.pt"
+s7r6 = "runs/E036-story-stage7-round6-continue/checkpoints/final.pt"
+s7r5 = "runs/E043-story-stage7-round5/checkpoints/final.pt"
+s7r4 = "runs/E040-story-stage7-round4/checkpoints/final.pt"
+s7r3 = "runs/E038-story-stage7-round3/checkpoints/final.pt"
+s7r2 = "runs/E041-story-stage7-round2/checkpoints/final.pt"
+
+[ppo]
+total_decisions = 15_000_000
+ent_coef = 0.001
+
+[eval]
+episodes_per_worker = 1
+baseline = false
+
+[demo]
+episodes = 0
+
+[resources]
+checkpoint_every_updates = 100
+keep_checkpoints = 20

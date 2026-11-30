@@ -76,6 +76,10 @@ static struct {
     int story_end_round;      // --story-end-round R: an episode is won once the boss has R rounds left (training only)
     int story_wait_action;    // --story-wait-action A: after the warm-up P1 stands still until the boss is in action A
     float story_wait_y;       // --story-wait-y Y: ... at height Y or more; episodes start there (training only)
+    const char *warmup_bundle;  // --warmup-bundle DIR: the warm-up plays a bundle's members (policy-stageSS[-rRR].bin) instead
+    int story_p1_hp_min;      // --story-p1-hp LO:HI: every episode starts with P1's health drawn from [LO, HI] (training only)
+    int story_p1_hp_max;
+    float story_p1_one_round; // --story-p1-one-round P: ... and with one round instead of two with probability P (training only)
 } opt = {MODE_ENV, 0, 3, 4, CH_SAKUYA, CH_YOUMU, 1, 2, 10800, 1, 0, 123456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0};
 
 static void logf_(const char *fmt, ...) {
@@ -1057,17 +1061,19 @@ static struct {
 // Reloaded only when the file changes, so a stage policy plays on across
 // rounds without a per-round member.
 static char g_story_policy_path[1024];
-static void story_load_policy(int stage, int opponent, int boss_rounds) {
+// `version` marks what g_policy holds: 0 in Story runs; in a training warm-up
+// (--warmup-bundle) a value no rollout uses, so rollouts load their own.
+static void bundle_load_policy(const char *dir, uint32_t version, int stage, int opponent, int boss_rounds) {
     char path[1024];
-    snprintf(path, sizeof path, "%s/policy-stage%02d-r%02d.bin", opt.bundle, stage, boss_rounds);
-    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-stage%02d.bin", opt.bundle, stage);
-    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-opp%02d.bin", opt.bundle, opponent);
-    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-default.bin", opt.bundle);
+    snprintf(path, sizeof path, "%s/policy-stage%02d-r%02d.bin", dir, stage, boss_rounds);
+    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-stage%02d.bin", dir, stage);
+    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-opp%02d.bin", dir, opponent);
+    if (access(path, R_OK)) snprintf(path, sizeof path, "%s/policy-default.bin", dir);
     if (!strcmp(path, g_story_policy_path)) return;
     const char *err = "";
     if (g_policy_version != 0xffffffffu) policy_free(&g_policy);
     if (policy_load(&g_policy, path, &err)) FAIL("%s: %s", path, err);
-    g_policy_version = 0;
+    g_policy_version = version;
     member_frames(path);
     g_ep_frames = 0;  // episode_progress restarts with each member, as its training episodes did
     snprintf(g_story_policy_path, sizeof g_story_policy_path, "%s", path);
@@ -1076,6 +1082,9 @@ static void story_load_policy(int stage, int opponent, int boss_rounds) {
     g_member_greedy = !access(marker, F_OK);
     logf_("story stage %d, boss rounds %d: policy %s%s", stage, boss_rounds, strrchr(path, '/') + 1,
           g_member_greedy ? " (greedy)" : "");
+}
+static void story_load_policy(int stage, int opponent, int boss_rounds) {
+    bundle_load_policy(opt.bundle, 0, stage, opponent, boss_rounds);
 }
 static int g_story_scene, g_story_phase;  // where the run stood when it ended (diagnostics)
 static void story_finish(const char *status) {
@@ -1220,10 +1229,15 @@ static void story_run_frame(int scene, uint32_t owner, int phase, uint32_t f0, u
 // episode zygote (its parent only waits). An attempt that loses first is
 // discarded.
 static int g_warm_active, g_warm_attempt, g_warm_done, g_waited;
+#define WARMUP_POLICY_VERSION 0xfffffff0u  // not a rollout version: rollouts reload theirs
 static void warmup_begin(void) {
-    const char *err = "";
-    if (policy_load(&g_policy, opt.warmup, &err)) FAIL("%s: %s", opt.warmup, err);
-    g_policy_version = 0xfffffff0u;  // not a rollout version: rollouts reload theirs
+    if (opt.warmup_bundle) {
+        g_story_policy_path[0] = 0;  // the bundle's members load at the first Fighting frame
+    } else {
+        const char *err = "";
+        if (policy_load(&g_policy, opt.warmup, &err)) FAIL("%s: %s", opt.warmup, err);
+        g_policy_version = WARMUP_POLICY_VERSION;
+    }
     prctl(PR_SET_PDEATHSIG, SIGKILL);
     for (g_warm_attempt = 0; g_warm_attempt < 500; g_warm_attempt++) {
         pid_t pid = fork();
@@ -1247,6 +1261,7 @@ static void warmup_begin(void) {
 static int warmup_frame(int phase, uint32_t f0, uint32_t f1) {
     int r0 = RD8(f0 + F_ROUNDS), r1 = RD8(f1 + F_ROUNDS);
     if (r0 <= 0 || phase == PHASE_STORY_CONTINUE_PROMPT) _exit(75);
+    if (opt.warmup_bundle && g_story_policy_path[0]) g_ep_frames++;  // as in Story runs: since the member took over
     if (story_stalled(phase)) {
         logf_("warm-up attempt %d stalled in StoryRoundRecovery (P1 rounds %d, boss rounds %d)", g_warm_attempt, r0, r1);
         _exit(75);
@@ -1286,9 +1301,15 @@ static int warmup_frame(int phase, uint32_t f0, uint32_t f1) {
         g_warm_active = 0;
         g_warm_done = 1;
         ep.cur = 0;
+        // The episode's own policy normalizes episode_progress by our cap and samples.
+        g_obs_max_frames = 0;
+        g_member_greedy = 0;
+        g_story_policy_path[0] = 0;
         return 0;
     }
     if (phase != PHASE_FIGHTING) { ep.cur = 0; return 1; }
+    if (opt.warmup_bundle)
+        bundle_load_policy(opt.warmup_bundle, WARMUP_POLICY_VERSION, RD8(G_STAGE), RD8(G_PLAYER_ID + 1), r1);
     if (!ep.cur || ep.pos >= ep.cur->len) {
         int a = demo_decide();
         ep.cur = &g_actions[a];
@@ -1435,7 +1456,26 @@ static void frame_hook(void) {
             }
             become_zygote();  // returns in the child only
             if (opt.mode == MODE_SELFTEST) { st.active = 1; }
-            else { g_in_episode = 1; g_ep_frames = 0; account(f0, f1); }
+            else {
+                g_in_episode = 1;
+                g_ep_frames = 0;
+                if (opt.story_p1_hp_max > 0) {
+                    // Training-only: P1's health (and rounds) at the episode start
+                    // drawn per episode, so that a card is also learned with what
+                    // complete runs bring to it; the zygote's start is the same
+                    // for all of a worker's episodes.
+                    double u = (rng_next() >> 11) * (1.0 / 9007199254740992.0);
+                    double v = (rng_next() >> 11) * (1.0 / 9007199254740992.0);
+                    int hp = opt.story_p1_hp_min + (int)(u * (opt.story_p1_hp_max - opt.story_p1_hp_min + 1));
+                    if (hp > opt.story_p1_hp_max) hp = opt.story_p1_hp_max;
+                    int rounds = v < opt.story_p1_one_round ? 1 : 2;
+                    *(volatile int16_t *)(uintptr_t)(f0 + F_HEALTH) = (int16_t)hp;
+                    *(volatile int16_t *)(uintptr_t)(f0 + F_RECOVERABLE) = (int16_t)hp;
+                    *(volatile int8_t *)(uintptr_t)(f0 + F_ROUNDS) = (int8_t)rounds;
+                    logf_("episode %u: P1 hp %d rounds %d", ep.episode, hp, rounds);
+                }
+                account(f0, f1);
+            }
         } else {
             if (g_frame > 20000) FAIL("menus did not reach a match within 20000 frames (scene %d)", scene);
             navigate(scene, owner);
@@ -1592,6 +1632,9 @@ int main(int argc, char **argv) {
         else if (ARG("--story-wait-action")) opt.story_wait_action = atoi(v);
         else if (ARG("--story-wait-y")) opt.story_wait_y = atof(v);
         else if (ARG("--warmup-weights")) opt.warmup = v;
+        else if (ARG("--warmup-bundle")) opt.warmup_bundle = v;
+        else if (ARG("--story-p1-hp")) { if (sscanf(v, "%d:%d", &opt.story_p1_hp_min, &opt.story_p1_hp_max) != 2) { fprintf(stderr, "--story-p1-hp LO:HI\n"); return 2; } }
+        else if (ARG("--story-p1-one-round")) opt.story_p1_one_round = (float)atof(v);
         else if (!strcmp(a, "--story-refill")) opt.story_refill = 1;
         else if (!strcmp(a, "--trace-damage")) opt.trace_damage = 1;
         else if (ARG("--story-boss-hp")) opt.story_boss_hp = atoi(v);
@@ -1620,7 +1663,11 @@ int main(int argc, char **argv) {
     // they start at stage S from the start-stage menu, a diagnostic that is not
     // a 1CC (the menu sets the stock to two and allows no continues).
     if (opt.mode == MODE_STORY_RUN && !opt.story_stage) opt.story_stage = 1;
-    if (opt.story_round && (!opt.story_stage || !opt.warmup)) { fprintf(stderr, "--story-round needs --story-stage and --warmup-weights\n"); return 2; }
+    if (opt.story_round && (!opt.story_stage || !(opt.warmup || opt.warmup_bundle))) { fprintf(stderr, "--story-round needs --story-stage and --warmup-weights or --warmup-bundle\n"); return 2; }
+    if (opt.story_p1_hp_max > 0 && (opt.mode != MODE_ENV || !opt.story_stage || opt.story_p1_hp_min < 1 || opt.story_p1_hp_max > 10000 ||
+                                    opt.story_p1_hp_min > opt.story_p1_hp_max)) {
+        fprintf(stderr, "--story-p1-hp LO:HI (1 <= LO <= HI <= 10000) is for Story training episodes\n"); return 2;
+    }
     if (opt.story_end_round && (opt.mode != MODE_ENV || !opt.story_stage)) { fprintf(stderr, "--story-end-round is for Story training episodes\n"); return 2; }
     if (opt.story_wait_action && !opt.story_round) { fprintf(stderr, "--story-wait-action needs --story-round\n"); return 2; }
     runtime_set_frame_hook(frame_hook);
