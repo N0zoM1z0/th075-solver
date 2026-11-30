@@ -97,6 +97,10 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 ## Running at handoff time
 
+- **queue61** (`runs/queue61.log`): per-card members E049-E051 (Yuyuko rounds 4, 2,
+  1, `configs/story_stage5_round{4,2,1}.toml`) and E052 (Yukari round 6),
+  then `runs/queue62-jobs.sh`: S038-S041 (S037 + each), S042 (S037 + all
+  four), 240 runs, compared with S037.
 - **S037 verification** (`runs/verify-S037.sh`, log `runs/verify-S037.log`):
   native playback (one process), then five retail checks (~22 min each),
   then `retail-verification.json`; commit the verified replays with
