@@ -5,7 +5,7 @@ Every training run gets a sequential id (`E001`, `E002`, ...) allocated by
 
 | Location | Tracked | Contents |
 | --- | --- | --- |
-| `runs/<id>-<name>/` | no (git-ignored) | everything: resolved config, manifest, `metrics.jsonl` (one row per PPO update), `episodes.jsonl` (one row per finished episode), `train.log`, worker directories and logs, checkpoints, exported weights |
+| `runs/<id>-<name>/` | no (git-ignored) | everything: resolved config, manifest, `metrics.jsonl` (one row per PPO update), `episodes.jsonl` (one row per finished episode), `train.log`, worker directories and logs, checkpoints, exported weights. For runs up to E052 only `checkpoints/final.pt` (with optimizer state), the logs and the gzipped `metrics.jsonl.gz` / `episodes.jsonl.gz` were kept (December 2, 2026) |
 | `experiments/<id>-<name>/` | yes | the curated record listed below |
 | `experiments/index.tsv` | yes | one row per run for side-by-side comparison |
 

@@ -6,6 +6,7 @@ included), damage rates.
 """
 import argparse
 import collections
+import gzip
 import json
 import statistics as st
 from pathlib import Path
@@ -13,7 +14,9 @@ from pathlib import Path
 
 def summarize(run_dir: Path, window: int):
     groups = collections.defaultdict(list)
-    for line in open(Path(run_dir) / "episodes.jsonl"):
+    path = Path(run_dir) / "episodes.jsonl"
+    # Finished runs keep their episode log gzipped.
+    for line in (open(path) if path.exists() else gzip.open(path.with_suffix(".jsonl.gz"), "rt")):
         e = json.loads(line)
         start = (e.get("story_stage", 0), e.get("story_round", 0), e.get("story_boss_hp", 0))
         groups[(start, (e["update"] - 1) // window)].append(e)

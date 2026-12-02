@@ -231,8 +231,8 @@ stock. Stage 7 cleared, by the stock it started with (all six S runs with
 these members pooled): 0 of 78 runs with none, 12 of 268 with one, 123 of
 430 with two and 81 of 109 with three. E031 sampled becomes stage 6's
 member; its runs failing at stage 7 by boss rounds left (6..1): 32, 15, 25,
-29, 24, 43. The replays of these runs are kept locally only (~0.8 MB each);
-verified ones are committed.
+29, 24, 43. The replays of these runs were kept locally only (~0.8 MB each,
+deleted on December 2, 2026 except S042's); verified ones are committed.
 
 S008's nine replays that reproduce natively all reproduce on the retail
 game under Wine (`retail-verification.json`, 9/9 identical).

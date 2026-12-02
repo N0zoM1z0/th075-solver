@@ -105,7 +105,13 @@ separate only large differences (D007 vs D011, same bundle: 23 vs 16).
 
 ## Running at handoff time
 
-Nothing. `build/host/th075env` is the build with `--warmup-bundle` and
+Nothing. Disk cleanup (December 2, 2026): `runs/` keeps each run's
+`checkpoints/final.pt`, logs and gzipped `episodes.jsonl.gz` /
+`metrics.jsonl.gz` (intermediate checkpoints, worker, eval and weights
+directories deleted); the git-ignored replays of S013-S041 were deleted
+(the retail-verified ones are in git), S042's 232 are kept for its retail
+check. `runs/wine-prefix` is the Wine setup for `th075rl.retail`.
+`build/host/th075env` is the build with `--warmup-bundle` and
 `--story-p1-hp` (the previous one: `build/host/th075env.prev-20261130`;
 D023 re-run with the new one is identical run for run).
 
@@ -273,9 +279,9 @@ Training episodes by start and stock (as used for E023-E027):
 
 ```
 python3 -I -c "
-import json, collections
+import collections, gzip, json
 by = collections.defaultdict(list)
-for l in open('runs/<RUN>/episodes.jsonl'):
+for l in gzip.open('runs/<RUN>/episodes.jsonl.gz', 'rt'):  # finished runs keep it gzipped
     e = json.loads(l); by[(e['story_round'], e.get('story_stock'), e['update'] // 500)].append(e)
 for k in sorted(by, key=lambda k: (-k[0], str(k[1]), k[2])):
     L = by[k]; print(k, len(L), round(sum(e['outcome'] == 'win' for e in L) / len(L), 2),

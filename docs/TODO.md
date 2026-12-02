@@ -111,7 +111,8 @@ stage-7 members of S018) clears 19/60 with knives dealing 16%, 31%, 44%,
   line would fix it. HP figures are exact.
 - **Checkpoints outside git**: everything in `runs/` is local only. The
   members of S042 and S020 are now in `experiments/*/policy_final.pt`;
-  other runs' checkpoints exist only on this machine.
+  other runs' final checkpoints (with optimizer state) exist only on this
+  machine, in `runs/<run>/checkpoints/final.pt`.
 - **Windows retail check**: Wine runs are identical to the host; a native
   Windows playback has not been done (docs/ROADMAP.md).
 
